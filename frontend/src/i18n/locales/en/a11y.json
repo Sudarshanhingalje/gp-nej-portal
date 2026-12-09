@@ -1,0 +1,10 @@
+{
+  "skipToMain": "Skip to main content",
+  "languageLabel": "Select language",
+  "fontDecrease": "Decrease font size (A-)",
+  "fontReset": "Reset font size (A)",
+  "fontIncrease": "Increase font size (A+)",
+  "highContrastToggle": "Toggle high contrast mode",
+  "contrastHigh": "High Contrast On",
+  "contrastNormal": "Normal Contrast"
+}

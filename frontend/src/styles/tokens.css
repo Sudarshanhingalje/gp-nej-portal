@@ -1,0 +1,52 @@
+:root {
+  --color-primary: #012348;
+  --color-primary-hover: #023368;
+  --color-gold: #cf9d5d;
+  --color-focus: #ffca2c;
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface-muted: #edf0f4;
+  --color-text: #1c2430;
+  --color-text-muted: #4b5563;
+  --color-border: #d1d5db;
+  --color-success: #2f7d4f;
+  --color-danger: #b3261e;
+  --font-scale: 1;
+}
+
+[data-contrast='high'] {
+  --color-primary: #000000;
+  --color-primary-hover: #1a1a1a;
+  --color-gold: #ffca2c;
+  --color-focus: #ffca2c;
+  --color-bg: #000000;
+  --color-surface: #0b0b0b;
+  --color-surface-muted: #161616;
+  --color-text: #ffffff;
+  --color-text-muted: #e5e7eb;
+  --color-border: #ffffff;
+  --color-success: #4ade80;
+  --color-danger: #ff6b6b;
+}
+
+[data-contrast='high'] nav {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffca2c !important;
+}
+
+[data-contrast='high'] nav a {
+  color: #ffffff !important;
+}
+
+[data-font-size='sm'] {
+  --font-scale: 0.9;
+}
+
+[data-font-size='md'] {
+  --font-scale: 1;
+}
+
+[data-font-size='lg'] {
+  --font-scale: 1.18;
+}

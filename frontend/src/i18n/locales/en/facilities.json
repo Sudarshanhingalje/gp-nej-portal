@@ -1,0 +1,23 @@
+{
+  "schoolsPageTitle": "Schools | Gram Panchayat Nej",
+  "healthPageTitle": "Health Facilities | Gram Panchayat Nej",
+  "waterPageTitle": "Water & Power Facilities | Gram Panchayat Nej",
+  "templesPageTitle": "Religious Places | Gram Panchayat Nej",
+  "schoolsHeading": "Schools & Educational Institutions",
+  "schoolName": "School Name",
+  "management": "Management",
+  "verificationStatus": "Status / Note",
+  "schoolsNote": "Note: Current enrollment, medium of instruction, and headmaster details will be updated after verification.",
+  "healthHeading": "Health Facilities (2011 Record)",
+  "facilityLabel": "Facility",
+  "recordLabel": "Record / Details",
+  "waterHeading": "Water Supply, Drainage, Irrigation & Power (2011 / Old Record)",
+  "templesHeading": "Religious Places & Cultural Centres",
+  "bahubaliTitle": "Record Regarding Bahubali Temple Area",
+  "otherTemplesTitle": "Other Temples & Religious Places",
+  "sanitationPageTitle": "Sanitation & Waste Management | Gram Panchayat Nej",
+  "sanitationHeading": "Sanitation, Waste Collection & Drainage",
+  "otherPageTitle": "Other Public Facilities | Gram Panchayat Nej",
+  "otherHeading": "Other Public & Disaster Management Facilities",
+  "businessesTitle": "Shops & Local Businesses"
+}

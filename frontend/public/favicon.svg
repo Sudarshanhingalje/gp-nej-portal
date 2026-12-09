@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Gram Panchayat Nej">
+  <circle cx="32" cy="32" r="30" fill="#012348" stroke="#CF9D5D" stroke-width="3" />
+  <path d="M20 42V26l12-8 12 8v16H20z" fill="none" stroke="#FFCA2C" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M27 42v-9h10v9" fill="none" stroke="#CF9D5D" stroke-width="2.5" />
+  <circle cx="32" cy="14" r="3" fill="#FFCA2C" />
+</svg>

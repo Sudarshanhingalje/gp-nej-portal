@@ -1,0 +1,15 @@
+{
+  "notFoundTitle": "404 — Page Not Found | Gram Panchayat Nej",
+  "notFoundCode": "404",
+  "notFoundHeading": "Page Not Available",
+  "notFoundMsg": "The page you are looking for may have moved or does not exist.",
+  "serverErrorTitle": "500 — Technical Issue | Gram Panchayat Nej",
+  "serverErrorCode": "500",
+  "serverErrorHeading": "Temporary Technical Issue",
+  "serverErrorMsg": "There was a problem loading the information. Please try again or return to the home page.",
+  "maintenancePageTitle": "Maintenance Mode | Gram Panchayat Nej",
+  "maintenanceHeading": "This service is temporarily under maintenance",
+  "maintenanceMsg": "Technical updates are underway to serve citizens better. Please visit again shortly.",
+  "sectionFallback": "This service is temporarily under maintenance.",
+  "queryError": "Unable to fetch data. Please try again."
+}

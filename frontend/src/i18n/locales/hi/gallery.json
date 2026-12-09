@@ -1,0 +1,21 @@
+{
+  "galleryPageTitle": "फोटो एवं वीडियो गैलरी | ग्राम पंचायत नेज",
+  "galleryHeading": "फोटो एवं वीडियो गैलरी",
+  "galleryConsentNote": "नोट: फोटो प्रकाशित करने से पहले संबंधित व्यक्तियों/अभिभावकों की सहमति आवश्यक है। वर्तमान में नमूना छवियाँ दिखाई गई हैं।",
+  "filterAll": "सभी",
+  "filterVillage": "गाँव के स्थल",
+  "filterAgriculture": "कृषि एवं जल संरक्षण",
+  "filterEducation": "शिक्षा एवं पहल",
+  "filterWorks": "विकास कार्य",
+  "filterEvents": "राष्ट्रीय पर्व व स्वच्छता",
+  "selectYear": "वर्ष चुनें",
+  "yearHighlights": "{{year}} की झलकियाँ",
+  "yearWorksHeading": "इस वर्ष के कार्य और कार्यक्रम",
+  "viewPhotos": "{{count}} फोटो देखें",
+  "photoCounter": "फोटो {{current}} / {{total}}",
+  "prevPhoto": "पिछला फोटो",
+  "nextPhoto": "अगला फोटो",
+  "pridePageTitle": "गाँव का गौरव | ग्राम पंचायत नेज",
+  "prideHeading": "गाँव का गौरव एवं सम्मान",
+  "prideSubtitle": "सैनिकों, मेधावी छात्रों, सामाजिक कार्यकर्ताओं, खिलाड़ियों व पुरस्कार विजेताओं का सम्मान।"
+}

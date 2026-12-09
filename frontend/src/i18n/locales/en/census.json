@@ -1,0 +1,13 @@
+{
+  "pageTitle": "Population (Census 2011) | Gram Panchayat Nej",
+  "heading": "Population Details & Analysis (Census 2011)",
+  "indicator": "Indicator",
+  "value": "Value",
+  "note": "Note: All figures above are as per the 2011 Census; present population may differ. Personal citizen data is never exposed.",
+  "perThousand": "~{{count}} females per 1,000 males",
+  "chartTitle": "Population & Literacy Analysis (Census 2011)",
+  "downloadCsv": "Download CSV",
+  "printReport": "Print / PDF Report",
+  "ageBreakdownTitle": "Age Group & Gender Analysis",
+  "ageBreakdownNote": "Children aged 0–6 (423) are recorded in Census 2011; separate brackets for 7–14, 15–59, and 60+ are being compiled."
+}

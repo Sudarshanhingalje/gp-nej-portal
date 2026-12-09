@@ -1,0 +1,16 @@
+{
+  "pageTitle": "Farmer Services & Weather | Gram Panchayat Nej",
+  "heading": "Farmer Services, Weather & Agri Guidance",
+  "weatherTitle": "Current Weather for Nej (Open-Meteo)",
+  "weatherSource": "Source: Open-Meteo (Open-source weather data) — Gram Panchayat does not forecast weather itself.",
+  "weatherFallback": "Live weather data temporarily unavailable. Please refer to IMD portal.",
+  "tempLabel": "Temperature",
+  "windLabel": "Wind Speed",
+  "humidityLabel": "Humidity",
+  "forecastTitle": "7-Day Forecast",
+  "marketTitle": "Agricultural Market Prices",
+  "marketNote": "Check live mandi rates on the official Maharashtra State Agricultural Marketing Board (MSAMB) portal.",
+  "openMsamb": "Open MSAMB Market Portal",
+  "agriGuidanceTitle": "Crop, Soil Testing & Irrigation Guidance",
+  "agriGuidanceDesc": "Contact the Krishi Sahayak or Maharashtra Agriculture Department for crop protection, fertilizer, and irrigation guidance."
+}

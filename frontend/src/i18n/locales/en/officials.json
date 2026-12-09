@@ -1,0 +1,22 @@
+{
+  "officialsPageTitle": "Officials | Gram Panchayat Nej",
+  "membersPageTitle": "Members & Wards | Gram Panchayat Nej",
+  "staffPageTitle": "Staff | Gram Panchayat Nej",
+  "gramSabhaPageTitle": "Gram Sabha | Gram Panchayat Nej",
+  "officialsHeading": "Gram Panchayat Officials",
+  "contactLabel": "Contact",
+  "phonePlaceholder": "[Insert number]",
+  "wardsHeading": "Gram Panchayat Wards & Members (6 Wards)",
+  "wardsNote": "Nej Gram Panchayat is noted to have 6 wards. Ward-wise member names will be published after official verification.",
+  "wardLabel": "Ward No. {{num}}",
+  "memberLabel": "Member",
+  "staffHeading": "Gram Panchayat Office Staff",
+  "gramSabhaHeading": "Gram Sabha Information & Proceedings",
+  "gramSabhaText": "Scheduled Gram Sabhas are conducted annually as per the Maharashtra Village Panchayats Act. Upcoming Gram Sabha dates, timings, and agendas will be published on the notice board.",
+  "committeesPageTitle": "Gram Panchayat Committees | Gram Panchayat Nej",
+  "committeesHeading": "Gram Panchayat Committees & Responsibilities",
+  "committeeResp": "Responsibility",
+  "committeeSchedule": "Meeting Schedule",
+  "awardsTitle": "Awards & Honours",
+  "notableTitle": "Notable Personalities"
+}

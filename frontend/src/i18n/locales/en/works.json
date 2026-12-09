@@ -1,0 +1,15 @@
+{
+  "pageTitle": "Development Works | Gram Panchayat Nej",
+  "heading": "Development Works (Transparent Progress)",
+  "sampleBanner": "Note: The works below are sample data to illustrate layout. Actual fund and project records are being compiled.",
+  "progressLabel": "Progress",
+  "filterAll": "All Works",
+  "filterOngoing": "Ongoing",
+  "filterCompleted": "Completed",
+  "filterProposed": "Proposed",
+  "wardLabel": "Ward",
+  "schemeLabel": "Funding Scheme",
+  "budgetLabel": "Sanctioned Fund",
+  "timelineLabel": "Timeline",
+  "viewWorkDetails": "View Work Details"
+}

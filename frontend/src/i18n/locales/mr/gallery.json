@@ -1,0 +1,21 @@
+{
+  "galleryPageTitle": "फोटो व व्हिडिओ गॅलरी | ग्रामपंचायत नेज",
+  "galleryHeading": "फोटो आणि व्हिडिओ गॅलरी",
+  "galleryConsentNote": "टीप: छायाचित्रे प्रसिद्ध करण्यापूर्वी संबंधित व्यक्तींची/पालकांची संमती आवश्यक असते. सध्या नमुना छायाचित्रे दाखवली आहेत.",
+  "filterAll": "सर्व",
+  "filterVillage": "गावाची ठिकाणे",
+  "filterAgriculture": "शेती व जलसंधारण",
+  "filterEducation": "शिक्षण व उपक्रम",
+  "filterWorks": "विकासकामे",
+  "filterEvents": "राष्ट्रीय सण व स्वच्छता",
+  "selectYear": "वर्ष निवडा",
+  "yearHighlights": "{{year}} मधील क्षणचित्रे",
+  "yearWorksHeading": "या वर्षातील कामे आणि कार्यक्रम",
+  "viewPhotos": "{{count}} फोटो पाहा",
+  "photoCounter": "फोटो {{current}} / {{total}}",
+  "prevPhoto": "मागचा फोटो",
+  "nextPhoto": "पुढचा फोटो",
+  "pridePageTitle": "गावाचा अभिमान | ग्रामपंचायत नेज",
+  "prideHeading": "गावाचा अभिमान व गौरवशाली नोंदी",
+  "prideSubtitle": "सैनिक, गुणवंत विद्यार्थी, सामाजिक कार्यकर्ते, खेळाडू व पुरस्कारप्राप्त नागरिकांचा गौरव."
+}

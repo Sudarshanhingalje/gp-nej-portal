@@ -1,0 +1,21 @@
+{
+  "galleryPageTitle": "Photo & Video Gallery | Gram Panchayat Nej",
+  "galleryHeading": "Photo & Video Gallery",
+  "galleryConsentNote": "Note: Consent from individuals/parents is required before publishing photos. Sample images are currently shown.",
+  "filterAll": "All",
+  "filterVillage": "Village Places",
+  "filterAgriculture": "Agriculture & Water",
+  "filterEducation": "Education & Programs",
+  "filterWorks": "Development Works",
+  "filterEvents": "National Days & Cleanliness",
+  "selectYear": "Select Year",
+  "yearHighlights": "Highlights of {{year}}",
+  "yearWorksHeading": "Works & Programs This Year",
+  "viewPhotos": "View {{count}} photos",
+  "photoCounter": "Photo {{current}} / {{total}}",
+  "prevPhoto": "Previous photo",
+  "nextPhoto": "Next photo",
+  "pridePageTitle": "Village Pride | Gram Panchayat Nej",
+  "prideHeading": "Village Pride & Honours",
+  "prideSubtitle": "Honouring soldiers, meritorious students, social workers, athletes, and awardees."
+}
