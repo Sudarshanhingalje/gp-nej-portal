@@ -1,0 +1,106 @@
+export const COMMITTEES_PART_1 = [
+  {
+    id: 'kala-sanskrutik',
+    theme: 'rose',
+    name: { mr: '१. कला-सांस्कृतिक समिती', en: '1. Art & Cultural Committee' },
+    responsibility: {
+      mr: 'गावातील सांस्कृतिक कार्यक्रम, लोककला, उत्सव व सामाजिक उपक्रमांचे आयोजन व समन्वय.',
+      en: 'Organizing and coordinating cultural events, folk arts, festivals, and social programs.',
+    },
+    chairperson: { mr: 'श्री. आकाश बाबासो शिंगे', en: 'Shri. Akash Babaso Shinge' },
+    mobile: '9960202943',
+    members: [
+      { mr: 'श्री. प्रशांत बाबासो कांबळे', en: 'Shri. Prashant Babaso Kamble' },
+      { mr: 'श्री. शुभमणी गजानन कांबळे', en: 'Shri. Shubhamani Gajanan Kamble' },
+      { mr: 'श्री. असगर अली गजबर दरवेशी', en: 'Shri. Asgar Ali Gajbar Darveshi' },
+      { mr: 'सौ. सुलभा सुदर्शन पाटील', en: 'Smt. Sulabha Sudarshan Patil' },
+    ],
+  },
+  {
+    id: 'divabatti',
+    theme: 'indigo',
+    name: { mr: '२. दिवाबत्ती समिती', en: '2. Street Lighting Committee' },
+    responsibility: {
+      mr: 'गावातील सर्व रस्ते, चौक व सार्वजनिक ठिकाणचे पथदिवे, एलईडी दिवे बसविणे, दुरुस्ती व दिवाबत्ती देखभाल.',
+      en: 'Installation, repair, and maintenance of village street lights, LED poles, and public lighting.',
+    },
+    chairperson: { mr: 'श्रीमती. हनिफा झाकीर मुल्ला', en: 'Smt. Hanifa Zakir Mulla' },
+    mobile: '9689753373',
+    members: [
+      { mr: 'श्री. नरेंद्र बाळासो घाटगे', en: 'Shri. Narendra Balaso Ghatge' },
+      { mr: 'श्री. चेतन अरुण येडगे', en: 'Shri. Chetan Arun Yedge' },
+      { mr: 'श्री. पुष्पक मिलिंद कांबळे', en: 'Shri. Pushpak Milind Kamble' },
+      { mr: 'श्री. मुस्तफा दिलावर मुल्ला', en: 'Shri. Mustafa Dilawar Mulla' },
+    ],
+  },
+  {
+    id: 'arogya-swachhata',
+    theme: 'emerald',
+    name: { mr: '३. आरोग्य व स्वच्छता समिती', en: '3. Health & Sanitation Committee' },
+    responsibility: {
+      mr: 'गावातील स्वच्छता, कचरा संकलन, गटार साफसफाई, आरोग्य उपकेंद्र व लसीकरण मोहीम समन्वय.',
+      en: 'Village cleanliness, waste collection, drainage cleaning, and health camp coordination.',
+    },
+    chairperson: { mr: 'सौ. सजाबाई गोपाळ कांबळे', en: 'Smt. Sajabai Gopal Kamble' },
+    mobile: '7448291391',
+    members: [
+      { mr: 'श्री. ऋषभ मधुकर कांबळे', en: 'Shri. Rushabh Madhukar Kamble' },
+      { mr: 'श्री. राकेश दादासो नकाते', en: 'Shri. Rakesh Dadaso Nakate' },
+      { mr: 'श्री. विनायक प्रकाश जाधव', en: 'Shri. Vinayak Prakash Jadhav' },
+      { mr: 'श्री. स्नेहलुकुमार लक्ष्मण कांबळे', en: 'Shri. Snehalukumar Laxman Kamble' },
+    ],
+  },
+  {
+    id: 'van-samiti',
+    theme: 'teal',
+    name: { mr: '४. वन समिती', en: '4. Forest & Plantation Committee' },
+    responsibility: {
+      mr: 'वृक्षारोपण मोहीम, सामाजिक वनीकरण, रोपांचे संगोपन व पर्यावरण संरक्षण.',
+      en: 'Tree plantation drives, social forestry, sapling care, and environmental conservation.',
+    },
+    chairperson: { mr: 'सौ. ज्योती अरविंद नेर्ले', en: 'Smt. Jyoti Arvind Nerle' },
+    mobile: '7218073157',
+    members: [
+      { mr: 'श्री. सुशांत सुरगोंडा पाटील', en: 'Shri. Sushant Surgonda Patil' },
+      { mr: 'श्री. लॉरेन्स बाळासो घाटगे', en: 'Shri. Lawrence Balaso Ghatge' },
+      { mr: 'श्री. विजय दत्तात्रय चव्हाण', en: 'Shri. Vijay Dattatray Chavan' },
+      { mr: 'श्री. राहुल मधुकर कुंभार', en: 'Shri. Rahul Madhukar Kumbhar' },
+    ],
+  },
+  {
+    id: 'ekatmik-panlot',
+    theme: 'sky',
+    name: { mr: '५. एकात्मिक पाणलोट समिती', en: '5. Integrated Watershed Committee' },
+    responsibility: {
+      mr: 'पाणलोट क्षेत्र विकास, जलसंधारण, बंधारे दुरुस्ती व भूजल पातळी संवर्धन.',
+      en: 'Watershed development, water conservation, check-dam maintenance, and groundwater recharge.',
+    },
+    chairperson: { mr: 'सौ. ज्योती दीपक नेजकर', en: 'Smt. Jyoti Dipak Nejkar' },
+    mobile: '9518567070',
+    members: [
+      { mr: 'श्री. दत्तात्रय विजयिसिंग नाईक-निंबाळकर (नावाचे वाचन पडताळावे)', en: 'Shri. Dattatray Vijaysinh Naik-Nimbalkar (Verify spelling)' },
+      { mr: 'श्री. सुनील शामराव चव्हाण', en: 'Shri. Sunil Shamrao Chavan' },
+      { mr: 'श्री. अर्जुन मारुती चव्हाण', en: 'Shri. Arjun Maruti Chavan' },
+      { mr: 'श्री. अशोक आण्णासो नेर्ले', en: 'Shri. Ashok Annaso Nerle' },
+      { mr: 'श्री. सुनील बाबगोंडा पाटील', en: 'Shri. Sunil Babgonda Patil' },
+      { mr: 'श्री. दादासो रामू कांबळे', en: 'Shri. Dadaso Ramu Kamble' },
+    ],
+  },
+  {
+    id: 'shikshan',
+    theme: 'amber',
+    name: { mr: '६. शिक्षण समिती', en: '6. Education Committee' },
+    responsibility: {
+      mr: 'जिल्हा परिषद शाळा व अंगणवाडी सुविधा विकास, पटनोंदणी व शैक्षणिक उपक्रम देखरेख.',
+      en: 'ZP school & Anganwadi facility development, enrollment, and academic initiatives oversight.',
+    },
+    chairperson: { mr: 'सौ. विद्या संदीप चव्हाण', en: 'Smt. Vidya Sandeep Chavan' },
+    mobile: '8483863512',
+    members: [
+      { mr: 'श्री. अनिकेत दादासो पाटील', en: 'Shri. Aniket Dadaso Patil' },
+      { mr: 'श्री. रविंद्र मारुती कांबळे', en: 'Shri. Ravindra Maruti Kamble' },
+      { mr: 'श्री. सुनील नामदेव लोखंडे', en: 'Shri. Sunil Namdev Lokhande' },
+      { mr: 'श्री. दिलावर अब्दुल मुल्ला', en: 'Shri. Dilawar Abdul Mulla' },
+    ],
+  },
+];

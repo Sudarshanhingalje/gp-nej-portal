@@ -15,5 +15,8 @@
   "dept": "Department",
   "updatedAt": "Last Updated",
   "officialLink": "Open Official Portal",
-  "privacyNote": "Privacy: Beneficiary Aadhaar, bank account, or mobile numbers are never published publicly."
+  "privacyNote": "Privacy: Beneficiary Aadhaar, bank account, or mobile numbers are never published publicly.",
+  "process": "How to apply",
+  "processVerify": "Confirm eligibility, documents and the application route with the official portal/office.",
+  "statusReference": "Reference information"
 }

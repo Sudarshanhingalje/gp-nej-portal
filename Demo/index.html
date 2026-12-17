@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="mr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2f3f4" />
+    <title>GP Nej Portal — Wireframe Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="demo-shell">
+      <section class="demo-toolbar" aria-label="Wireframe demo controls">
+        <div class="demo-title">
+          <span class="demo-badge">WIREFRAME DEMO</span>
+          <strong>GP Nej-Shivpuri Portal</strong>
+          <span class="demo-note">Structure only · Sample placeholders · No live data</span>
+        </div>
+        <div class="toolbar-actions">
+          <label class="screen-picker-label" for="screen-picker">Screen</label>
+          <select id="screen-picker" aria-label="Choose wireframe screen"></select>
+          <div class="viewport-switch" role="group" aria-label="Preview size">
+            <button type="button" class="view-button is-active" data-view="desktop">Desktop</button>
+            <button type="button" class="view-button" data-view="mobile">Mobile</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="preview-area">
+        <div class="preview-caption"><span id="current-screen-title">Home</span><span id="current-screen-size">Desktop layout · 1440px</span></div>
+        <div id="preview-device" class="preview-device desktop">
+          <div id="site-frame" class="site-frame"></div>
+        </div>
+      </section>
+      <p class="demo-footnote">Wireframe preview for proposal discussion. Text, records, images, links, charts and QR codes are placeholders.</p>
+    </main>
+    <script src="demo.js"></script>
+  </body>
+</html>
+

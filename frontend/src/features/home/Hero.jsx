@@ -8,8 +8,7 @@ export function Hero() {
   return (
     <section aria-label={t('heroTitle')} className="bg-[var(--color-surface)]">
       <PhotoSlider />
-
-      <div className="mx-auto max-w-[1440px] px-3 py-4 sm:px-6 lg:px-10">
+      <div className="relative z-10 mx-auto -mt-9 max-w-[1440px] px-3 pb-7 sm:-mt-12 sm:px-6 lg:px-10">
         <StatsRow />
       </div>
     </section>

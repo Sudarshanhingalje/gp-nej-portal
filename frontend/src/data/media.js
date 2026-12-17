@@ -29,6 +29,15 @@ export const OFFICIAL_LOGOS = {
       hi: 'कोल्हापुर जिला परिषद का आधिकारिक प्रतीक',
     },
   },
+  gpNej: {
+    src: '/images/logos/gp-nej-logo.svg',
+    width: 56,
+    height: 56,
+    alt: {
+      mr: 'ग्रामपंचायत नेज अधिकृत बोधचिन्ह',
+      en: 'Official Logo of Gram Panchayat Nej',
+    },
+  },
 };
 
 export const HERO_SLIDES = [

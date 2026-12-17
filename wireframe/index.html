@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ग्रामपंचायत मौजे नेज-शिवपुरी — Website Wireframe Prototype</title>
+  <link rel="stylesheet" href="./wireframe.css" />
+</head>
+<body>
+  <div class="wf-toolbar">
+    <div class="wf-toolbar-title">WIREFRAME PROTOTYPE — ग्रामपंचायत मौजे नेज-शिवपुरी</div>
+    <div class="wf-toolbar-controls">
+      <button id="btn-desktop" class="wf-btn active" onclick="setDevice('desktop')">Desktop View (1280px)</button>
+      <button id="btn-mobile" class="wf-btn" onclick="setDevice('mobile')">Mobile View (375px)</button>
+      <select id="wf-page-select" class="wf-select" aria-label="पेज निवडा" onchange="goPage(this.value)"></select>
+    </div>
+  </div>
+
+  <div class="wf-stage">
+    <div id="wf-canvas" class="wf-canvas">
+      <header class="wf-header">
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="wf-logo-box">[भारत चिन्ह]</div>
+          <span class="wf-logo-hide-mob" style="font-size:11px;font-weight:700">महाराष्ट्र शासन</span>
+        </div>
+        <div class="wf-title-center" style="display:flex;align-items:center;justify-content:center;gap:10px">
+          <div class="wf-logo-box" style="width:40px;height:40px">[GP लोगो]</div>
+          <div>
+            <h1>ग्रामपंचायत मौजे नेज-शिवपुरी</h1>
+            <p>ता. हातकणंगले, जिल्हा कोल्हापूर ४१६११०</p>
+            <p style="font-size:10px">स्थापना: २७ सप्टेंबर १९५३</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <div class="wf-logo-box wf-logo-hide-mob">[राजमुद्रा]</div>
+          <div class="wf-logo-box">[जि. प. चिन्ह]</div>
+        </div>
+      </header>
+
+      <nav class="wf-nav">
+        <div class="wf-mobile-menu-btn">
+          <span style="font-size:12px;font-weight:700">[ ☰ मुख्य मेनू ]</span>
+          <span style="font-size:11px">शोध | भाषा | लॉगिन</span>
+        </div>
+        <div id="wf-nav-links" class="wf-nav-links"></div>
+        <div class="wf-nav-right wf-logo-hide-mob">
+          <span class="wf-nav-item">[ 🔍 ]</span>
+          <span class="wf-nav-item">[ मराठी / English ▾ ]</span>
+          <button class="wf-nav-item" onclick="toggleLoginModal(true)">[ प्रशासक लॉगिन ]</button>
+        </div>
+      </nav>
+
+      <div class="wf-ticker">
+        <span class="wf-tag">ताज्या घडामोडी</span>
+        <span>[ स्क्रोल होणारी पट्टी: कर QR भरणा • चालू विकासकामे • कार्यक्रम • शासकीय योजना ]</span>
+      </div>
+
+      <main id="wf-main"></main>
+
+      <footer class="wf-footer">
+        <div class="wf-grid-4">
+          <div><strong>कार्यालयाचा पत्ता</strong><div class="wf-line" style="margin-top:6px"></div><div class="wf-line short" style="margin-top:6px"></div></div>
+          <div><strong>उपयुक्त दुवे</strong><div class="wf-line" style="margin-top:6px"></div><div class="wf-line short" style="margin-top:6px"></div></div>
+          <div><strong>धोरणे व माहिती</strong><div class="wf-line" style="margin-top:6px"></div><div style="font-size:10px;margin-top:4px;color:#475569">गोपनीयता • अटी • कुकीज व स्टोरेज धोरण</div></div>
+          <div><strong>सोशल मीडिया (WA / FB / IG)</strong><div class="wf-pill-row" style="margin-top:6px"><span class="wf-pill">WA</span><span class="wf-pill">FB</span><span class="wf-pill">IG</span><span class="wf-pill">अ- अ अ+</span></div></div>
+        </div>
+        <div class="wf-footer-bottom">
+          <span>Visitor: [ count ]</span>
+          <span>© ग्रामपंचायत नेज... | Website developed and maintained by Arovia Solutions</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="wf-login-modal" class="wf-modal-backdrop" onclick="if(event.target===this)toggleLoginModal(false)">
+    <div class="wf-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <strong>प्रशासक लॉगिन (Wireframe)</strong>
+        <button class="wf-btn-wire" onclick="toggleLoginModal(false)">बंद करा</button>
+      </div>
+      <div class="wf-card">
+        <div>भूमिका: [ ग्रामसेवक / लिपिक ]</div>
+        <div>वापरकर्तानाव: [ _________ ]</div>
+        <div>पासवर्ड: [ _________ ]</div>
+        <button class="wf-btn-wire" onclick="toggleLoginModal(false)">लॉगिन करा</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./pagesData.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,132 +1,24 @@
+const t = (mr, en, hi = en) => ({ mr, en, hi });
+const item = (id, mrTitle, enTitle, mrAuthority, enAuthority, mrEligible, enEligible, mrDocs, enDocs, mrProcess, enProcess, portalUrl) => ({
+  id, title: t(mrTitle, enTitle), authority: t(mrAuthority, enAuthority),
+  eligibility: t(mrEligible, enEligible), documents: t(mrDocs, enDocs),
+  process: t(mrProcess, enProcess), fee: t('लागू शासकीय नियमांनुसार; अर्जापूर्वी कार्यालयात तपासा.', 'As per current government rules; confirm with the office before applying.'), portalUrl,
+});
 export const CERTIFICATES_DATA = [
-  {
-    id: 'birth',
-    title: { mr: 'जन्म दाखला', en: 'Birth Certificate', hi: 'जन्म प्रमाणपत्र' },
-    authority: {
-      mr: 'ग्रामपंचायत नेज (जन्म-मृत्यू नोंदणी निबंधक)',
-      en: 'Gram Panchayat Nej (Registrar of Births & Deaths)',
-      hi: 'ग्राम पंचायत नेज (जन्म-मृत्यु पंजीकरण निबंधक)',
-    },
-    eligibility: {
-      mr: 'नेज ग्रामपंचायत कार्यक्षेत्रात जन्मलेल्या बालकाचे पालक किंवा कायदेशीर वारस.',
-      en: 'Parents or legal guardians of a child born within Nej GP jurisdiction.',
-      hi: 'नेज ग्राम पंचायत क्षेत्र में जन्मे बच्चे के माता-पिता या कानूनी अभिभावक।',
-    },
-    documents: {
-      mr: 'रुग्णालयाचा जन्म दाखला / वैद्यकीय नोंद, पालकांचे ओळखपत्र, पत्ता पुरावा.',
-      en: 'Hospital birth slip / medical record, parents ID proof, address proof.',
-      hi: 'अस्पताल जन्म पर्ची / चिकित्सा अभिलेख, माता-पिता का पहचान पत्र, पता प्रमाण।',
-    },
-    process: {
-      mr: '२१ दिवसांच्या आत ग्रामपंचायत कार्यालयात किंवा CRS / आपले सरकार पोर्टलवर नोंदणी करणे आवश्यक.',
-      en: 'Register within 21 days at GP office or via CRS / Aaple Sarkar portal.',
-      hi: '२१ दिनों के भीतर ग्राम पंचायत कार्यालय या CRS / आपले सरकार पोर्टल पर पंजीकरण आवश्यक।',
-    },
-    fee: { mr: 'शासकीय नियमानुसार (नमुना तपशील)', en: 'As per govt rules (Sample)', hi: 'सरकारी नियमों के अनुसार (नमूना)' },
-    portalUrl: 'https://aaplesarkar.mahaonline.gov.in/',
-  },
-  {
-    id: 'death',
-    title: { mr: 'मृत्यू दाखला', en: 'Death Certificate', hi: 'मृत्यु प्रमाणपत्र' },
-    authority: {
-      mr: 'ग्रामपंचायत नेज (जन्म-मृत्यू नोंदणी निबंधक)',
-      en: 'Gram Panchayat Nej (Registrar of Births & Deaths)',
-      hi: 'ग्राम पंचायत नेज (जन्म-मृत्यु पंजीकरण निबंधक)',
-    },
-    eligibility: {
-      mr: 'नेज हद्दीत मृत्यू झालेल्या व्यक्तीचे जवळचे नातेवाईक.',
-      en: 'Next of kin of a person deceased within Nej village limits.',
-      hi: 'नेज सीमा के भीतर मृत व्यक्ति के निकटतम परिजन।',
-    },
-    documents: {
-      mr: 'वैद्यकीय मृत्यू प्रमाणपत्र / स्मशानभूमी नोंद, अर्जदाराचे ओळखपत्र.',
-      en: 'Medical cause of death certificate / cremation record, applicant ID proof.',
-      hi: 'चिकित्सा मृत्यु प्रमाणपत्र / श्मशान अभिलेख, आवेदक का पहचान पत्र।',
-    },
-    process: {
-      mr: '२१ दिवसांच्या आत ग्रामपंचायत कार्यालयात अर्ज सादर करावा.',
-      en: 'Submit application at the Gram Panchayat office within 21 days.',
-      hi: '२१ दिनों के भीतर ग्राम पंचायत कार्यालय में आवेदन जमा करें।',
-    },
-    fee: { mr: 'शासकीय नियमानुसार (नमुना तपशील)', en: 'As per govt rules (Sample)', hi: 'सरकारी नियमों के अनुसार (नमूना)' },
-    portalUrl: 'https://aaplesarkar.mahaonline.gov.in/',
-  },
-  {
-    id: 'residence',
-    title: { mr: 'रहिवासी दाखला', en: 'Residence Certificate', hi: 'निवास प्रमाणपत्र' },
-    authority: {
-      mr: 'ग्रामपंचायत नेज / तहसील कार्यालय (वापरानुसार)',
-      en: 'Gram Panchayat Nej / Tehsil Office (as applicable)',
-      hi: 'ग्राम पंचायत नेज / तहसील कार्यालय (आवश्यकतानुसार)',
-    },
-    eligibility: {
-      mr: 'नेज गावात कायदेशीररीत्या वास्तव्य असलेले नागरिक.',
-      en: 'Citizens legally residing in Nej village.',
-      hi: 'नेज गाँव में वैध रूप से निवास करने वाले नागरिक।',
-    },
-    documents: {
-      mr: 'रेशन कार्ड / आधार ओळखपत्र पुरावा, घरपट्टी पावती, पासपोर्ट फोटो.',
-      en: 'Ration card / identity proof, house tax receipt, passport photo.',
-      hi: 'राशन कार्ड / पहचान प्रमाण, गृहकर रसीद, पासपोर्ट फोटो।',
-    },
-    process: {
-      mr: 'स्थानिक रहिवासी दाखल्यासाठी ग्रामपंचायतीत व शासकीय अधिवासासाठी आपले सरकार / सेतू केंद्रात अर्ज.',
-      en: 'Apply at GP office for local proof or Aaple Sarkar / Setu for Domicile.',
-      hi: 'स्थानीय निवास हेतु ग्राम पंचायत में एवं सरकारी अधिवास हेतु आपले सरकार / सेतु पर आवेदन।',
-    },
-    fee: { mr: 'शासकीय नियमानुसार (पडताळणी आवश्यक)', en: 'As per govt rules (Verification needed)', hi: 'सरकारी नियमों के अनुसार (सत्यापन आवश्यक)' },
-    portalUrl: 'https://aaplesarkar.mahaonline.gov.in/',
-  },
-  {
-    id: 'marriage',
-    title: { mr: 'विवाह नोंदणी प्रमाणपत्र', en: 'Marriage Registration Certificate', hi: 'विवाह पंजीकरण प्रमाणपत्र' },
-    authority: {
-      mr: 'ग्रामपंचायत नेज (अधिकृत विवाह निबंधक) / दुय्यम निबंधक कार्यालय',
-      en: 'Gram Panchayat Nej (Authorized Marriage Registrar) / Sub-Registrar',
-      hi: 'ग्राम पंचायत नेज (अधिकृत विवाह निबंधक) / उप-निबंधक कार्यालय',
-    },
-    eligibility: {
-      mr: 'नेज हद्दीत विवाह झालेले किंवा रहिवासी असलेले वधू-वर (कायदेशीर वयोमर्यादा पूर्ण).',
-      en: 'Bride and groom married or residing in Nej (meeting legal age criteria).',
-      hi: 'नेज सीमा में विवाहित या निवासी वर-वधू (वैध आयु पूर्ण)।',
-    },
-    documents: {
-      mr: 'विवाह पत्रिका, वय व ओळख पुरावा, दोन साक्षीदारांची ओळखपत्रे, संयुक्त छायाचित्र.',
-      en: 'Wedding card, age & ID proofs, two witnesses ID proofs, joint photo.',
-      hi: 'विवाह पत्रिका, आयु व पहचान प्रमाण, दो गवाहों के पहचान पत्र, संयुक्त फोटो।',
-    },
-    process: {
-      mr: 'विहित नमुन्यातील अर्ज, साक्षीदारांच्या स्वाक्षरीसह ग्रामपंचायत कार्यालयात सादर करावा.',
-      en: 'Submit prescribed application form with witness signatures at GP office.',
-      hi: 'निर्धारित आवेदन प्रपत्र गवाहों के हस्ताक्षर सहित ग्राम पंचायत कार्यालय में जमा करें।',
-    },
-    fee: { mr: 'शासकीय नियमानुसार (पडताळणी आवश्यक)', en: 'As per govt rules (Verification needed)', hi: 'सरकारी नियमों के अनुसार (सत्यापन आवश्यक)' },
-    portalUrl: 'https://aaplesarkar.mahaonline.gov.in/',
-  },
-  {
-    id: 'other',
-    title: { mr: 'उत्पन्न, जात व इतर दाखले (विभाग स्पष्टीकरण)', en: 'Income, Caste & Other Certificates (Department Guide)', hi: 'आय, जाति व अन्य प्रमाणपत्र (विभाग मार्गदर्शिका)' },
-    authority: {
-      mr: 'तहसीलदार / उपविभागीय अधिकारी (SDO) / सेतू केंद्र (ग्रामपंचायत देत नाही)',
-      en: 'Tehsildar / SDO / Setu Kendra (NOT issued directly by Gram Panchayat)',
-      hi: 'तहसीलदार / उपविभागीय अधिकारी (SDO) / सेतु केंद्र (ग्राम पंचायत द्वारा जारी नहीं)',
-    },
-    eligibility: {
-      mr: 'शासकीय निकषांनुसार पात्र नागरिक.',
-      en: 'Eligible citizens as per Government of Maharashtra norms.',
-      hi: 'महाराष्ट्र शासन के मानदंडों के अनुसार पात्र नागरिक।',
-    },
-    documents: {
-      mr: 'तलाठी अहवाल, शिधापत्रिका, ओळखपत्र, शैक्षणिक/उत्पन्न पुरावे.',
-      en: 'Talathi report, ration card, ID proof, educational/income proofs.',
-      hi: 'तलाठी रिपोर्ट, राशन कार्ड, पहचान पत्र, शैक्षणिक/आय प्रमाण।',
-    },
-    process: {
-      mr: 'हे दाखले ग्रामपंचायतीऐवजी आपले सरकार पोर्टल किंवा हातकणंगले तहसील/सेतू केंद्राद्वारे दिले जातात.',
-      en: 'Issued through Aaple Sarkar portal or Hatkanangle Tehsil / Setu Kendra, not GP.',
-      hi: 'ये प्रमाणपत्र ग्राम पंचायत के बजाय आपले सरकार पोर्टल या हातकणंगले तहसील/सेतु केंद्र से जारी होते हैं।',
-    },
-    fee: { mr: 'शासकीय सेतू दरानुसार', en: 'As per Govt Setu rates', hi: 'सरकारी सेतु दरों के अनुसार' },
-    portalUrl: 'https://aaplesarkar.mahaonline.gov.in/',
-  },
+  item('birth','जन्म प्रमाणपत्र','Birth Certificate','ग्रामपंचायत क्षेत्रातील जन्म-मृत्यू नोंदणी अधिकारी','Registrar of Births and Deaths for the Gram Panchayat area','नेज ग्रामपंचायत हद्दीत नोंद झालेल्या जन्माचा पालक/कायदेशीर अर्जदार.','Parent/legal applicant for a birth registered within Nej GP limits.','रुग्णालय/जन्म नोंद पुरावा, पालकांचे ओळखपत्र आणि नोंदणी तपशील.','Hospital/birth record, parent identity proof and registration details.','जन्म नोंदणी किंवा प्रमाणपत्रासाठी कार्यालय/अधिकृत CRS सेवा वापरा. विलंबित नोंदींसाठी वेगळी परवानगी लागू होऊ शकते.','Apply through the office or authorised CRS service. Delayed registration may require additional approval.','https://dccrs.gov.in/'),
+  item('death','मृत्यू प्रमाणपत्रासाठी अर्ज','Death Certificate Application','ग्रामपंचायत क्षेत्रातील जन्म-मृत्यू नोंदणी अधिकारी','Registrar of Births and Deaths for the Gram Panchayat area','नेज ग्रामपंचायत हद्दीत नोंद झालेल्या मृत्यूचा नातेवाईक/कायदेशीर अर्जदार.','Relative/legal applicant for a death registered within Nej GP limits.','वैद्यकीय/मृत्यू नोंद, मृत व्यक्तीचे तपशील आणि अर्जदाराचे ओळखपत्र.','Medical/death record, deceased person details and applicant identity proof.','नोंदणी क्रमांकासह ग्रामपंचायत कार्यालय किंवा अधिकृत CRS पोर्टलवर अर्ज करा.','Apply at the Gram Panchayat office or authorised CRS portal with the registration details.','https://dccrs.gov.in/'),
+  item('marriage','विवाह नोंदणी प्रमाणपत्र','Marriage Registration Certificate','अधिकृत विवाह निबंधक—क्षेत्राधिकार कार्यालयात पडताळा','Authorised Marriage Registrar—confirm jurisdiction with the office','विवाह नोंदणी कायद्यानुसार पात्र वधू-वर.','Couple meeting the applicable marriage registration requirements.','वय/ओळख व पत्त्याचे पुरावे, विवाहाचा पुरावा, फोटो आणि साक्षीदार तपशील; अचूक यादी कार्यालयाकडून घ्या.','Age/identity and address proofs, marriage evidence, photographs and witness details; obtain the exact checklist from the office.','विहित अर्ज व साक्षीदारांसह सक्षम निबंधक कार्यालयात अर्ज करा; ग्रामपंचायत प्रत्येक प्रकरणात निबंधक असेलच असे नाही.','Apply to the competent registrar with the prescribed form and witnesses; the Gram Panchayat is not necessarily the registrar in every case.','https://aaplesarkar.mahaonline.gov.in/'),
+  item('residence','रहिवासी प्रमाणपत्र / स्थानिक रहिवास नोंद','Residence Certificate / Local Residence Record','स्थानिक रहिवास पडताळणी: ग्रामपंचायत; अधिवास प्रमाणपत्र: तहसील/सक्षम अधिकारी','Local residence verification: Gram Panchayat; domicile: Tehsil/competent authority','स्थानिक रहिवास नोंद आवश्यक असलेले नेजमधील रहिवासी.','Nej residents who need local residence verification.','ओळखपत्र, पत्ता पुरावा, रेशनकार्ड/घरपट्टी पावती आणि मागितलेला अर्ज.','Identity and address proof, ration card/house-tax receipt and the requested application.','ग्रामपंचायतीकडून स्थानिक नोंदीची पडताळणी मागा. शासकीय अधिवास प्रमाणपत्रासाठी आपले सरकार/तहसील सेवा वापरा.','Request verification of local records from the GP. Use Aaple Sarkar/Tehsil for a government domicile certificate.','https://aaplesarkar.mahaonline.gov.in/'),
+  item('business-permit','व्यवसाय परवाना / आस्थापना नोंद','Business Licence / Establishment Record','ग्रामपंचायत किंवा संबंधित परवाना प्राधिकरण—व्यवसायानुसार','Gram Panchayat or relevant licensing authority, depending on the business','स्थानिक नियमांनुसार परवाना/नोंद आवश्यक असलेला व्यवसायधारक.','Business operators who require a licence/registration under local rules.','व्यवसायाचा पत्ता व प्रकार, ओळखपत्र, जागेचा पुरावा आणि कार्यालयाने मागितलेली परवानगी/NOC.','Business type and address, identity proof, premises proof and any permission/NOC requested by the office.','व्यवसायाच्या प्रकारानुसार सक्षम कार्यालयात अर्ज करा; हा परवाना सर्व व्यवसायांना ग्रामपंचायतच देते असे गृहीत धरू नका.','Apply to the competent office for the business type; do not assume every business licence is issued by the GP.','https://aaplesarkar.mahaonline.gov.in/'),
+  item('property-assessment','मालमत्ता कर आकारणी उतारा / प्रमाणित नोंद','Property Tax Assessment Extract / Certified Record','ग्रामपंचायत कर व मालमत्ता नोंद विभाग','Gram Panchayat tax and property-record section','ग्रामपंचायत कर नोंदीतील संबंधित मालमत्तेचा मालक/अधिकृत अर्जदार.','Owner/authorised applicant for a property in GP tax records.','मालमत्ता क्रमांक, जुनी पावती, अर्जदाराचे ओळखपत्र आणि अधिकाराचा पुरावा.','Property number, previous receipt, applicant identity and proof of authority.','ग्रामपंचायत कर नोंद विभागाकडे प्रमाणित उताऱ्यासाठी अर्ज करा. हा उतारा मालकी हक्काचा पुरावा नाही.','Request a certified extract from the GP tax-record section. This extract is not proof of title.',''),
+  item('building-permission','बांधकाम परवानगी अर्ज','Building Permission Application','ग्रामपंचायत/सक्षम स्थानिक नियोजन प्राधिकरण—क्षेत्राधिकारानुसार','Gram Panchayat/competent local planning authority, as applicable','नियोजित बांधकामाच्या जागेचा मालक किंवा अधिकृत प्रतिनिधी.','Owner or authorised representative for the proposed site.','जमीन/मालकी पुरावा, नकाशा, बांधकाम आराखडा, कर पावती आणि तांत्रिक कागदपत्रे—कार्यालयाच्या यादीप्रमाणे.','Land/title record, site plan, building drawings, tax receipt and technical documents as listed by the authority.','बांधकाम सुरू करण्यापूर्वी क्षेत्राधिकार कार्यालयाकडून लागू परवानगी व मंजूर आराखडा घ्या.','Before construction, obtain the applicable permission and approved plan from the competent authority.','https://aaplesarkar.mahaonline.gov.in/'),
+  item('no-dues','थकबाकी नसल्याचे प्रमाणपत्र','No-Dues Certificate','ग्रामपंचायत कर/पाणीपट्टी विभाग—फक्त ग्रामपंचायत देयकांसाठी','Gram Panchayat tax/water-charge section—for GP dues only','मालमत्तेशी संबंधित कर/पाणीपट्टी नोंदीतील मालक किंवा अधिकृत अर्जदार.','Owner or authorised applicant for the property’s GP tax/water-charge record.','मालमत्ता क्रमांक, जुनी पावती आणि अर्जदाराचे ओळख/अधिकारपत्र.','Property number, previous receipt and applicant identity/authorisation.','ग्रामपंचायत विभागाकडे खाते तपासणीची विनंती करा; हे इतर कर्ज/बोजा नसल्याचे प्रमाणपत्र नाही.','Request an account check from the GP; this does not certify the absence of other loans or encumbrances.',''),
+  item('age-proof','निराधार योजनेसाठी वयाचा पुरावा','Age Proof for Niradhar Scheme','जन्म नोंदणी अधिकारी/सक्षम महसूल अधिकारी—नोंदीच्या प्रकारानुसार','Birth registrar/competent revenue authority, depending on the record','वयाचा अधिकृत पुरावा आवश्यक असलेला अर्जदार.','Applicant who needs acceptable proof of age.','जन्म नोंद, शाळा सोडल्याचा दाखला किंवा संबंधित योजनेने स्वीकारलेला वयाचा पुरावा.','Birth record, school-leaving certificate or age proof accepted by the relevant scheme.','निराधार योजनेचा निर्णय घेणाऱ्या कार्यालयाकडून स्वीकार्य पुरावा आधी तपासा; ग्रामपंचायत फक्त उपलब्ध स्थानिक नोंदी प्रमाणित करू शकते.','Confirm accepted proof with the Niradhar scheme office; the GP can certify only local records it holds.','https://aaplesarkar.mahaonline.gov.in/'),
+  item('bpl-status','दारिद्र्यरेषेखालील (BPL) स्थिती / नोंद','Below Poverty Line (BPL) Status / Record','अन्न व नागरी पुरवठा/संबंधित सक्षम प्राधिकरण','Food and Civil Supplies/competent authority','BPL लाभासाठी संबंधित अधिकृत यादीत नाव असलेले कुटुंब.','Household recorded on the relevant official list for BPL-linked services.','रेशनकार्ड, कुटुंब ओळख व योजनेने मागितलेली पात्रता कागदपत्रे.','Ration card, household identity and eligibility documents required by the scheme.','BPL स्थिती व रेशनकार्डासाठी सक्षम पुरवठा कार्यालय/अधिकृत पोर्टलशी संपर्क करा; GP स्वतंत्र BPL दर्जा निर्माण करत नाही.','Contact the competent supply office/official portal for BPL status or ration-card matters; the GP does not create BPL status independently.','https://mahafood.gov.in/'),
+  item('satbara','डिजिटल स्वाक्षरीत ७/१२ उतारा','Digitally Signed 7/12 Extract','महसूल विभाग, महाराष्ट्र','Revenue Department, Maharashtra','संबंधित जमीन अभिलेख पाहण्याचा/मिळवण्याचा अधिकार असलेला अर्जदार.','Applicant authorised to view/request the relevant land record.','गाव, सर्वे/गट क्रमांक आणि पोर्टलवरील ओळख/शुल्क प्रक्रिया.','Village, survey/group number and portal identity/payment requirements.','अधिकृत महाभूलेख/महाभूमी सेवेतून शोधा; डिजिटल स्वाक्षरीत प्रत हवी असल्यास पोर्टलवरील अधिकृत सेवा निवडा.','Search through the official Mahabhulekh/MahaBhumi service; select its official digitally signed copy service if required.','https://bhulekh.mahabhumi.gov.in/'),
+  item('8a','डिजिटल स्वाक्षरीत ८-अ उतारा','Digitally Signed 8-A Extract','महसूल विभाग, महाराष्ट्र','Revenue Department, Maharashtra','संबंधित जमीन खाते/गाव अभिलेखाशी संबंध असलेला अर्जदार.','Applicant associated with the relevant land account/village record.','गाव, खातेदार/खाते क्रमांक आणि पोर्टलवरील आवश्यक तपशील.','Village, holder/account number and details requested by the portal.','महाभूलेख/महाभूमी पोर्टलवरून ८-अ सेवा निवडा; ग्रामपंचायत स्वतंत्र डिजिटल ८-अ जारी करत नाही.','Use the 8-A service on the official portal; the Gram Panchayat does not issue a separate digital 8-A.','https://bhulekh.mahabhumi.gov.in/'),
+  item('property-card','डिजिटल स्वाक्षरीत प्रॉपर्टी कार्ड','Digitally Signed Property Card','भूमी अभिलेख विभाग, महाराष्ट्र','Land Records Department, Maharashtra','संबंधित नगर/गावठाण मालमत्ता अभिलेखासाठी अधिकृत अर्जदार.','Authorised applicant for the relevant property record.','मालमत्ता/CTS क्रमांक, क्षेत्र व पोर्टलने मागितलेली ओळख माहिती.','Property/CTS number, locality and identity details requested by the portal.','भूमी अभिलेख विभागाच्या अधिकृत सेवेत उपलब्धता तपासा; प्रत्येक ग्रामीण मालमत्तेसाठी प्रॉपर्टी कार्ड उपलब्ध असेलच असे नाही.','Check availability with the official Land Records service; a property card may not exist for every rural property.','https://mahabhumi.gov.in/'),
+  item('property-transfer','मालमत्ता हस्तांतरण / कर नोंद बदल अर्ज','Property Transfer / Tax-Record Change Application','ग्रामपंचायत कर नोंद विभाग; मालकी हस्तांतरणासाठी दुय्यम निबंधक/महसूल विभाग','Gram Panchayat tax records; title transfer through Sub-Registrar/Revenue Department','नोंद बदलासाठी मालक/वारस/अधिकृत प्रतिनिधी.','Owner/heir/authorised representative requesting a record change.','नोंदणीकृत खरेदीखत/वारस कागदपत्र, मालमत्ता क्रमांक, कर पावती व ओळखपत्र.','Registered deed/heir documents, property number, tax receipt and identity proof.','ग्रामपंचायतीकडे फक्त कर नोंद बदलासाठी अर्ज करा; कायदेशीर मालकी हस्तांतरण सक्षम निबंधक/महसूल कार्यालयात करावे.','Apply to the GP only for its tax-record change; legal title transfer must be handled by the competent registrar/revenue office.',''),
 ];
+
+

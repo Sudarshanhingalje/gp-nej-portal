@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Globe, LogIn, Menu, Search, X } from 'lucide-react';
+import { Banknote, Globe, LogIn, Menu, Search, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useUiStore } from '../../stores/uiStore';
@@ -78,6 +78,16 @@ export function Navbar({ onOpenLogin }) {
             <Search className="h-4 w-4" aria-hidden="true" />
           </button>
 
+          <Link
+            to="/services/tax"
+            aria-label={t('nav:taxPaymentAction')}
+            title={t('nav:taxPaymentTitle')}
+            className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-md bg-[#1f7a4d] px-2 text-xs font-bold text-white no-underline shadow-xs hover:bg-[#17623d] sm:px-3 sm:text-sm"
+          >
+            <Banknote className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="hidden sm:inline">{t('nav:taxPaymentAction')}</span>
+          </Link>
+
           <label className="relative inline-flex items-center">
             <Globe className="pointer-events-none absolute left-2.5 h-4 w-4 text-white" aria-hidden="true" />
             <span className="sr-only">{t('a11y:languageLabel')}</span>
@@ -89,7 +99,6 @@ export function Navbar({ onOpenLogin }) {
             >
               <option value="mr">मराठी</option>
               <option value="en">English</option>
-              <option value="hi">हिंदी</option>
             </select>
           </label>
 

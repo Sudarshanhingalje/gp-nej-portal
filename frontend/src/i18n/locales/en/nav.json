@@ -8,9 +8,11 @@
   "pride": "Village Pride",
   "gpGroup": "Gram Panchayat",
   "officials": "Officials",
+  "tenure": "Sarpanch & Upasarpanch Tenure",
   "members": "Members & Wards",
   "staff": "Staff",
   "gramSabha": "Gram Sabha",
+  "finance": "Financial Transparency",
   "committees": "GP Committees",
   "servicesGroup": "Citizen Services",
   "certificates": "Certificates",
@@ -39,5 +41,7 @@
   "siteSearch": "Search Website",
   "menuOpen": "Open main menu",
   "menuClose": "Close main menu",
-  "breadcrumbAria": "Breadcrumb"
+  "breadcrumbAria": "Breadcrumb",
+  "taxPaymentAction": "Pay tax",
+  "taxPaymentTitle": "Pay house or water tax"
 }

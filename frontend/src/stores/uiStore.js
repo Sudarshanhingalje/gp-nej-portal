@@ -6,7 +6,7 @@ const STORAGE_KEYS = {
   contrast: 'gpnej_contrast',
 };
 
-const VALID_LANGS = ['mr', 'en', 'hi'];
+const VALID_LANGS = ['mr', 'en'];
 const VALID_SIZES = ['sm', 'md', 'lg'];
 
 function readStorage(key, allowed, fallback) {

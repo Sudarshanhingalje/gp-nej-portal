@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 100" role="img" aria-label="बैलगाडी">
+  <!-- Wooden Cart Body & Wheel (facing right) -->
+  <g stroke="#7C3F16" stroke-width="2" stroke-linejoin="round">
+    <!-- Cart platform & rails -->
+    <rect x="22" y="42" width="64" height="24" rx="2" fill="#C26A2B"/>
+    <line x1="28" y1="32" x2="28" y2="62" stroke="#8C4718" stroke-width="3"/>
+    <line x1="40" y1="32" x2="40" y2="62" stroke="#8C4718" stroke-width="3"/>
+    <line x1="52" y1="32" x2="52" y2="62" stroke="#8C4718" stroke-width="3"/>
+    <line x1="64" y1="32" x2="64" y2="62" stroke="#8C4718" stroke-width="3"/>
+    <line x1="76" y1="32" x2="76" y2="62" stroke="#8C4718" stroke-width="3"/>
+    <line x1="22" y1="36" x2="84" y2="36" stroke="#9A4E1A" stroke-width="2.5"/>
+  </g>
+
+  <!-- Farmer & Woman seated in cart -->
+  <g>
+    <!-- Woman -->
+    <circle cx="44" cy="30" r="5" fill="#D99B78"/>
+    <path d="M36 42 Q44 34 52 42 Z" fill="#65A30D"/>
+    <!-- Driver -->
+    <circle cx="64" cy="28" r="5.5" fill="#C6865C"/>
+    <path d="M58 24 Q64 20 70 24 Z" fill="#0284C7"/>
+    <path d="M56 42 Q64 33 72 42 Z" fill="#0D9488"/>
+    <path d="M68 35 Q85 18 100 22" fill="none" stroke="#7C3F16" stroke-width="1.2"/>
+  </g>
+
+  <!-- Large Cart Wheel -->
+  <g transform="translate(46,66)">
+    <circle r="22" fill="none" stroke="#B45309" stroke-width="4.5"/>
+    <circle r="5" fill="#7C3F16"/>
+    <line x1="-20" y1="0" x2="20" y2="0" stroke="#92400E" stroke-width="2"/>
+    <line x1="0" y1="-20" x2="0" y2="20" stroke="#92400E" stroke-width="2"/>
+    <line x1="-14" y1="-14" x2="14" y2="14" stroke="#92400E" stroke-width="2"/>
+    <line x1="14" y1="-14" x2="-14" y2="14" stroke="#92400E" stroke-width="2"/>
+  </g>
+
+  <!-- Yoke Pole -->
+  <line x1="76" y1="56" x2="142" y2="48" stroke="#9A4E1A" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Two Bullocks (facing right) -->
+  <g>
+    <!-- Back Bullock -->
+    <ellipse cx="118" cy="56" rx="18" ry="12" fill="#E2E8F0"/>
+    <rect x="104" y="64" width="4" height="22" rx="1.5" fill="#CBD5E1"/>
+    <rect x="128" y="64" width="4" height="22" rx="1.5" fill="#CBD5E1"/>
+    <circle cx="138" cy="48" r="8" fill="#E2E8F0"/>
+    <path d="M134 41 Q130 28 136 25" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M142 41 Q146 28 140 25" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Front Bullock -->
+    <ellipse cx="128" cy="60" rx="19" ry="13" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <rect x="113" y="68" width="4.5" height="24" rx="1.5" fill="#E2E8F0"/>
+    <rect x="137" y="68" width="4.5" height="24" rx="1.5" fill="#E2E8F0"/>
+    <circle cx="149" cy="52" r="8.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <ellipse cx="155" cy="55" rx="4" ry="3" fill="#475569"/>
+    <path d="M145 45 Q141 31 147 28" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M153 45 Q157 31 151 28" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+</svg>

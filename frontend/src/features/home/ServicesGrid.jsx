@@ -6,7 +6,6 @@ import {
   QrCode,
   ScrollText,
   Users2,
-  Waves,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -18,7 +17,6 @@ const SERVICE_CARDS = [
   { key: 'Cert', icon: FileCheck2, to: '/services/certificates/birth' },
   { key: 'Res', icon: ScrollText, to: '/services/certificates/residence' },
   { key: 'Tax', icon: QrCode, to: '/services/tax' },
-  { key: 'WaterConn', icon: Waves, to: '/services/water-connection' },
   { key: 'Forms', icon: FileText, to: '/services/forms' },
   { key: 'GramSabha', icon: Users2, to: '/gram-sabha' },
   { key: 'Water', icon: Droplets, to: '/facilities/water' },

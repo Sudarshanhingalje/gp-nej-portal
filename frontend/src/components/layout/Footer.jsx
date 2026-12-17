@@ -9,7 +9,7 @@ import { Dialog, DialogContent } from '../ui/dialog';
 const SOCIAL_LINKS = [
   {
     name: 'WhatsApp',
-    label: 'व्हॉट्सअॅप चॅनेल',
+    label: { mr: 'व्हॉट्सअॅप चॅनेल', en: 'WhatsApp Channel' },
     href: 'https://whatsapp.com',
     bg: 'bg-[#25D366] hover:bg-[#1EBE57]',
     icon: (
@@ -20,7 +20,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'Facebook',
-    label: 'फेसबुक पेज',
+    label: { mr: 'फेसबुक पेज', en: 'Facebook Page' },
     href: 'https://facebook.com',
     bg: 'bg-[#1877F2] hover:bg-[#1464D0]',
     icon: (
@@ -31,7 +31,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'Instagram',
-    label: 'इंस्टाग्राम पेज',
+    label: { mr: 'इंस्टाग्राम पेज', en: 'Instagram Page' },
     href: 'https://instagram.com',
     bg: 'bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] hover:opacity-90',
     icon: (
@@ -98,6 +98,9 @@ export function Footer() {
             <button type="button" onClick={() => setPolicyModal('a11y')} className="cursor-pointer text-left text-sm text-white/90 underline hover:text-[var(--color-focus)]">
               {t('common:accessibilityStatement')}
             </button>
+            <button type="button" onClick={() => setPolicyModal('cookies')} className="cursor-pointer text-left text-sm text-white/90 underline hover:text-[var(--color-focus)]">
+              {language === 'en' ? 'Cookies & Storage Notice' : 'कुकीज व स्टोरेज धोरण'}
+            </button>
             <Link to="/admin/login" className="text-sm text-[var(--color-focus)] underline">
               {t('nav:adminLogin')}
             </Link>
@@ -108,25 +111,32 @@ export function Footer() {
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-[var(--color-focus)]">सोशल मीडिया व सुविधा</h2>
+          <h2 className="text-lg font-bold text-[var(--color-focus)]">
+            {language === 'en' ? 'Social Media & Accessibility' : 'सोशल मीडिया व सुविधा'}
+          </h2>
           <p className="mt-1.5 text-xs text-white/85">
-            ग्रामपंचायत नेजच्या अधिकृत सोशल मीडिया पेजेसला फॉलो करा:
+            {language === 'en'
+              ? 'Follow the official social media pages of Gram Panchayat Nej:'
+              : 'ग्रामपंचायत नेजच्या अधिकृत सोशल मीडिया पेजेसला फॉलो करा:'}
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
-            {SOCIAL_LINKS.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={item.label}
-                title={item.label}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-white no-underline shadow-xs transition-all ${item.bg}`}
-              >
-                {item.icon}
-                <span>{item.name}</span>
-              </a>
-            ))}
+            {SOCIAL_LINKS.map((item) => {
+              const itemLabel = localize(item.label, language);
+              return (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={itemLabel}
+                  title={itemLabel}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-white no-underline shadow-xs transition-all ${item.bg}`}
+                >
+                  {item.icon}
+                  <span>{item.name}</span>
+                </a>
+              );
+            })}
           </div>
 
           <div className="mt-4 flex flex-wrap items-center gap-1.5">
@@ -165,11 +175,13 @@ export function Footer() {
       <Dialog open={Boolean(policyModal)} onOpenChange={(open) => !open && setPolicyModal(null)}>
         <DialogContent
           title={
-            policyModal === 'privacy'
-              ? t('common:privacyPolicy')
-              : policyModal === 'terms'
-                ? t('common:termsTitle')
-                : t('common:accessibilityStatement')
+              policyModal === 'privacy'
+                ? t('common:privacyPolicy')
+                : policyModal === 'terms'
+                  ? t('common:termsTitle')
+                  : policyModal === 'cookies'
+                    ? language === 'en' ? 'Cookies & Storage Notice' : 'कुकीज व स्टोरेज धोरण'
+                    : t('common:accessibilityStatement')
           }
         >
           <p className="text-base leading-relaxed">
@@ -177,7 +189,11 @@ export function Footer() {
               ? t('common:privacyText')
               : policyModal === 'terms'
                 ? t('common:termsText')
-                : t('common:accessibilityText')}
+                : policyModal === 'cookies'
+                  ? language === 'en'
+                    ? 'This static portal does not use third-party tracking or advertising cookies. Only your selected language, font size, and local visitor counter are stored safely in your browser.'
+                    : 'हे स्टॅटिक पोर्टल कोणतेही थर्ड-पार्टी ट्रॅकिंग किंवा जाहिरात कुकीज वापरत नाही. फक्त भाषा, अक्षर आकार आणि व्हिजिटर संख्या तुमच्या ब्राउझरमध्ये स्थानिकरीत्या साठवली जाते.'
+                  : t('common:accessibilityText')}
           </p>
         </DialogContent>
       </Dialog>

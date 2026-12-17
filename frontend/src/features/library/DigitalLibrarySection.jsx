@@ -41,6 +41,7 @@ startxref
 
 export function DigitalLibrarySection() {
   const language = useUiStore((s) => s.language);
+  const isEn = language === 'en';
   const [cat, setCat] = useState('all');
   const [search, setSearch] = useState('');
   const [readingBook, setReadingBook] = useState(null);
@@ -97,7 +98,7 @@ export function DigitalLibrarySection() {
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="पुस्तक किंवा लेखक शोधा..."
+            placeholder={isEn ? 'Search book or author...' : 'पुस्तक किंवा लेखक शोधा...'}
             className="pl-9"
           />
         </div>
@@ -112,7 +113,7 @@ export function DigitalLibrarySection() {
                   <BookOpen className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <Badge variant="neutral">
-                  PDF • {formatNumber(book.pages, language)} पाने • {book.size}
+                  PDF • {formatNumber(book.pages, language)} {isEn ? 'pages' : 'पाने'} • {book.size}
                 </Badge>
               </div>
 
@@ -132,11 +133,11 @@ export function DigitalLibrarySection() {
               <div className="mt-auto flex gap-2 pt-2">
                 <Button size="sm" variant="primary" className="flex-1" onClick={() => handleRead(book)}>
                   <Eye className="h-4 w-4" aria-hidden="true" />
-                  <span>वाचा (Read)</span>
+                  <span>{isEn ? 'Read' : 'वाचा (Read)'}</span>
                 </Button>
                 <Button size="sm" variant="outline" className="flex-1" onClick={() => handleDownload(book)}>
                   <Download className="h-4 w-4" aria-hidden="true" />
-                  <span>डाउनलोड</span>
+                  <span>{isEn ? 'Download' : 'डाउनलोड'}</span>
                 </Button>
               </div>
             </CardContent>
@@ -171,7 +172,7 @@ export function DigitalLibrarySection() {
               <div className="flex justify-end">
                 <Button size="sm" variant="primary" onClick={() => handleDownload(readingBook)}>
                   <Download className="h-4 w-4" aria-hidden="true" />
-                  <span>PDF डाउनलोड करा</span>
+                  <span>{isEn ? 'Download PDF' : 'PDF डाउनलोड करा'}</span>
                 </Button>
               </div>
             </div>

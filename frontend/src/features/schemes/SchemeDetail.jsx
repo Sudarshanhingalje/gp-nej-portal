@@ -19,7 +19,7 @@ export function SchemeDetail() {
     <Card className="border-t-4 border-t-[var(--color-gold)]">
       <CardContent className="space-y-4">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="success">{t('schemes:statusActive')}</Badge>
+          <Badge variant={scheme.status === 'reference' ? 'neutral' : 'success'}>{t(scheme.status === 'reference' ? 'schemes:statusReference' : 'schemes:statusActive')}</Badge>
           <span className="text-xs text-[var(--color-text-muted)]">
             {t('schemes:updatedAt')}: {formatDate(scheme.updatedAt, language)}
           </span>
@@ -46,6 +46,10 @@ export function SchemeDetail() {
           <div>
             <dt className="text-sm font-bold text-[var(--color-primary)]">{t('schemes:docs')}</dt>
             <dd className="m-0 mt-1 text-sm">{localize(scheme.docs, language)}</dd>
+          </div>
+          <div className="md:col-span-2">
+            <dt className="text-sm font-bold text-[var(--color-primary)]">{t('schemes:process')}</dt>
+            <dd className="m-0 mt-1 text-sm">{localize(scheme.process, language) || t('schemes:processVerify')}</dd>
           </div>
         </dl>
 
@@ -74,3 +78,5 @@ export function SchemeDetail() {
     </Card>
   );
 }
+
+

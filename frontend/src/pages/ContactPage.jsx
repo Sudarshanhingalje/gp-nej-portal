@@ -5,6 +5,7 @@ import { Section } from '../components/common/Section';
 import { SectionTitle } from '../components/common/SectionTitle';
 import { Card, CardContent } from '../components/ui/card';
 import { EmergencyNumbers } from '../features/contact/EmergencyNumbers';
+import { VillageDirectory } from '../features/contact/VillageDirectory';
 
 export default function ContactPage() {
   const { t } = useTranslation(['contact', 'common']);
@@ -42,6 +43,8 @@ export default function ContactPage() {
             </CardContent>
           </Card>
         </div>
+
+        <VillageDirectory />
       </Section>
       <EmergencyNumbers />
     </>

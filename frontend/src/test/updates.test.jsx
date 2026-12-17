@@ -41,14 +41,17 @@ describe('GP Nej Static Site & Digital Library', () => {
     await i18n.changeLanguage('mr');
   });
 
-  it('shows Digital Library in Navbar, moves Gallery under About, and removes Complaint/Track', async () => {
+  it('places Digital Library under Facilities, moves Gallery under About, and removes Complaint/Track', async () => {
     const user = userEvent.setup();
     renderWithProviders(<Navbar onOpenLogin={() => {}} />);
 
-    expect(screen.getByRole('link', { name: /डिजिटल ग्रंथालय/i })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /डिजिटल ग्रंथालय/i })).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /गावाविषयी/i }));
     expect(await screen.findByRole('menuitem', { name: /गॅलरी/i })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /सुविधा/i }));
+    expect(await screen.findByRole('menuitem', { name: /डिजिटल ग्रंथालय/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /नागरिक सेवा/i }));
     expect(screen.queryByRole('menuitem', { name: /तक्रार/i })).not.toBeInTheDocument();
@@ -135,3 +138,4 @@ describe('GP Nej Static Site & Digital Library', () => {
     });
   });
 });
+

@@ -72,7 +72,7 @@ export function SchemesSection({ showViewAll = false, asHeading = 'h2' }) {
                 <Award className="mt-1 h-6 w-6 shrink-0 text-[var(--color-gold)]" aria-hidden="true" />
                 <div className="flex-1 space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Badge variant="success">{t('schemes:statusActive')}</Badge>
+                    <Badge variant={scheme.status === 'reference' ? 'neutral' : 'success'}>{t(scheme.status === 'reference' ? 'schemes:statusReference' : 'schemes:statusActive')}</Badge>
                     <span className="text-xs text-[var(--color-text-muted)]">
                       {localize(scheme.dept, language)}
                     </span>
@@ -98,3 +98,4 @@ export function SchemesSection({ showViewAll = false, asHeading = 'h2' }) {
     </Section>
   );
 }
+

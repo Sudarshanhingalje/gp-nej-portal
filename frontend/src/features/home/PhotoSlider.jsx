@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { HERO_SLIDES } from '../../data/media';
-import { formatNumber } from '../../lib/format';
 import { localize } from '../../lib/localize';
 import { useUiStore } from '../../stores/uiStore';
 import { Badge } from '../../components/ui/badge';
@@ -14,133 +13,50 @@ export function PhotoSlider() {
   const touchStartX = useRef(null);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 6000);
-    return () => clearInterval(timer);
+    let timer;
+    const start = () => { if (!document.hidden) timer = window.setInterval(() => setIndex((n) => (n + 1) % HERO_SLIDES.length), 6500); };
+    const stop = () => { window.clearInterval(timer); timer = undefined; };
+    const onVisibility = () => { stop(); start(); };
+    start();
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => { stop(); document.removeEventListener('visibilitychange', onVisibility); };
   }, []);
 
-  const prevSlide = () => setIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
-  const nextSlide = () => setIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-
-  const handleTouchStart = (e) => {
-    touchStartX.current = e.touches[0]?.clientX ?? null;
-  };
-
-  const handleTouchEnd = (e) => {
+  const changeSlide = (step) => setIndex((n) => (n + step + HERO_SLIDES.length) % HERO_SLIDES.length);
+  const handleTouchStart = (event) => { touchStartX.current = event.touches[0]?.clientX ?? null; };
+  const handleTouchEnd = (event) => {
     if (touchStartX.current === null) return;
-    const diff = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
-    if (Math.abs(diff) > 40) {
-      if (diff > 0) prevSlide();
-      else nextSlide();
-    }
+    const distance = (event.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
+    if (Math.abs(distance) > 45) changeSlide(distance > 0 ? -1 : 1);
     touchStartX.current = null;
   };
 
   return (
-    <div
-      className="relative w-full overflow-hidden bg-[#012348]"
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
-      role="region"
-      aria-roledescription="carousel"
-      aria-label={t('home:heroTitle')}
-    >
-      <div
-        className="flex"
-        style={{
-          transform: `translateX(-${index * 100}%)`,
-          transition: 'transform 800ms ease-in-out',
-        }}
-      >
-        {HERO_SLIDES.map((slide, idx) => (
-          <div key={slide.id} className="relative w-full shrink-0">
-            <img
-              src={slide.src}
-              alt={localize(slide.alt, language)}
-              width={slide.width}
-              height={slide.height}
-              loading={idx === 0 ? 'eager' : 'lazy'}
-              onError={(e) => {
-                e.currentTarget.onerror = null;
-                e.currentTarget.src = '/images/slide-village-gate.jpg';
-              }}
-              className="h-[260px] w-full object-cover object-center sm:h-[360px] lg:h-[440px]"
-            />
+    <section className="relative isolate h-[360px] overflow-hidden bg-[#0d1730] sm:h-[430px] lg:h-[520px]" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} role="region" aria-roledescription="carousel" aria-label={t('home:heroTitle')}>
+      {HERO_SLIDES.map((slide, idx) => (
+        <div key={slide.id} className={idx === index ? 'absolute inset-0 opacity-100 transition-opacity duration-1000 motion-reduce:transition-none' : 'pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-1000 motion-reduce:transition-none'} aria-hidden={idx !== index} inert={idx !== index}>
+          <img src={idx === index || idx === (index + 1) % HERO_SLIDES.length ? slide.src : undefined} alt={localize(slide.alt, language)} width={slide.width} height={slide.height} loading={idx === 0 ? 'eager' : 'lazy'} fetchPriority={idx === 0 ? 'high' : 'auto'} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/images/slide-village-gate.jpg'; }} className={idx === index ? 'h-full w-full scale-105 object-cover object-center transition-transform duration-[7000ms] ease-out motion-reduce:transform-none motion-reduce:transition-none' : 'h-full w-full scale-100 object-cover object-center'} />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0d1730]/80 via-[#0d1730]/35 to-transparent" aria-hidden="true" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0d1730]/90 via-[#0d1730]/15 to-[#0d1730]/10" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 mx-auto w-full max-w-[1440px] px-5 pb-14 sm:px-9 sm:pb-16 lg:px-12">
+            {slide.topLabel && localize(slide.topLabel, language) !== localize(slide.caption, language) && <span className="mb-3 inline-flex rounded-full bg-[#1f7a4d] px-4 py-1.5 text-xs font-bold text-white shadow-lg sm:text-sm">{localize(slide.topLabel, language)}</span>}
+            {slide.isSample && !slide.topLabel && <Badge variant="sample">{t('common:sampleImageBadge')}</Badge>}
             {idx === 0 ? (
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-black/45"
-              />
-            ) : null}
-            {slide.topLabel ? (
-              <div className="absolute top-3 left-4 rounded-full bg-[#065F46]/90 px-3.5 py-1.5 text-xs font-bold text-white shadow-md sm:text-sm">
-                {localize(slide.topLabel, language)}
-              </div>
-            ) : slide.isSample ? (
-              <div className="absolute top-3 left-4">
-                <Badge variant="sample">{t('common:sampleImageBadge')}</Badge>
-              </div>
-            ) : null}
-
-            {idx === 0 ? (
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-4 pt-16 pb-9 text-left sm:px-8 lg:px-12">
-                <div className="mx-auto max-w-[1440px]">
-                  <h1 className="max-w-3xl text-xl font-extrabold tracking-tight text-white drop-shadow-sm sm:text-3xl lg:text-[34px]">
-                    {t('home:heroTitle')}
-                  </h1>
-                  <p className="mt-1.5 max-w-2xl text-xs leading-relaxed font-medium text-white/95 drop-shadow-sm sm:text-sm lg:text-base">
-                    {t('home:heroSubtitle')}
-                  </p>
+              <>
+                <h1 className="max-w-3xl text-3xl leading-tight font-extrabold tracking-tight text-white drop-shadow-lg sm:text-4xl lg:text-6xl">{t('home:heroHeadline')}</h1>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed font-medium text-white/95 drop-shadow sm:text-base lg:text-lg">{t('home:heroSubtitle')}</p>
+                <div className="pointer-events-auto mt-5 flex flex-wrap gap-3">
+                  <Link to="/services/tax" className="inline-flex min-h-11 items-center rounded-xl bg-[#e8730c] px-5 py-2.5 text-sm font-bold text-white no-underline shadow-lg transition-colors hover:bg-[#cf6405]">{t('home:heroActionServices')}</Link>
+                  <Link to="/schemes" className="inline-flex min-h-11 items-center rounded-xl border border-white/75 bg-white/15 px-5 py-2.5 text-sm font-bold text-white no-underline backdrop-blur-sm transition-colors hover:bg-white hover:text-[#14213d]">{t('home:heroActionSchemes')}</Link>
                 </div>
-              </div>
-            ) : (
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-4 pt-8 pb-8 text-xs text-white sm:px-8 sm:text-sm">
-                {localize(slide.caption, language)}
-              </div>
-            )}
+              </>
+            ) : <h2 className="max-w-3xl text-3xl leading-tight font-extrabold tracking-tight text-white drop-shadow-lg sm:text-4xl lg:text-6xl">{localize(slide.caption, language)}</h2>}
           </div>
-        ))}
+        </div>
+      ))}
+      <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2.5" role="group" aria-label={t('home:slideDotGroup')}>
+        {HERO_SLIDES.map((slide, idx) => <button key={slide.id} type="button" onClick={() => setIndex(idx)} aria-label={t('home:slideDot', { num: idx + 1 })} aria-current={idx === index ? 'true' : undefined} className={idx === index ? 'h-2.5 w-8 rounded-full bg-[#e8730c] ring-2 ring-white/80 transition-all' : 'h-2.5 w-2.5 rounded-full bg-white/70 ring-1 ring-white/70 transition-all hover:bg-white'} />)}
       </div>
-
-      {/* Top-right slide counter pill like reference screenshot */}
-      <div className="absolute top-3 right-4 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">
-        {formatNumber(index + 1, language)} / {formatNumber(HERO_SLIDES.length, language)}
-      </div>
-
-      <button
-        type="button"
-        onClick={prevSlide}
-        aria-label={t('home:prevSlide')}
-        className="touch-target absolute top-1/2 left-3 flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/75 p-2 text-[#111827] shadow-md hover:bg-white"
-      >
-        <ChevronLeft className="h-6 w-6" aria-hidden="true" />
-      </button>
-
-      <button
-        type="button"
-        onClick={nextSlide}
-        aria-label={t('home:nextSlide')}
-        className="touch-target absolute top-1/2 right-3 flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/75 p-2 text-[#111827] shadow-md hover:bg-white"
-      >
-        <ChevronRight className="h-6 w-6" aria-hidden="true" />
-      </button>
-
-      {/* Center bottom pill dots matching reference screenshot */}
-      <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2">
-        {HERO_SLIDES.map((slide, idx) => (
-          <button
-            key={slide.id}
-            type="button"
-            onClick={() => setIndex(idx)}
-            aria-label={t('home:slideDot', { num: idx + 1 })}
-            aria-current={idx === index}
-            className={`h-2.5 cursor-pointer rounded-full transition-all ${
-              idx === index ? 'w-7 bg-white' : 'w-2.5 bg-white/60'
-            }`}
-          />
-        ))}
-      </div>
-    </div>
+    </section>
   );
 }

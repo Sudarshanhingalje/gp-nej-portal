@@ -8,9 +8,11 @@
   "pride": "गावाचा अभिमान",
   "gpGroup": "ग्रामपंचायत",
   "officials": "पदाधिकारी",
+  "tenure": "सरपंच व उपसरपंच कार्यकाळ",
   "members": "सदस्य व प्रभाग",
   "staff": "कर्मचारी",
   "gramSabha": "ग्रामसभा",
+  "finance": "आर्थिक पारदर्शकता",
   "committees": "ग्रामपंचायत समित्या",
   "servicesGroup": "नागरिक सेवा",
   "certificates": "दाखले व प्रमाणपत्रे",
@@ -39,5 +41,7 @@
   "siteSearch": "वेबसाइट शोधा",
   "menuOpen": "मुख्य मेनू उघडा",
   "menuClose": "मुख्य मेनू बंद करा",
-  "breadcrumbAria": "मार्गक्रमण पत्ता"
+  "breadcrumbAria": "मार्गक्रमण पत्ता",
+  "taxPaymentAction": "कर भरा",
+  "taxPaymentTitle": "घरपट्टी व पाणीपट्टी भरण्यासाठी"
 }

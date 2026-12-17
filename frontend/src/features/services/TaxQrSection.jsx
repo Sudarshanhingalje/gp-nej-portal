@@ -1,6 +1,7 @@
 import { Phone, QrCode, ShieldAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { usePortalStore } from '../../stores/portalStore';
+import { OFFICE_INFO } from '../../data/committees';
 import { Badge } from '../../components/ui/badge';
 import { Card, CardContent } from '../../components/ui/card';
 
@@ -23,7 +24,7 @@ function SampleQrSvg({ label }) {
   );
 }
 
-function QrCard({ title, instruction, qrDataUrl, demoBadge, receiptNotice }) {
+function QrCard({ title, instruction, qrDataUrl, demoBadge, receiptNotice, officePhone, phoneLabel, phonePlaceholder }) {
   return (
     <Card className="service-tile h-full rounded-2xl transition-shadow hover:shadow-md">
       <CardContent className="flex min-h-[26rem] flex-col items-center gap-4 p-6 text-center sm:p-7">
@@ -46,9 +47,10 @@ function QrCard({ title, instruction, qrDataUrl, demoBadge, receiptNotice }) {
             <Badge variant="sample">{demoBadge}</Badge>
           </>
         )}
-        <p className="flex items-center gap-1.5 rounded bg-[var(--color-surface-muted)] px-3 py-2 text-xs font-semibold text-[var(--color-primary)]">
+        <p className="mb-0 rounded bg-[var(--color-surface-muted)] px-3 py-2 text-xs leading-5 font-semibold text-[var(--color-primary)]">{receiptNotice}</p>
+        <p className="mb-0 flex items-center gap-1.5 rounded bg-[var(--color-surface-muted)] px-3 py-2 text-xs leading-5 font-semibold text-[var(--color-primary)]">
           <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>{receiptNotice}</span>
+          <span>{phoneLabel}: {officePhone ? <a href={'tel:' + officePhone.replace(/[^\d+]/g, '')} className="underline">{officePhone}</a> : phonePlaceholder}</span>
         </p>
       </CardContent>
     </Card>
@@ -75,7 +77,7 @@ export function TaxQrSection() {
             instruction={`${t('services:qrPropertyInstruction')} / ${t('services:qrWaterInstruction')}`}
             qrDataUrl={qrConfig.propertyQrDataUrl}
             demoBadge={t('services:qrDemoBadge')}
-            receiptNotice={`${t('services:qrReceiptNotice')} (${t('officials:phonePlaceholder')})`}
+            receiptNotice={t('services:qrReceiptNotice')} officePhone={OFFICE_INFO.phoneNumber} phoneLabel={t('services:officePhoneLabel')} phonePlaceholder={t('officials:phonePlaceholder')}
           />
         </div>
       ) : (
@@ -85,14 +87,14 @@ export function TaxQrSection() {
             instruction={t('services:qrPropertyInstruction')}
             qrDataUrl={qrConfig.propertyQrDataUrl}
             demoBadge={t('services:qrDemoBadge')}
-            receiptNotice={`${t('services:qrReceiptNotice')} (${t('officials:phonePlaceholder')})`}
+            receiptNotice={t('services:qrReceiptNotice')} officePhone={OFFICE_INFO.phoneNumber} phoneLabel={t('services:officePhoneLabel')} phonePlaceholder={t('officials:phonePlaceholder')}
           />
           <QrCard
             title={t('services:qrWaterInstruction')}
             instruction={t('services:qrWaterInstruction')}
             qrDataUrl={qrConfig.waterQrDataUrl}
             demoBadge={t('services:qrDemoBadge')}
-            receiptNotice={`${t('services:qrReceiptNotice')} (${t('officials:phonePlaceholder')})`}
+            receiptNotice={t('services:qrReceiptNotice')} officePhone={OFFICE_INFO.phoneNumber} phoneLabel={t('services:officePhoneLabel')} phonePlaceholder={t('officials:phonePlaceholder')}
           />
         </div>
       )}

@@ -67,7 +67,7 @@ export function CertificateDetail() {
           </dl>
 
           <div className="flex flex-wrap gap-3 pt-2">
-            <a
+            {cert.portalUrl ? <a
               href={cert.portalUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -75,7 +75,7 @@ export function CertificateDetail() {
             >
               <span>{t('services:certPortalLink')}</span>
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            </a>
+            </a> : <Link to="/contact" className="inline-flex min-h-[46px] items-center rounded-xl bg-[var(--color-primary)] px-5 py-2.5 text-sm font-bold text-white no-underline">{t('nav:contact')}</Link>}
             <Link
               to="/services/forms"
               className="inline-flex min-h-[46px] items-center rounded-xl border border-[var(--color-border)] px-5 py-2.5 text-sm font-bold text-[var(--color-primary)] no-underline transition-colors hover:bg-[var(--color-surface-muted)]"
@@ -88,3 +88,4 @@ export function CertificateDetail() {
     </div>
   );
 }
+

@@ -10,9 +10,11 @@ const CensusPage = lazy(() => import('../pages/CensusPage'));
 const MapPage = lazy(() => import('../pages/MapPage'));
 const PridePage = lazy(() => import('../pages/PridePage'));
 const OfficialsPage = lazy(() => import('../pages/OfficialsPage'));
+const TenurePage = lazy(() => import('../pages/TenurePage'));
 const MembersPage = lazy(() => import('../pages/MembersPage'));
 const StaffPage = lazy(() => import('../pages/StaffPage'));
 const GramSabhaPage = lazy(() => import('../pages/GramSabhaPage'));
+const FinancePage = lazy(() => import('../pages/FinancePage'));
 const CommitteesPage = lazy(() => import('../pages/CommitteesPage'));
 const ServicesPage = lazy(() => import('../pages/ServicesPage'));
 const CertificateDetailPage = lazy(() => import('../pages/CertificateDetailPage'));
@@ -54,9 +56,11 @@ export const router = createBrowserRouter([
       { path: '/map', element: <MapPage /> },
       { path: '/pride', element: <PridePage /> },
       { path: '/gp/officials', element: <OfficialsPage /> },
+      { path: '/gp/tenure', element: <TenurePage /> },
       { path: '/gp/members', element: <MembersPage /> },
       { path: '/gp/staff', element: <StaffPage /> },
       { path: '/gram-sabha', element: <GramSabhaPage /> },
+      { path: '/gp/finance', element: <FinancePage /> },
       { path: '/gp/committees', element: <CommitteesPage /> },
       { path: '/services', element: <ServicesPage /> },
       { path: '/services/certificates/:type', element: <CertificateDetailPage /> },
@@ -94,3 +98,4 @@ export const router = createBrowserRouter([
     ],
   },
 ]);
+

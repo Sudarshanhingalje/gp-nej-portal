@@ -8,8 +8,8 @@ const prodCspPlugin = () => ({
     if (ctx.server) return html;
     const csp = [
       "default-src 'self'",
-      "img-src 'self' data: https://*.tile.openstreetmap.org",
-      'frame-src https://www.openstreetmap.org',
+      "img-src 'self' data: blob: https:",
+      'frame-src \'self\' blob: https://maps.google.com https://www.google.com',
       "script-src 'self'",
       "style-src 'self' 'unsafe-inline'",
       "font-src 'self' data:",

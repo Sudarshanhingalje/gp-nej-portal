@@ -1,81 +1,82 @@
 import { useMemo, useState } from 'react';
-import { Printer, Search } from 'lucide-react';
+import { ArrowDownToLine, ExternalLink, FileText, Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { FORMS_DATA } from '../../data/forms';
 import { localize } from '../../lib/localize';
 import { useUiStore } from '../../stores/uiStore';
 import { EmptyState } from '../../components/common/EmptyState';
 import { Badge } from '../../components/ui/badge';
-import { Button } from '../../components/ui/button';
 import { Card, CardContent } from '../../components/ui/card';
-import { Input, Select } from '../../components/ui/input';
+import { Input } from '../../components/ui/input';
+
+const PAGE_SIZE = 8;
+const CATEGORIES = ['all', 'self', 'gp', 'water', 'tax', 'land'];
 
 export function FormsCenter() {
-  const { t } = useTranslation(['services', 'common']);
+  const { t, i18n } = useTranslation(['services', 'common']);
   const language = useUiStore((s) => s.language);
   const [search, setSearch] = useState('');
-  const [dept, setDept] = useState('all');
-
+  const [category, setCategory] = useState('all');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return FORMS_DATA.filter((f) => {
-      if (dept !== 'all' && f.dept !== dept) return false;
-      if (!q) return true;
-      return localize(f.name, language).toLowerCase().includes(q);
-    });
-  }, [search, dept, language]);
+    const q = search.trim().toLocaleLowerCase();
+    return FORMS_DATA.filter((form) => (category === 'all' || (form.category || form.dept) === category) &&
+      (!q || [form.name, form.purpose].some((value) => localize(value, language).toLocaleLowerCase().includes(q))));
+  }, [search, category, language]);
+  const sizeLabel = (bytes) => new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 1 }).format(bytes / 1024);
 
   return (
     <div className="service-detail-layout space-y-6">
-      <div className="service-filter-panel flex flex-col gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
-        <div className="relative flex-1 sm:max-w-sm">
+      <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-4 sm:p-5">
+        <p className="mb-1 text-sm font-bold text-[var(--color-primary)]">{t('services:formsIntroTitle')}</p>
+        <p className="mb-0 text-sm leading-6 text-[var(--color-text-muted)]">{t('services:formsAvailabilityNote')}</p>
+      </div>
+      <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-sm sm:p-5">
+        <label className="relative block">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted)]" aria-hidden="true" />
-          <Input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder={t('services:formsSearchPlaceholder')}
-            aria-label={t('services:formsSearchPlaceholder')}
-            className="pl-9"
-          />
+          <Input type="search" value={search} onChange={(e) => { setSearch(e.target.value); setVisibleCount(PAGE_SIZE); }} placeholder={t('services:formsSearchPlaceholder')} aria-label={t('services:formsSearchPlaceholder')} className="pl-10" />
+        </label>
+        <div className="mt-4 flex gap-2 overflow-x-auto pb-1" role="group" aria-label={t('services:formsCategoryLabel')}>
+          {CATEGORIES.map((key) => {
+            const count = key === 'all' ? FORMS_DATA.length : FORMS_DATA.filter((form) => (form.category || form.dept) === key).length;
+            return <button key={key} type="button" onClick={() => { setCategory(key); setVisibleCount(PAGE_SIZE); }} aria-pressed={category === key} className={category === key ? 'min-h-10 shrink-0 rounded-full border border-[var(--color-primary)] bg-[var(--color-primary)] px-4 text-sm font-semibold text-white' : 'min-h-10 shrink-0 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-4 text-sm font-semibold text-[var(--color-text)] hover:bg-[var(--color-surface-muted)]'}>
+              {t('services:formsCategory.' + key)} <span className="ml-1 opacity-75">({count})</span>
+            </button>;
+          })}
         </div>
-        <Select value={dept} onChange={(e) => setDept(e.target.value)} className="sm:w-56" aria-label={t('services:deptAll')}>
-          <option value="all">{t('services:deptAll')}</option>
-          <option value="gp">{t('services:deptGp')}</option>
-          <option value="water">{t('services:deptWater')}</option>
-          <option value="tax">{t('services:deptTax')}</option>
-        </Select>
       </div>
 
-      {filtered.length === 0 ? (
-        <EmptyState />
-      ) : (
-        <div className="service-grid grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((form) => (
-            <Card key={form.id} className="service-tile flex h-full flex-col justify-between rounded-2xl transition-all hover:-translate-y-1 hover:border-[var(--color-gold)] hover:shadow-md">
-              <CardContent className="flex h-full flex-col items-start gap-3 p-5 sm:p-6">
-                <div className="flex items-center justify-between gap-2">
-                  <Badge variant="sample">{t('common:sampleBadge')}</Badge>
-                  <span className="text-xs font-semibold text-[var(--color-text-muted)]">{form.year}</span>
-                </div>
-                <h3 className="text-lg font-bold text-[var(--color-primary)]">
-                  {localize(form.name, language)}
-                </h3>
-                <p className="text-sm text-[var(--color-text)]">{localize(form.purpose, language)}</p>
-                <p className="text-xs text-[var(--color-text-muted)]">
-                  <strong>{t('services:certDocs')}:</strong> {localize(form.docs, language)}
-                </p>
-                <p className="text-xs text-[var(--color-text-muted)]">
-                  <strong>{t('services:certAuthority')}:</strong> {localize(form.submitTo, language)}
-                </p>
-                <Button size="sm" variant="outline" onClick={() => window.print()} className="mt-auto min-h-11 w-full rounded-xl">
-                  <Printer className="h-4 w-4" aria-hidden="true" />
-                  <span>{t('services:printTemplate')}</span>
-                </Button>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+      {filtered.length === 0 ? <EmptyState /> : (
+        <>
+          <p className="mb-0 text-sm text-[var(--color-text-muted)]" aria-live="polite">{t('services:formsResults', { count: filtered.length })}</p>
+          <div className="service-grid grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {filtered.slice(0, visibleCount).map((form) => (
+              <Card key={form.id} className="service-tile h-full rounded-2xl transition-all hover:-translate-y-1 hover:border-[var(--color-gold)] hover:shadow-md">
+                <CardContent className="flex h-full flex-col items-start gap-3 p-5">
+                  <div className="flex w-full items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--color-text-muted)]"><FileText className="h-4 w-4 text-[var(--color-primary)]" aria-hidden="true" />{form.fileUrl ? t('services:downloadablePdf') : form.portalUrl ? t('services:officialResourceBadge') : t('services:officeFormBadge')}</span>
+                    <Badge variant="neutral">{t('services:formsCategory.' + (form.category || form.dept))}</Badge>
+                  </div>
+                  <h2 className="mb-0 text-lg font-bold leading-snug text-[var(--color-primary)]">{localize(form.name, language)}</h2>
+                  <p className="mb-0 text-sm leading-6 text-[var(--color-text-muted)]">{localize(form.purpose, language)}</p>
+                  <dl className="grid w-full gap-2 border-t border-[var(--color-border)] pt-3 text-xs leading-5 text-[var(--color-text-muted)]">
+                    {form.fileUrl && <div className="flex flex-wrap items-baseline justify-between gap-x-3"><dt>{t('services:pdfFileInfo')}</dt><dd className="m-0 font-semibold text-[var(--color-text)]">PDF · {sizeLabel(form.fileSizeBytes)} KB · {t('services:pdfPages', { count: form.pages })}</dd></div>}
+                    <div><dt className="inline font-semibold">{t('services:certDocs')}: </dt><dd className="inline">{localize(form.docs, language)}</dd></div>
+                    <div><dt className="inline font-semibold">{t('services:certAuthority')}: </dt><dd className="inline">{localize(form.submitTo, language)}</dd></div>
+                  </dl>
+                  {form.fileUrl ? (
+                    <a href={form.fileUrl} download className="mt-auto inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-4 py-2 text-sm font-bold text-white no-underline hover:bg-[var(--color-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]">
+                      {t('services:downloadPdf')} <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  ) : form.portalUrl ? (
+                    <a href={form.portalUrl} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-4 text-sm font-bold text-white no-underline">{t('services:openOfficialResource')}<ExternalLink className="h-4 w-4" aria-hidden="true" /></a>
+                  ) : <p className="mt-auto mb-0 text-xs font-semibold text-[var(--color-text-muted)]">{t('services:formAvailableAtOffice')}</p>}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+          {visibleCount < filtered.length && <button type="button" onClick={() => setVisibleCount((count) => count + PAGE_SIZE)} className="mx-auto block min-h-11 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-6 py-2 text-sm font-bold text-[var(--color-primary)] hover:bg-[var(--color-surface-muted)]">{t('services:formsLoadMore')}</button>}
+        </>
       )}
     </div>
   );

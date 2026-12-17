@@ -90,4 +90,17 @@ export const SCHEMES_CENTRAL = [
     docs: { mr: '७/१२ उतारा, पीक पेरा नोंद, बँक पासबुक.', en: '7/12 extract, crop sowing record, bank passbook.', hi: '७/१२ अभिलेख, फसल बुवाई प्रविष्टि, बैंक पासबुक।' },
     portalUrl: 'https://pmfby.gov.in/',
   },
+  {
+    id: 'biogas',
+    level: 'central',
+    status: 'active',
+    updatedAt: '2026-12-17',
+    name: { mr: 'राष्ट्रीय बायोगॅस व गोबरधन योजना', en: 'National Biogas & GOBARdhan Scheme' },
+    dept: { mr: 'नवीन व नवीकरणीय ऊर्जा मंत्रालय / पंचायत राज', en: 'Ministry of New & Renewable Energy / Panchayati Raj' },
+    summary: { mr: 'पशुधन शेणापासून घरगुती बायोगॅस, स्वच्छ इंधन व सेंद्रिय खत निर्मितीसाठी अनुदान.', en: 'Subsidy for household biogas units, clean cooking fuel, and organic manure from cattle waste.' },
+    eligibility: { mr: 'किमान २–३ जनावरे व पुरेशी जागा असलेले ग्रामीण पशुपालक व शेतकरी.', en: 'Rural livestock owners and farmers with at least 2–3 cattle and adequate space.' },
+    benefits: { mr: 'बायोगॅस संयंत्र उभारणीसाठी केंद्र शासन अनुदान व स्वयंपाकासाठी मोफत गॅस.', en: 'Central subsidy for biogas plant setup plus clean cooking gas and slurry manure.' },
+    docs: { mr: 'ओळखपत्र, ७/१२ किंवा नमुना ८, जनावरे नोंद, बँक पासबुक.', en: 'ID proof, 7/12 or Form 8, livestock record, bank passbook.' },
+    portalUrl: 'https://gobardhan.co.in/',
+  },
 ];

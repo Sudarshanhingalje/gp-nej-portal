@@ -8,7 +8,6 @@ import { PageMeta } from '../components/common/PageMeta';
 import { Section } from '../components/common/Section';
 import { SectionTitle } from '../components/common/SectionTitle';
 import { Card, CardContent } from '../components/ui/card';
-import { TaxQrSection } from '../features/services/TaxQrSection';
 
 export default function ServicesPage() {
   const { t } = useTranslation(['services', 'nav']);
@@ -66,8 +65,6 @@ export default function ServicesPage() {
           </Card>
         </div>
 
-        <SectionTitle title={t('services:qrSectionTitle')} />
-        <TaxQrSection />
       </Section>
     </>
   );

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 600" role="img" aria-label="शिवपुरी नकाशा">
+  <rect width="1024" height="600" fill="#F5F3E8"/>
+  <!-- Built-up White Shivpuri Area matching Screenshot 2 -->
+  <polygon points="195,0 535,0 635,120 715,175 795,295 820,450 810,600 245,600 265,455 375,335 375,215 195,75" fill="#FAFAFA" stroke="#EFECE0" stroke-width="4"/>
+  <!-- Shivpuri Neat Grid Building Blocks -->
+  <g fill="#E3E6EB">
+    <rect x="455" y="48" width="22" height="16" rx="1"/><rect x="495" y="65" width="26" height="14" rx="1"/>
+    <rect x="520" y="95" width="24" height="16" rx="1"/><rect x="545" y="135" width="22" height="16" rx="1"/>
+    <rect x="590" y="165" width="26" height="16" rx="1"/><rect x="645" y="210" width="22" height="18" rx="1"/>
+    <rect x="575" y="235" width="24" height="16" rx="1"/><rect x="615" y="255" width="26" height="16" rx="1"/>
+    <rect x="665" y="275" width="22" height="18" rx="1"/><rect x="550" y="295" width="28" height="18" rx="1"/>
+    <rect x="605" y="315" width="24" height="18" rx="1"/><rect x="655" y="335" width="26" height="18" rx="1"/>
+    <rect x="565" y="375" width="24" height="16" rx="1"/><rect x="625" y="395" width="26" height="18" rx="1"/>
+    <rect x="685" y="415" width="24" height="18" rx="1"/><rect x="725" y="455" width="22" height="18" rx="1"/>
+    <rect x="645" y="475" width="26" height="18" rx="1"/><rect x="695" y="515" width="24" height="18" rx="1"/>
+    <rect x="525" y="505" width="26" height="18" rx="1"/><rect x="415" y="495" width="24" height="16" rx="1"/>
+  </g>
+  <!-- Roads: Kumbhoj-Hatkanangale Rd + Shivpuri Cross Grid -->
+  <g fill="none" stroke="#B7C5D1" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="682,0 620,120 578,195 535,285 485,435 450,600" stroke-width="11"/>
+    <polyline points="205,0 375,35 415,95 455,165 535,285" stroke-width="8"/>
+    <polyline points="535,285 695,210 795,295 940,340 1024,405" stroke-width="7"/>
+    <polyline points="555,345 715,285" stroke-width="6"/>
+    <polyline points="575,405 745,350" stroke-width="6"/>
+    <polyline points="605,465 765,415" stroke-width="6"/>
+    <polyline points="605,235 715,495 755,600" stroke-width="6"/>
+    <polyline points="650,215 765,485" stroke-width="5.5"/>
+    <polyline points="255,535 355,495 485,520" stroke-width="7"/>
+  </g>
+  <g fill="none" stroke="#D3DEE7" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="682,0 620,120 578,195 535,285 485,435 450,600" stroke-width="7.5"/>
+    <polyline points="205,0 375,35 415,95 455,165 535,285" stroke-width="5"/>
+    <polyline points="535,285 695,210 795,295 940,340 1024,405" stroke-width="4.5"/>
+    <polyline points="555,345 715,285" stroke-width="4"/>
+    <polyline points="575,405 745,350" stroke-width="4"/>
+    <polyline points="605,465 765,415" stroke-width="4"/>
+    <polyline points="605,235 715,495 755,600" stroke-width="4"/>
+    <polyline points="650,215 765,485" stroke-width="3.5"/>
+    <polyline points="255,535 355,495 485,520" stroke-width="4.5"/>
+  </g>
+  <path id="kh-road" d="M462,560 L495,435 L545,285 L625,120 L682,0" fill="none"/>
+  <text font-family="sans-serif" font-size="13" font-weight="700" fill="#475569" dy="-6">
+    <textPath href="#kh-road" startOffset="28%">Kumbhoj–Hatkanangale Rd</textPath>
+  </text>
+  <!-- Exact Landmarks from Screenshot 2 -->
+  <g font-family="sans-serif" font-size="13" font-weight="600" fill="#1E293B">
+    <circle cx="438" cy="82" r="8" fill="#1D63EB" stroke="#fff" stroke-width="2"/>
+    <text x="452" y="84" fill="#1D63EB">Shrenik Kirana (श्रेणिक किराणा)</text>
+
+    <circle cx="488" cy="162" r="8" fill="#475569" stroke="#fff" stroke-width="2"/>
+    <text x="475" y="162" text-anchor="end">धम्म प्रबोधिनी फाउंडेशन</text>
+
+    <circle cx="722" cy="432" r="7" fill="#64748B" stroke="#fff" stroke-width="2"/>
+    <text x="736" y="436" fill="#475569">Nej Maharashtra</text>
+  </g>
+</svg>

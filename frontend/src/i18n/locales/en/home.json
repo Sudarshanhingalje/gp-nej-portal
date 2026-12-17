@@ -1,12 +1,12 @@
 {
   "liveLabel": "Latest Updates",
   "heroTitle": "Welcome to Nej Village",
-  "heroSubtitle": "Official citizen information portal of Gram Panchayat Nej for transparent governance, citizen services, and sustainable rural development.",
   "prevSlide": "Previous photo",
   "nextSlide": "Next photo",
   "slideDot": "Photo {{num}}",
   "statPopulation": "Population (2011)",
   "statHouseholds": "Households",
+  "statSexRatio": "Sex Ratio (Females / 1,000 Males)",
   "statLiteracy": "Literacy Rate",
   "statArea": "Area (Hectares)",
   "servicesTitle": "Citizen Services",
@@ -23,5 +23,10 @@
   "galleryTitle": "Photo Gallery",
   "govtLinksTitle": "Important Government Links",
   "emergencyTitle": "Emergency Helpline Numbers",
-  "pageTitle": "Gram Panchayat Nej | Tal. Hatkanangle, Dist. Kolhapur"
+  "pageTitle": "Gram Panchayat Nej | Tal. Hatkanangle, Dist. Kolhapur",
+  "heroSubtitle": "Official information, citizen services and schemes from Gram Panchayat Mauje Nej-Shivpuri, all in one place.",
+  "heroActionSchemes": "Government schemes",
+  "heroHeadline": "Transparent governance, stronger village",
+  "heroActionServices": "Citizen services",
+  "slideDotGroup": "Choose a slide"
 }

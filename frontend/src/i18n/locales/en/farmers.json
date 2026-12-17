@@ -12,5 +12,7 @@
   "marketNote": "Check live mandi rates on the official Maharashtra State Agricultural Marketing Board (MSAMB) portal.",
   "openMsamb": "Open MSAMB Market Portal",
   "agriGuidanceTitle": "Crop, Soil Testing & Irrigation Guidance",
-  "agriGuidanceDesc": "Contact the Krishi Sahayak or Maharashtra Agriculture Department for crop protection, fertilizer, and irrigation guidance."
+  "agriGuidanceDesc": "Contact the Krishi Sahayak or Maharashtra Agriculture Department for crop protection, fertilizer, and irrigation guidance.",
+  "schemeListTitle": "Government schemes for farmers",
+  "viewScheme": "View scheme details"
 }

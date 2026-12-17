@@ -56,7 +56,7 @@ i18n
   .init({
     lng: initialLanguage,
     fallbackLng: 'mr',
-    supportedLngs: ['mr', 'en', 'hi'],
+    supportedLngs: ['mr', 'en'],
     ns: I18N_NAMESPACES,
     defaultNS: 'common',
     fallbackNS: 'common',

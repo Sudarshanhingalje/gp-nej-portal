@@ -1,0 +1,58 @@
+export const VILLAGE_SERVICE_CONTACTS = [
+  {
+    id: 'gp-helpline',
+    role: { mr: 'ग्रामपंचायत कार्यालय हेल्पलाइन', en: 'Gram Panchayat Office Helpline' },
+    dept: { mr: 'नागरिक सेवा व दाखले मदत कक्ष', en: 'Citizen Services & Certificates Desk' },
+    phone: '9096074799',
+    verified: true,
+  },
+  {
+    id: 'police-patil',
+    role: { mr: 'पोलीस पाटील', en: 'Police Patil' },
+    dept: { mr: 'गाव शांतता व कायदा सुव्यवस्था समन्वय', en: 'Village Peace & Law Coordination' },
+    phone: '[क्रमांक भरणे बाकी]',
+    verified: false,
+  },
+  {
+    id: 'talathi',
+    role: { mr: 'तलाठी कार्यालय (महसूल)', en: 'Talathi Office (Revenue)' },
+    dept: { mr: '७/१२ उतारा व महसूल नोंदी', en: '7/12 Extract & Land Revenue Records' },
+    phone: '[क्रमांक भरणे बाकी]',
+    verified: false,
+  },
+  {
+    id: 'kotwal',
+    role: { mr: 'कोतवाल', en: 'Kotwal' },
+    dept: { mr: 'महसूल व ग्रामस्तरीय दवंडी सेवा', en: 'Revenue & Village Announcements' },
+    phone: '[क्रमांक भरणे बाकी]',
+    verified: false,
+  },
+  {
+    id: 'asha',
+    role: { mr: 'आशा सेविका (ASHA)', en: 'ASHA Health Worker' },
+    dept: { mr: 'माता व बाल आरोग्य, लसीकरण समन्वय', en: 'Maternal & Child Health, Immunization' },
+    phone: '[क्रमांक भरणे बाकी]',
+    verified: false,
+  },
+  {
+    id: 'wireman',
+    role: { mr: 'महावितरण वायरमन (MSEDCL)', en: 'MSEDCL Wireman (Electricity)' },
+    dept: { mr: 'वीज पुरवठा व बिघाड दुरुस्ती समन्वय', en: 'Power Supply & Fault Repair' },
+    phone: '1912 / [स्थानिक क्रमांक]',
+    verified: false,
+  },
+  {
+    id: 'ration',
+    role: { mr: 'रास्त भाव दुकान (रेशन)', en: 'Fair Price Shop (Ration)' },
+    dept: { mr: 'सार्वजनिक अन्नधान्य वितरण व्यवस्था', en: 'Public Distribution System (PDS)' },
+    phone: '[क्रमांक भरणे बाकी]',
+    verified: false,
+  },
+  {
+    id: 'phc',
+    role: { mr: 'प्राथमिक आरोग्य केंद्र / उपकेंद्र', en: 'Primary Health Centre / Sub-Centre' },
+    dept: { mr: 'आरोग्य सेवा व बाह्यरुग्ण तपासणी', en: 'Medical Services & OPD Checkup' },
+    phone: '104 / [स्थानिक क्रमांक]',
+    verified: false,
+  },
+];

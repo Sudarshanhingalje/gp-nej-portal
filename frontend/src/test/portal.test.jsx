@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -8,6 +8,7 @@ import i18n from '../i18n';
 import { useUiStore } from '../stores/uiStore';
 import { Header } from '../components/layout/Header';
 import { Navbar } from '../components/layout/Navbar';
+import { PhotoSlider } from '../features/home/PhotoSlider';
 import { NoticeBoard } from '../features/notices/NoticeBoard';
 import { TaxQrSection } from '../features/services/TaxQrSection';
 import { TrackApplication } from '../features/services/TrackApplication';
@@ -38,6 +39,20 @@ describe('Gram Panchayat Nej Portal', () => {
     await i18n.changeLanguage('mr');
   });
 
+  it('autoplays hero photos without arrows or a slide counter', async () => {
+    vi.useFakeTimers();
+    try {
+      renderWithProviders(<PhotoSlider />);
+      expect(screen.getByRole('button', { name: /छायाचित्र 1/i })).toHaveAttribute('aria-current', 'true');
+      expect(screen.queryByRole('button', { name: /मागील छायाचित्र/i })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /पुढील छायाचित्र/i })).not.toBeInTheDocument();
+      expect(screen.queryByText(/1\s*\/\s*4/)).not.toBeInTheDocument();
+      act(() => { vi.advanceTimersByTime(6500); });
+      expect(screen.getByRole('button', { name: /छायाचित्र 2/i })).toHaveAttribute('aria-current', 'true');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
   it('defaults to Marathi, renders HD logos & address, and switches language', async () => {
     const user = userEvent.setup();
     renderWithProviders(
@@ -53,20 +68,19 @@ describe('Gram Panchayat Nej Portal', () => {
     expect(screen.getByText(/ग्रामपंचायत मौजे नेज-शिवपुरी/i)).toBeInTheDocument();
     expect(screen.getByText(/ता\. हातकणंगले, जिल्हा कोल्हापूर ४१६११०/)).toBeInTheDocument();
     expect(screen.getByAltText(/भारत राष्ट्रचिन्ह/i)).toBeInTheDocument();
+    expect(screen.getByAltText(/ग्रामपंचायत नेज अधिकृत बोधचिन्ह/i)).toBeInTheDocument();
     expect(screen.getByAltText(/महाराष्ट्र शासन अधिकृत राजमुद्रा/i)).toBeInTheDocument();
     expect(screen.getByAltText(/कोल्हापूर जिल्हा परिषद/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /कर भरा/i })).toHaveAttribute('href', '/services/tax');
 
     await user.selectOptions(select, 'en');
     await waitFor(() => {
       expect(document.documentElement.lang).toBe('en');
       expect(screen.getByText(/Gram Panchayat Mauje Nej-Shivpuri/i)).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: /Pay tax/i })).toHaveAttribute('href', '/services/tax');
     });
 
-    await user.selectOptions(select, 'hi');
-    await waitFor(() => {
-      expect(document.documentElement.lang).toBe('hi');
-      expect(screen.getByText(/ग्राम पंचायत मौजे नेज-शिवपुरी/i)).toBeInTheDocument();
-    });
+    expect(screen.queryByRole('option', { name: /हिंदी/i })).not.toBeInTheDocument();
   });
 
   it('operates navbar dropdown via keyboard navigation with amber highlight classes', async () => {

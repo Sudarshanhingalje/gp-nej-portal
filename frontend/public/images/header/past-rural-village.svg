@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" role="img" aria-label="पारंपारिक ग्रामीण जीवन व बैलगाडी">
+  <!-- Soft Sun -->
+  <circle cx="205" cy="20" r="9" fill="#F59E0B" opacity="0.9"/>
+
+  <!-- Mud Road / Green Meadow -->
+  <path d="M10 88 Q75 76 140 82 Q195 86 232 82 L232 94 L10 94 Z" fill="#D9B382"/>
+  <path d="M18 82 Q60 72 95 79 Q55 86 18 82 Z" fill="#84CC16" opacity="0.7"/>
+
+  <!-- Traditional Thatched Hut & Tree -->
+  <g transform="translate(152, 24)">
+    <rect x="10" y="28" width="46" height="24" rx="1" fill="#F3E8D2" stroke="#A16207" stroke-width="1.2"/>
+    <polygon points="4,30 33,10 62,30" fill="#92400E"/>
+    <rect x="28" y="38" width="10" height="14" fill="#78350F"/>
+    <!-- Tree -->
+    <rect x="64" y="26" width="4" height="26" fill="#78350F"/>
+    <circle cx="66" cy="20" r="11" fill="#65A30D"/>
+  </g>
+
+  <!-- Bullock Cart + Farmer Moving Right -->
+  <g transform="translate(12, 22)">
+    <!-- Cart body -->
+    <rect x="8" y="34" width="44" height="16" rx="2" fill="#C26A2B" stroke="#7C3F16" stroke-width="1.5"/>
+    <line x1="14" y1="26" x2="14" y2="48" stroke="#7C3F16" stroke-width="2.2"/>
+    <line x1="24" y1="26" x2="24" y2="48" stroke="#7C3F16" stroke-width="2.2"/>
+    <line x1="34" y1="26" x2="34" y2="48" stroke="#7C3F16" stroke-width="2.2"/>
+    <line x1="44" y1="26" x2="44" y2="48" stroke="#7C3F16" stroke-width="2.2"/>
+    <line x1="8" y1="29" x2="50" y2="29" stroke="#9A4E1A" stroke-width="2"/>
+    <!-- Driver -->
+    <circle cx="38" cy="22" r="4.5" fill="#C6865C"/>
+    <path d="M33 19 Q38 15 43 19 Z" fill="#EA580C"/>
+    <path d="M32 34 Q38 26 44 34 Z" fill="#0D9488"/>
+    <!-- Cart Wheel -->
+    <circle cx="24" cy="52" r="15" fill="none" stroke="#92400E" stroke-width="3.5"/>
+    <circle cx="24" cy="52" r="3.5" fill="#7C3F16"/>
+    <line x1="10" y1="52" x2="38" y2="52" stroke="#92400E" stroke-width="1.5"/>
+    <line x1="24" y1="38" x2="24" y2="66" stroke="#92400E" stroke-width="1.5"/>
+    <!-- Yoke & Bullocks -->
+    <line x1="46" y1="44" x2="96" y2="38" stroke="#9A4E1A" stroke-width="3.2" stroke-linecap="round"/>
+    <ellipse cx="86" cy="46" rx="14" ry="9.5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+    <rect x="75" y="52" width="3.5" height="16" rx="1" fill="#CBD5E1"/>
+    <rect x="93" y="52" width="3.5" height="16" rx="1" fill="#CBD5E1"/>
+    <circle cx="102" cy="40" r="6.5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+    <path d="M99 34 Q96 24 101 22 M105 34 Q108 24 103 22" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+</svg>
