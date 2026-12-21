@@ -11,7 +11,11 @@ export default function PridePage() {
     <>
       <PageMeta title={t('pridePageTitle')} />
       <Section>
-        <SectionTitle title={t('prideHeading')} as="h1" />
+        <SectionTitle
+          title={t('prideHeading')}
+          as="h1"
+          illustration={{ src: '/images/sections/pride-awards.png', alt: '' }}
+        />
         <PrideSection />
       </Section>
     </>

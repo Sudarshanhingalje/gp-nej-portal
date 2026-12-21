@@ -11,7 +11,11 @@ export default function TemplesPage() {
     <>
       <PageMeta title={t('templesPageTitle')} />
       <Section>
-        <SectionTitle title={t('templesHeading')} as="h1" />
+        <SectionTitle
+          title={t('templesHeading')}
+          as="h1"
+          illustration={{ src: '/images/illustrations/temples.png', alt: '' }}
+        />
         <TemplesSection />
       </Section>
     </>

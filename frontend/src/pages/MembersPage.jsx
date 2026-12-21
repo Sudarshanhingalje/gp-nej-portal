@@ -11,7 +11,11 @@ export default function MembersPage() {
     <>
       <PageMeta title={t('membersPageTitle')} />
       <Section>
-        <SectionTitle title={t('wardsHeading')} as="h1" />
+        <SectionTitle
+          title={t('wardsHeading')}
+          as="h1"
+          illustration={{ src: '/images/sections/villagers-group.png', alt: '' }}
+        />
         <WardMapSection />
       </Section>
     </>

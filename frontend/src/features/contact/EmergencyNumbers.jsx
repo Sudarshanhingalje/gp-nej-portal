@@ -4,7 +4,6 @@ import { EMERGENCY_CONTACTS } from '../../data/programs';
 import { localize } from '../../lib/localize';
 import { useUiStore } from '../../stores/uiStore';
 import { Section } from '../../components/common/Section';
-import { SectionTitle } from '../../components/common/SectionTitle';
 
 export function EmergencyNumbers() {
   const { t } = useTranslation('home');
@@ -12,12 +11,28 @@ export function EmergencyNumbers() {
 
   return (
     <Section id="emergency" bg="primary">
-      <SectionTitle title={t('emergencyTitle')} light />
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        {EMERGENCY_CONTACTS.map((item) => (
+      <div className="mb-6 flex flex-row items-end gap-2 border-b-2 border-[var(--color-gold)] sm:gap-4">
+        <h2 className="shrink-0 pb-2 text-lg font-bold text-white sm:pb-3 sm:text-2xl md:text-3xl">
+          {t('emergencyTitle')}
+        </h2>
+        <div className="min-w-0 flex-1">
+          <img
+            src="/images/sections/footer-village-panorama.png"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="block h-10 w-full object-contain object-bottom sm:h-16 md:h-20 lg:h-24"
+          />
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+        {EMERGENCY_CONTACTS.map((item, idx) => (
           <div
             key={item.id}
-            className="flex flex-col justify-between rounded-md border border-[var(--color-gold)]/70 bg-white/10 p-4 text-white"
+            className={`flex flex-col justify-between rounded-md border border-[var(--color-gold)]/70 bg-white/10 p-3 text-white sm:p-4 ${
+              idx === EMERGENCY_CONTACTS.length - 1 ? 'col-span-2 lg:col-span-1' : ''
+            }`}
           >
             <div className="flex items-start gap-2">
               <PhoneCall

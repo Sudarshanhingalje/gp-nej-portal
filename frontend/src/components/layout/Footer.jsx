@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { CONTACTS_CONFIG } from '../../config/contacts.config';
 import { OFFICE_INFO } from '../../data/committees';
 import { localize } from '../../lib/localize';
 import { useUiStore } from '../../stores/uiStore';
@@ -10,7 +11,7 @@ const SOCIAL_LINKS = [
   {
     name: 'WhatsApp',
     label: { mr: 'व्हॉट्सअॅप चॅनेल', en: 'WhatsApp Channel' },
-    href: 'https://whatsapp.com',
+    href: CONTACTS_CONFIG.socialLinks.whatsapp,
     bg: 'bg-[#25D366] hover:bg-[#1EBE57]',
     icon: (
       <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
@@ -21,7 +22,7 @@ const SOCIAL_LINKS = [
   {
     name: 'Facebook',
     label: { mr: 'फेसबुक पेज', en: 'Facebook Page' },
-    href: 'https://facebook.com',
+    href: CONTACTS_CONFIG.socialLinks.facebook,
     bg: 'bg-[#1877F2] hover:bg-[#1464D0]',
     icon: (
       <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
@@ -32,7 +33,7 @@ const SOCIAL_LINKS = [
   {
     name: 'Instagram',
     label: { mr: 'इंस्टाग्राम पेज', en: 'Instagram Page' },
-    href: 'https://instagram.com',
+    href: CONTACTS_CONFIG.socialLinks.instagram,
     bg: 'bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] hover:opacity-90',
     icon: (
       <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
@@ -68,8 +69,8 @@ export function Footer() {
           <h2 className="text-lg font-bold text-[var(--color-focus)]">{t('common:addressTitle')}</h2>
           <p className="mt-2 text-sm font-semibold text-white">{t('common:gpName')}</p>
           <p className="text-sm text-white/85">{t('common:gpAddress')}</p>
-          <p className="mt-1 text-xs text-white/80">{localize(OFFICE_INFO.hours, language)}</p>
-          <p className="mt-1 text-xs text-white/80">{OFFICE_INFO.emailPlaceholder}</p>
+          <p className="mt-1 text-xs text-white/80">{localize(CONTACTS_CONFIG.office.hours, language)}</p>
+          <p className="mt-1 text-xs text-white/80">{CONTACTS_CONFIG.office.email || OFFICE_INFO.emailPlaceholder}</p>
           <p className="mt-2 text-xs text-white/80">{t('common:censusCodeFooter')}</p>
           <p className="mt-1 text-xs text-white/80">{t('common:lastUpdated')}</p>
         </div>

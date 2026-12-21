@@ -39,7 +39,7 @@ describe('GP Nej Schemes, Finance, Quarterly Notices & Village Directory', () =>
     renderWithProviders(<FinanceSection />);
 
     expect(screen.getByText(/१५ वा वित्त आयोग \(बांधील निधी/)).toBeInTheDocument();
-    expect(screen.getByText(/ग्रामपंचायत स्वनिधी \(घरपट्टी व पाणीपट्टी\)/)).toBeInTheDocument();
+    expect(screen.getByRole('cell', { name: /ग्रामपंचायत स्वनिधी \(घरपट्टी व पाणीपट्टी\)/ })).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: /PDF डाउनलोड/i })).toHaveLength(3);
 
     await act(async () => {
@@ -47,8 +47,8 @@ describe('GP Nej Schemes, Finance, Quarterly Notices & Village Directory', () =>
       await i18n.changeLanguage('en');
     });
 
-    expect(await screen.findByText(/15th Finance Commission \(Tied/)).toBeInTheDocument();
-    expect(screen.getByText(/Gram Panchayat Own Fund/)).toBeInTheDocument();
+    expect(await screen.findByRole('cell', { name: /15th Finance Commission \(Tied/ })).toBeInTheDocument();
+    expect(screen.getByRole('cell', { name: /Gram Panchayat Own Fund/ })).toBeInTheDocument();
   });
 
   it('renders static quarterly NoticeBoard with category tabs and filters notices', async () => {
@@ -70,6 +70,6 @@ describe('GP Nej Schemes, Finance, Quarterly Notices & Village Directory', () =>
     expect(screen.getByText('पोलीस पाटील')).toBeInTheDocument();
     expect(screen.getByText('तलाठी कार्यालय (महसूल)')).toBeInTheDocument();
     expect(screen.getByText('आशा सेविका (ASHA)')).toBeInTheDocument();
-    expect(screen.getByText('9096074799')).toBeInTheDocument();
+    expect(screen.getByText(/9096074799/)).toBeInTheDocument();
   });
 });

@@ -10,6 +10,13 @@ import { Card, CardContent } from '../../components/ui/card';
 import { Dialog, DialogContent } from '../../components/ui/dialog';
 import { Input } from '../../components/ui/input';
 
+const COVER_THEMES = {
+  law: 'from-[#012348] to-[#0F3A70]',
+  agriculture: 'from-[#166534] to-[#15803D]',
+  history: 'from-[#B45309] to-[#D97706]',
+  schemes: 'from-[#0E7490] to-[#0369A1]',
+};
+
 function createBookPdfUrl(book) {
   const title = book.title.en.replace(/[^\x20-\x7E]/g, ' ').trim();
   const author = book.author.en.replace(/[^\x20-\x7E]/g, ' ').trim();
@@ -105,17 +112,17 @@ export function DigitalLibrarySection() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {books.map((book) => (
-          <Card key={book.id} className="flex flex-col border border-[#E2E8F0] bg-white shadow-xs transition-shadow hover:shadow-md">
-            <CardContent className="flex flex-1 flex-col gap-3 p-5">
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF3FA] text-[#012348]">
-                  <BookOpen className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <Badge variant="neutral">
+        {books.map((book) => {
+          const coverBg = COVER_THEMES[book.category] || COVER_THEMES.law;
+          return (
+            <Card key={book.id} className="flex flex-col overflow-hidden border border-[#E2E8F0] bg-white shadow-xs transition-shadow hover:shadow-md">
+              <div className={`flex items-center justify-between bg-gradient-to-r ${coverBg} px-4 py-3 text-white`}>
+                <BookOpen className="h-5 w-5" aria-hidden="true" />
+                <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold">
                   PDF • {formatNumber(book.pages, language)} {isEn ? 'pages' : 'पाने'} • {book.size}
-                </Badge>
+                </span>
               </div>
+              <CardContent className="flex flex-1 flex-col gap-3 p-5">
 
               <div>
                 <h2 className="text-base font-bold text-[var(--color-primary)]">
@@ -140,9 +147,10 @@ export function DigitalLibrarySection() {
                   <span>{isEn ? 'Download' : 'डाउनलोड'}</span>
                 </Button>
               </div>
-            </CardContent>
-          </Card>
-        ))}
+              </CardContent>
+            </Card>
+          );
+        })}
       </div>
 
       <Dialog

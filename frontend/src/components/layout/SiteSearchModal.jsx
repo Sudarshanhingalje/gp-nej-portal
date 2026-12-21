@@ -24,6 +24,7 @@ const STATIC_ROUTES = [
   { to: '/services/tax', ns: 'nav', key: 'taxes' },
   { to: '/services/water-connection', ns: 'nav', key: 'waterConnection' },
   { to: '/services/forms', ns: 'nav', key: 'forms' },
+  { to: '/services/rti', ns: 'nav', key: 'rti' },
   { to: '/farmers', ns: 'nav', key: 'farmers' },
   { to: '/gallery', ns: 'nav', key: 'gallery' },
   { to: '/works', ns: 'nav', key: 'works' },

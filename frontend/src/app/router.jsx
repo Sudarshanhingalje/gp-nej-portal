@@ -21,6 +21,7 @@ const CertificateDetailPage = lazy(() => import('../pages/CertificateDetailPage'
 const TaxPaymentPage = lazy(() => import('../pages/TaxPaymentPage'));
 const WaterConnectionPage = lazy(() => import('../pages/WaterConnectionPage'));
 const FormsPage = lazy(() => import('../pages/FormsPage'));
+const RtiPage = lazy(() => import('../pages/RtiPage'));
 const ComplaintPage = lazy(() => import('../pages/ComplaintPage'));
 const TrackPage = lazy(() => import('../pages/TrackPage'));
 const SchemesPage = lazy(() => import('../pages/SchemesPage'));
@@ -67,6 +68,7 @@ export const router = createBrowserRouter([
       { path: '/services/tax', element: <TaxPaymentPage /> },
       { path: '/services/water-connection', element: <WaterConnectionPage /> },
       { path: '/services/forms', element: <FormsPage /> },
+      { path: '/services/rti', element: <RtiPage /> },
       { path: '/schemes', element: <SchemesPage /> },
       { path: '/schemes/:id', element: <SchemeDetailPage /> },
       { path: '/facilities/schools', element: <SchoolsPage /> },

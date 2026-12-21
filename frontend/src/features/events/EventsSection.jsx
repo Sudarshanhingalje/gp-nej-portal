@@ -23,6 +23,7 @@ export function EventsSection({ showViewAll = false, asHeading = 'h2' }) {
         as={asHeading}
         to={showViewAll ? '/events' : undefined}
         isSample
+        illustration={{ src: '/images/sections/events-tasha.png', alt: '' }}
       />
 
       {isError ? (

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Phone, UserRound } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { localize } from '../../lib/localize';
@@ -8,6 +9,27 @@ import { Skeleton } from '../../components/common/Skeleton';
 import { Badge } from '../../components/ui/badge';
 import { Card, CardContent } from '../../components/ui/card';
 import { useOfficials } from './useOfficials';
+
+function OfficialAvatar({ photo, name }) {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <div className="mb-3 flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border-2 border-[var(--color-border)] bg-[var(--color-surface-muted)] text-[var(--color-primary)]">
+      {photo && !failed ? (
+        <img
+          src={photo}
+          alt={name}
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailed(true)}
+          className="h-full w-full object-cover object-top"
+        />
+      ) : (
+        <UserRound className="h-10 w-10" aria-hidden="true" />
+      )}
+    </div>
+  );
+}
 
 export function OfficialsSection({ showViewAll = false, asHeading = 'h2' }) {
   const { t } = useTranslation(['officials', 'home', 'common', 'errors']);
@@ -21,6 +43,7 @@ export function OfficialsSection({ showViewAll = false, asHeading = 'h2' }) {
         title={t('home:officialsTitle')}
         as={asHeading}
         to={showViewAll ? '/gp/officials' : undefined}
+        illustration={{ src: '/images/sections/gp-meeting.png', alt: '' }}
       />
 
       {isError ? (
@@ -37,12 +60,7 @@ export function OfficialsSection({ showViewAll = false, asHeading = 'h2' }) {
           {officials.map((person) => (
             <Card key={person.id} className="border-t-4 border-t-[var(--color-gold)]">
               <CardContent className="flex flex-col items-center text-center">
-                <div
-                  className="mb-3 flex h-20 w-20 items-center justify-center rounded-full border-2 border-[var(--color-border)] bg-[var(--color-surface-muted)] text-[var(--color-primary)]"
-                  aria-hidden="true"
-                >
-                  <UserRound className="h-10 w-10" />
-                </div>
+                <OfficialAvatar photo={person.photo} name={localize(person.name, language)} />
 
                 <p className="text-sm font-bold text-[var(--color-gold)]">
                   {localize(person.role, language)}

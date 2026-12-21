@@ -120,3 +120,13 @@ export const HERO_SLIDES = [
     },
   },
 ];
+
+export const CHATBOT_MEDIA = {
+  avatar: {
+    src: '/images/chatbot/nejmitra-avatar.png',
+    alt: {
+      mr: 'नेजमित्र — ग्रामपंचायत सेवा सहाय्यक',
+      en: 'NejMitra — Gram Panchayat Service Assistant',
+    },
+  },
+};

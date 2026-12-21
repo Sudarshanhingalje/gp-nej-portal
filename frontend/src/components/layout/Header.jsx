@@ -41,7 +41,7 @@ export function Header() {
             className="h-10 w-10 shrink-0 object-contain sm:h-12 sm:w-12 lg:h-13 lg:w-13"
           />
           <div className="min-w-0 text-center">
-            <div className="truncate text-base font-bold leading-tight tracking-tight text-[#111827] sm:text-xl lg:text-[24px]">
+            <div className="text-[13px] font-bold leading-tight tracking-tight text-[#111827] sm:text-xl lg:text-[24px]">
               {t('gpName')}
             </div>
             <p className="m-0 text-[10px] font-medium leading-tight text-[#4B5563] sm:text-xs">

@@ -11,7 +11,11 @@ export default function CommitteesPage() {
     <>
       <PageMeta title={t('committeesPageTitle')} />
       <Section>
-        <SectionTitle title={t('committeesHeading')} as="h1" />
+        <SectionTitle
+          title={t('committeesHeading')}
+          as="h1"
+          illustration={{ src: '/images/sections/gp-meeting.png', alt: '' }}
+        />
         <CommitteesSection />
       </Section>
     </>

@@ -35,6 +35,7 @@ export function CensusSection({ asHeading = 'h2' }) {
         title={t('home:censusTitle')}
         as={asHeading}
         to={asHeading === 'h2' ? '/census' : undefined}
+        illustration={{ src: '/images/sections/villagers-group.png', alt: '' }}
       />
       <Table>
         <TableHead>

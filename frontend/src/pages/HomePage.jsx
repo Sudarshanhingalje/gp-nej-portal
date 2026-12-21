@@ -8,6 +8,7 @@ import { SectionTitle } from '../components/common/SectionTitle';
 import { NewsTicker } from '../features/ticker/NewsTicker';
 import { Hero } from '../features/home/Hero';
 import { MottoMarquee } from '../features/home/MottoMarquee';
+import { DignitariesSection } from '../features/home/DignitariesSection';
 import { ServicesGrid } from '../features/home/ServicesGrid';
 
 const WorksSection = lazy(() => import('../features/works/WorksSection').then((m) => ({ default: m.WorksSection })));
@@ -30,6 +31,7 @@ export default function HomePage() {
       <ErrorBoundary><NewsTicker /></ErrorBoundary>
       <ErrorBoundary><Hero /></ErrorBoundary>
       <ErrorBoundary><MottoMarquee /></ErrorBoundary>
+      <ErrorBoundary><DignitariesSection /></ErrorBoundary>
       <ErrorBoundary><ServicesGrid /></ErrorBoundary>
       <ErrorBoundary><LazySection><WorksSection showViewAll /></LazySection></ErrorBoundary>
       <ErrorBoundary><LazySection><SchemesSection showViewAll /></LazySection></ErrorBoundary>

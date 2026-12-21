@@ -1,29 +1,18 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useUiStore } from '../../stores/uiStore';
 import { Button } from '../../components/ui/button';
 import { Input, Select } from '../../components/ui/input';
 import { loginSchema } from './loginSchema';
 
-const DEMO_USERS = {
-  ABC: { username: 'ABC', password: '123', role: 'gramsevak' },
-  XYZ: { username: 'XYZ', password: '456', role: 'clerk' },
-};
-
-export function LoginForm({ onSuccess }) {
+export function LoginForm() {
   const { t } = useTranslation('admin');
-  const navigate = useNavigate();
-  const setDemoAdminUser = useUiStore((s) => s.setDemoAdminUser);
   const [authError, setAuthError] = useState('');
 
   const {
     register,
     handleSubmit,
-    reset,
-    setValue,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(loginSchema),
@@ -39,26 +28,10 @@ export function LoginForm({ onSuccess }) {
   const handleUsernameChange = (e) => {
     usernameField.onChange(e);
     setAuthError('');
-    const matched = DEMO_USERS[e.target.value.trim().toUpperCase()];
-    if (matched) {
-      setValue('role', matched.role);
-    }
   };
 
-  const onSubmit = (data) => {
-    const key = data.username.trim().toUpperCase();
-    const matched = DEMO_USERS[key];
-
-    if (!matched || matched.password !== data.password) {
-      setAuthError(t('errInvalidCredentials'));
-      return;
-    }
-
-    setAuthError('');
-    setDemoAdminUser({ username: matched.username, role: matched.role });
-    reset();
-    onSuccess?.();
-    navigate('/admin/dashboard');
+  const onSubmit = () => {
+    setAuthError(t('errInvalidCredentials'));
   };
 
   return (

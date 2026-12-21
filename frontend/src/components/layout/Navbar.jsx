@@ -1,11 +1,11 @@
-import { useState } from 'react';
 import { Banknote, Globe, LogIn, Menu, Search, X } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link, useLocation } from 'react-router-dom';
 import { useUiStore } from '../../stores/uiStore';
+import { MobileMenu } from './MobileMenu';
 import { NAV_ITEMS } from './navConfig';
 import { NavDropdown } from './NavDropdown';
-import { MobileMenu } from './MobileMenu';
 import { SiteSearchModal } from './SiteSearchModal';
 
 export function Navbar({ onOpenLogin }) {
@@ -25,7 +25,7 @@ export function Navbar({ onOpenLogin }) {
   return (
     <nav
       aria-label={t('nav:home')}
-      className="sticky top-0 z-30 w-full border-b border-[#DDD7C8] bg-[#EFEBE0] text-[#111827] shadow-xs"
+      className="sticky top-0 z-30 w-full border-b border-[#86B89A]/40 bg-[#25a95c] text-white shadow-xs lg:border-[#DDD7C8] lg:bg-[#EFEBE0] lg:text-[#111827]"
     >
       <a href="#main-content" className="skip-link">
         {t('a11y:skipToMain')}
@@ -37,7 +37,7 @@ export function Navbar({ onOpenLogin }) {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? t('nav:menuClose') : t('nav:menuOpen')}
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 px-1 text-sm font-bold text-[#111827] lg:hidden"
+          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 px-1 text-sm font-bold text-white lg:hidden"
         >
           {mobileOpen ? (
             <X className="h-6 w-6" aria-hidden="true" />
@@ -82,14 +82,17 @@ export function Navbar({ onOpenLogin }) {
             to="/services/tax"
             aria-label={t('nav:taxPaymentAction')}
             title={t('nav:taxPaymentTitle')}
-            className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-md bg-[#1f7a4d] px-2 text-xs font-bold text-white no-underline shadow-xs hover:bg-[#17623d] sm:px-3 sm:text-sm"
+            className="inline-flex min-h-[36px] items-center justify-center gap-1 rounded-md bg-[#1f7a4d] px-2.5 text-[11px] font-bold whitespace-nowrap text-white no-underline shadow-xs hover:bg-[#17623d] sm:gap-1.5 sm:px-3 sm:text-sm"
           >
-            <Banknote className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span className="hidden sm:inline">{t('nav:taxPaymentAction')}</span>
+            <Banknote className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
+            <span>{t('nav:taxPaymentAction')}</span>
           </Link>
 
           <label className="relative inline-flex items-center">
-            <Globe className="pointer-events-none absolute left-2.5 h-4 w-4 text-white" aria-hidden="true" />
+            <Globe
+              className="pointer-events-none absolute left-2.5 h-4 w-4 text-white"
+              aria-hidden="true"
+            />
             <span className="sr-only">{t('a11y:languageLabel')}</span>
             <select
               aria-label={t('a11y:languageLabel')}

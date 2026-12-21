@@ -12,6 +12,17 @@ import { Badge } from '../../components/ui/badge';
 import { Card, CardContent } from '../../components/ui/card';
 import { Input, Select } from '../../components/ui/input';
 
+const SCHEME_AUDIENCE = {
+  pmkisan: { mr: 'शेतकरी', en: 'Farmers' },
+  'namo-shetkari': { mr: 'शेतकरी', en: 'Farmers' },
+  pmksy: { mr: 'शेतकरी / सिंचन', en: 'Farmers / Irrigation' },
+  nfsm: { mr: 'शेतकरी', en: 'Farmers' },
+  pmfby: { mr: 'पिक विमा / शेतकरी', en: 'Crop Insurance' },
+  'gopinath-munde': { mr: 'शेतकरी संरक्षण', en: 'Farmer Welfare' },
+  'ladki-bahin': { mr: 'महिला सक्षमीकरण', en: 'Women' },
+  'ujjwala-yojana': { mr: 'महिला / कुटुंब', en: 'Women / Households' },
+};
+
 export function SchemesSection({ showViewAll = false, asHeading = 'h2' }) {
   const { t } = useTranslation(['schemes', 'home']);
   const language = useUiStore((s) => s.language);
@@ -38,6 +49,7 @@ export function SchemesSection({ showViewAll = false, asHeading = 'h2' }) {
         subtitle={t('schemes:subtitle')}
         as={asHeading}
         to={showViewAll ? '/schemes' : undefined}
+        illustration={{ src: '/images/illustrations/schemes.png', alt: '' }}
       />
 
       {!showViewAll ? (
@@ -72,7 +84,12 @@ export function SchemesSection({ showViewAll = false, asHeading = 'h2' }) {
                 <Award className="mt-1 h-6 w-6 shrink-0 text-[var(--color-gold)]" aria-hidden="true" />
                 <div className="flex-1 space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Badge variant={scheme.status === 'reference' ? 'neutral' : 'success'}>{t(scheme.status === 'reference' ? 'schemes:statusReference' : 'schemes:statusActive')}</Badge>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <Badge variant={scheme.status === 'reference' ? 'neutral' : 'success'}>{t(scheme.status === 'reference' ? 'schemes:statusReference' : 'schemes:statusActive')}</Badge>
+                      <span className="rounded-full bg-[#FEF3C7] px-2.5 py-0.5 text-[11px] font-bold text-[#92400E]">
+                        {localize(SCHEME_AUDIENCE[scheme.id] || { mr: 'ग्रामीण नागरिक', en: 'Rural Citizens' }, language)}
+                      </span>
+                    </div>
                     <span className="text-xs text-[var(--color-text-muted)]">
                       {localize(scheme.dept, language)}
                     </span>

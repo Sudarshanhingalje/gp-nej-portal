@@ -18,6 +18,7 @@ export function HistorySection({ asHeading = 'h2' }) {
         title={t('home:historyTitle')}
         as={asHeading}
         to={asHeading === 'h2' ? '/history' : undefined}
+        illustration={{ src: '/images/sections/heritage-montage.png', alt: '' }}
       />
 
       <Card className="overflow-hidden border border-[#E2E8F0] bg-white shadow-xs">

@@ -11,7 +11,11 @@ export default function SchoolsPage() {
     <>
       <PageMeta title={t('schoolsPageTitle')} />
       <Section>
-        <SectionTitle title={t('schoolsHeading')} as="h1" />
+        <SectionTitle
+          title={t('schoolsHeading')}
+          as="h1"
+          illustration={{ src: '/images/illustrations/schools.png', alt: '' }}
+        />
         <SchoolsTable />
       </Section>
     </>

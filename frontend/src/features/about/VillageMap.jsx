@@ -25,13 +25,22 @@ export function VillageMap({ compact = false }) {
         </Button>
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-[#E2E8F0]">
+      <div className="relative overflow-hidden rounded-lg border border-[#E2E8F0] bg-slate-900">
         <iframe
           title={t('mapHeading')}
           src={embedUrl}
           loading="lazy"
-          className={`${compact ? 'h-[235px]' : 'h-[340px]'} w-full border-0`}
+          className={`${compact ? 'h-[235px]' : 'h-[340px]'} w-full border-0 brightness-[0.8] contrast-[1.1]`}
           referrerPolicy="no-referrer-when-downgrade"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-slate-950/15"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(15, 23, 42, 0.42) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.42) 1px, transparent 1px)',
+            backgroundSize: '32px 32px',
+          }}
         />
       </div>
 

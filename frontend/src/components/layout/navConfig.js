@@ -11,7 +11,7 @@ export const NAV_ITEMS = [
     { key: 'gramSabha', to: '/gram-sabha' }, { key: 'finance', to: '/gp/finance' }, { key: 'committees', to: '/gp/committees' },
   ] },
   { key: 'servicesGroup', children: [
-    { key: 'certificates', to: '/services' }, { key: 'taxes', to: '/services/tax' }, { key: 'forms', to: '/services/forms' },
+    { key: 'certificates', to: '/services' }, { key: 'taxes', to: '/services/tax' }, { key: 'forms', to: '/services/forms' }, { key: 'rti', to: '/services/rti' },
   ] },
   { key: 'schemes', to: '/schemes' },
   { key: 'facilitiesGroup', children: [

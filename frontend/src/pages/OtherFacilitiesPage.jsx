@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next';
+import { MEDIA_MANIFEST } from '../config/mediaManifest';
 import { OTHER_PUBLIC_FACILITIES } from '../data/facilitiesExtra';
+import { FacilityGalleryStrip } from '../features/facilities/FacilityGalleryStrip';
 import { localize } from '../lib/localize';
 import { useUiStore } from '../stores/uiStore';
 import { PageMeta } from '../components/common/PageMeta';
@@ -22,7 +24,11 @@ export default function OtherFacilitiesPage() {
     <>
       <PageMeta title={t('otherPageTitle')} />
       <Section>
-        <SectionTitle title={t('otherHeading')} as="h1" />
+        <SectionTitle
+          title={t('otherHeading')}
+          as="h1"
+          illustration={{ src: '/images/sections/village-life.png', alt: '' }}
+        />
         <Table>
           <TableHead>
             <TableHeaderCell>{t('facilityLabel')}</TableHeaderCell>
@@ -37,6 +43,7 @@ export default function OtherFacilitiesPage() {
             ))}
           </TableBody>
         </Table>
+        <FacilityGalleryStrip items={MEDIA_MANIFEST.facilities.publicPlaces} />
       </Section>
     </>
   );

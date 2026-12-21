@@ -18,7 +18,6 @@ const MOTTO_PILLS = [
     text: {
       mr: 'ग्रामपंचायत – लोकशाहीची खरी ताकद',
       en: 'Gram Panchayat – True Strength of Democracy',
-      hi: 'ग्राम पंचायत – लोकतंत्र की सच्ची ताकत',
     },
   },
   {
@@ -27,7 +26,6 @@ const MOTTO_PILLS = [
     text: {
       mr: 'गावाचा विकास, ग्रामपंचायतीचा उद्देश',
       en: 'Village Development, Gram Panchayat’s Mission',
-      hi: 'गाँव का विकास, ग्राम पंचायत का उद्देश्य',
     },
   },
   {
@@ -36,7 +34,6 @@ const MOTTO_PILLS = [
     text: {
       mr: 'प्रत्येक नागरिकाचा सहभाग, ग्रामपंचायतीचा आधार',
       en: 'Every Citizen’s Participation, Panchayat’s Foundation',
-      hi: 'हर नागरिक की भागीदारी, ग्राम पंचायत का आधार',
     },
   },
   {
@@ -45,7 +42,6 @@ const MOTTO_PILLS = [
     text: {
       mr: 'ग्रामपंचायत – स्वावलंबी गावासाठी',
       en: 'Gram Panchayat – For a Self-Reliant Village',
-      hi: 'ग्राम पंचायत – स्वावलंबी गाँव के लिए',
     },
   },
   {
@@ -54,7 +50,6 @@ const MOTTO_PILLS = [
     text: {
       mr: 'गावासाठी काम, ग्रामपंचायतीचा ध्यास',
       en: 'Working for the Village, Panchayat’s Dedication',
-      hi: 'गाँव के लिए कार्य, ग्राम पंचायत का ध्येय',
     },
   },
   {
@@ -63,7 +58,6 @@ const MOTTO_PILLS = [
     text: {
       mr: 'ग्रामपंचायत – गावाचा आवाज',
       en: 'Gram Panchayat – Voice of the Village',
-      hi: 'ग्राम पंचायत – गाँव की आवाज़',
     },
   },
   {
@@ -72,7 +66,6 @@ const MOTTO_PILLS = [
     text: {
       mr: 'स्वच्छता आणि विकास, ग्रामपंचायतीचे ध्येय',
       en: 'Cleanliness and Progress, Gram Panchayat’s Goal',
-      hi: 'स्वच्छता और विकास, ग्राम पंचायत का लक्ष्य',
     },
   },
   {

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { MEDIA_MANIFEST } from '../../config/mediaManifest';
 import { localize } from '../../lib/localize';
 import { usePortalStore } from '../../stores/portalStore';
 import { useUiStore } from '../../stores/uiStore';
@@ -12,11 +13,7 @@ import { Skeleton } from '../../components/common/Skeleton';
 import { Select } from '../../components/ui/input';
 import { useWorks } from './useWorks';
 
-const WORK_IMAGES = [
-  '/images/slide-village-gate.jpg',
-  '/images/slide-agriculture.jpg',
-  '/images/slide-school.jpg',
-];
+const WORK_IMAGES = MEDIA_MANIFEST.works;
 
 export function WorksSection({ showViewAll = false, asHeading = 'h2' }) {
   const { t } = useTranslation(['works', 'home', 'common', 'errors']);
@@ -35,6 +32,7 @@ export function WorksSection({ showViewAll = false, asHeading = 'h2' }) {
         title={t('home:worksTitle')}
         as={asHeading}
         to={showViewAll ? '/works' : undefined}
+        illustration={{ src: '/images/sections/village-life.png', alt: '' }}
       />
 
       {!showViewAll ? (
@@ -77,6 +75,10 @@ export function WorksSection({ showViewAll = false, asHeading = 'h2' }) {
                     width={480}
                     height={300}
                     loading="lazy"
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = '/images/slide-village-gate.jpg';
+                    }}
                     className="h-40 w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] sm:h-44"
                   />
                 </div>

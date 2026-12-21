@@ -1,18 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
-
-# Block known aggressive scraper/spam bots
-User-agent: AhrefsBot
-Disallow: /
-
-User-agent: SemrushBot
-Disallow: /
-
-User-agent: MJ12bot
-Disallow: /
-
-User-agent: DotBot
-Disallow: /
 
 Sitemap: https://grampanchayatnej.in/sitemap.xml

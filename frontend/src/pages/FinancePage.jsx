@@ -28,6 +28,7 @@ export default function FinancePage() {
               : 'वार्षिक अंदाजपत्रक, जमा-खर्च, १५ वा वित्त आयोग, ग्रामपंचायत स्वनिधी, लेखापरीक्षण अहवाल व विकासकामे खर्च.'
           }
           as="h1"
+          illustration={{ src: '/images/illustrations/finance.png', alt: '' }}
         />
         <FinanceSection />
       </Section>

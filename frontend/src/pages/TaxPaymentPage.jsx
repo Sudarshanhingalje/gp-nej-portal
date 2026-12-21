@@ -11,7 +11,11 @@ export default function TaxPaymentPage() {
     <>
       <PageMeta title={t('taxPageTitle')} />
       <Section>
-        <SectionTitle title={t('qrSectionTitle')} as="h1" />
+        <SectionTitle
+          title={t('qrSectionTitle')}
+          as="h1"
+          illustration={{ src: '/images/illustrations/tax.png', alt: '' }}
+        />
         <TaxQrSection />
       </Section>
     </>

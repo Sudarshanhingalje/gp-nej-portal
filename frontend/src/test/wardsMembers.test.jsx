@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -98,7 +98,8 @@ describe('GP Nej Officials, Staff, Unified Map & Full English Conversion', () =>
     expect(screen.getByText('Shri. Mansing Saptasagare')).toBeInTheDocument();
 
     await user.click(screen.getAllByRole('button', { name: /Art & Cultural Committee/i })[0]);
-    expect(await screen.findByText(/Shri\. Akash Babaso Shinge/)).toBeInTheDocument();
-    expect(screen.getByText(/Shri\. Asgar Ali Gajbar Darveshi/)).toBeInTheDocument();
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByText(/Shri\. Akash Babaso Shinge/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/Shri\. Asgar Ali Gajbar Darveshi/)).toBeInTheDocument();
   });
 });

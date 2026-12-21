@@ -7,11 +7,55 @@ export const NOTICE_CATEGORIES = [
   { id: 'public', label: { mr: 'कार्यक्रम व सार्वजनिक सूचना', en: 'Programs & Public Notices' } },
 ];
 
+export function getFinancialYearBounds(referenceDate = new Date()) {
+  const year = referenceDate.getFullYear();
+  const month = referenceDate.getMonth();
+  const startYear = month >= 3 ? year : year - 1;
+  return {
+    start: new Date(startYear, 3, 1, 0, 0, 0, 0),
+    end: new Date(startYear + 1, 2, 31, 23, 59, 59, 999),
+    label: {
+      mr: `${startYear}–${String(startYear + 1).slice(-2)} (१ एप्रिल – ३१ मार्च)`,
+      en: `FY ${startYear}–${String(startYear + 1).slice(-2)} (1 Apr – 31 Mar)`,
+    },
+  };
+}
+
+export function isBackupReminderWindow(referenceDate = new Date()) {
+  const month = referenceDate.getMonth();
+  const day = referenceDate.getDate();
+  return month === 2 && day >= 25 && day <= 31;
+}
+
+export function splitNoticesByLifecycle(notices, referenceDate = new Date()) {
+  const fy = getFinancialYearBounds(referenceDate);
+  const sorted = [...notices].sort((a, b) => new Date(b.date) - new Date(a.date));
+  const active = [];
+  const backup = [];
+
+  for (const item of sorted) {
+    const start = new Date(item.date);
+    if (Number.isNaN(start.getTime())) continue;
+    const months = Number(item.durationMonths) > 0 ? Number(item.durationMonths) : 1;
+    const expiry = new Date(start);
+    expiry.setMonth(expiry.getMonth() + months);
+
+    if (referenceDate < expiry) {
+      active.push(item);
+    } else if (expiry >= fy.start) {
+      backup.push(item);
+    }
+  }
+
+  return { active, backup, fy };
+}
+
 export const QUARTERLY_NOTICES = [
   {
     id: 'qn-1',
     quarter: { mr: 'तिमाही ३ (ऑक्टो–डिसें २०२६)', en: 'Q3 (Oct–Dec 2026)' },
     category: 'gramsabha',
+    durationMonths: 3,
     refNo: 'GP-NEJ/GS/2026/04',
     date: '2026-10-02',
     title: {
@@ -25,6 +69,7 @@ export const QUARTERLY_NOTICES = [
     id: 'qn-2',
     quarter: { mr: 'तिमाही ३ (ऑक्टो–डिसें २०२६)', en: 'Q3 (Oct–Dec 2026)' },
     category: 'gr',
+    durationMonths: 3,
     refNo: 'RDD-GR/2026/15FC',
     date: '2026-10-15',
     title: {
@@ -38,6 +83,7 @@ export const QUARTERLY_NOTICES = [
     id: 'qn-3',
     quarter: { mr: 'तिमाही ३ (ऑक्टो–डिसें २०२६)', en: 'Q3 (Oct–Dec 2026)' },
     category: 'circular',
+    durationMonths: 3,
     refNo: 'ZP-KOL/2026/SWM',
     date: '2026-11-01',
     title: {
@@ -51,6 +97,7 @@ export const QUARTERLY_NOTICES = [
     id: 'qn-4',
     quarter: { mr: 'तिमाही ३ (ऑक्टो–डिसें २०२६)', en: 'Q3 (Oct–Dec 2026)' },
     category: 'mahasatta',
+    durationMonths: 3,
     refNo: 'GP-NEJ/TAX/2026',
     date: '2026-11-10',
     title: {

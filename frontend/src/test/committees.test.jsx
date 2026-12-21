@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { I18nextProvider } from 'react-i18next';
@@ -35,9 +35,10 @@ describe('Gram Panchayat 11 Committees Tree Infographic', () => {
 
     await user.click(screen.getAllByRole('button', { name: /कला-सांस्कृतिक समिती/i })[0]);
 
-    expect(await screen.findByText(/श्री\. आकाश बाबासो शिंगे/)).toBeInTheDocument();
-    expect(screen.getByText(/9960202943/)).toBeInTheDocument();
-    expect(screen.getByText(/श्री\. असगर अली गजबर दरवेशी/)).toBeInTheDocument();
-    expect(screen.getByText(/सौ\. सुलभा सुदर्शन पाटील/)).toBeInTheDocument();
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByText(/श्री\. आकाश बाबासो शिंगे/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/9960202943/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/श्री\. असगर अली गजबर दरवेशी/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/सौ\. सुलभा सुदर्शन पाटील/)).toBeInTheDocument();
   });
 });

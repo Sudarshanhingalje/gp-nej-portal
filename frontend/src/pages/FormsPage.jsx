@@ -11,7 +11,11 @@ export default function FormsPage() {
     <>
       <PageMeta title={t('formsPageTitle')} />
       <Section>
-        <SectionTitle title={t('formsHeading')} as="h1" />
+        <SectionTitle
+          title={t('formsHeading')}
+          as="h1"
+          illustration={{ src: '/images/illustrations/forms.png', alt: '' }}
+        />
         <FormsCenter />
       </Section>
     </>

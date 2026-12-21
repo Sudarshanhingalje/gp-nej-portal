@@ -73,6 +73,31 @@ export function FinanceSection() {
         ))}
       </div>
 
+      <Card className="border border-[#E2E8F0] bg-white shadow-xs">
+        <CardContent className="space-y-3 p-4 sm:p-5">
+          <h2 className="text-base font-extrabold text-[#012348] sm:text-lg">
+            {isEn ? 'Grants Received vs Expenditure Overview (Visual)' : 'अंदाजपत्रक: प्राप्त अनुदान विरुद्ध झालेला खर्च (तुलनात्मक आलेख)'}
+          </h2>
+          <div className="space-y-3">
+            {[
+              { label: isEn ? '15th Finance Commission (Tied + Untied)' : '१५ वा वित्त आयोग (बांधील + अबांधील)', pct: 76, color: '#012348' },
+              { label: isEn ? 'Gram Panchayat Own Fund (Tax Collection)' : 'ग्रामपंचायत स्वनिधी (घरपट्टी व पाणीपट्टी)', pct: 84, color: '#0E7490' },
+              { label: isEn ? 'Development Works Expenditure' : 'विकासकामे व सार्वजनिक सुविधा खर्च', pct: 68, color: '#15803D' },
+            ].map((bar) => (
+              <div key={bar.label} className="space-y-1">
+                <div className="flex justify-between text-xs font-bold text-[#334155]">
+                  <span>{bar.label}</span>
+                  <span>{bar.pct}%</span>
+                </div>
+                <svg viewBox="0 0 100 4" preserveAspectRatio="none" className="h-2.5 w-full rounded-full bg-[#E2E8F0]" aria-hidden="true">
+                  <rect x="0" y="0" width={bar.pct} height="4" rx="2" fill={bar.color} />
+                </svg>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-extrabold text-[var(--color-primary)] sm:text-xl">

@@ -11,7 +11,11 @@ export default function MapPage() {
     <>
       <PageMeta title={t('mapPageTitle')} />
       <Section>
-        <SectionTitle title={t('mapHeading')} as="h1" />
+        <SectionTitle
+          title={t('mapHeading')}
+          as="h1"
+          illustration={{ src: '/images/sections/nej-map-badge.png', alt: '' }}
+        />
         <VillageMap />
       </Section>
     </>

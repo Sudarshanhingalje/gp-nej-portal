@@ -38,19 +38,19 @@ export function PhotoSlider() {
           <img src={idx === index || idx === (index + 1) % HERO_SLIDES.length ? slide.src : undefined} alt={localize(slide.alt, language)} width={slide.width} height={slide.height} loading={idx === 0 ? 'eager' : 'lazy'} fetchPriority={idx === 0 ? 'high' : 'auto'} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/images/slide-village-gate.jpg'; }} className={idx === index ? 'h-full w-full scale-105 object-cover object-center transition-transform duration-[7000ms] ease-out motion-reduce:transform-none motion-reduce:transition-none' : 'h-full w-full scale-100 object-cover object-center'} />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0d1730]/80 via-[#0d1730]/35 to-transparent" aria-hidden="true" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0d1730]/90 via-[#0d1730]/15 to-[#0d1730]/10" aria-hidden="true" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 mx-auto w-full max-w-[1440px] px-5 pb-14 sm:px-9 sm:pb-16 lg:px-12">
-            {slide.topLabel && localize(slide.topLabel, language) !== localize(slide.caption, language) && <span className="mb-3 inline-flex rounded-full bg-[#1f7a4d] px-4 py-1.5 text-xs font-bold text-white shadow-lg sm:text-sm">{localize(slide.topLabel, language)}</span>}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 mx-auto w-full max-w-[1440px] px-4 pb-16 sm:px-9 sm:pb-16 lg:px-12">
+            {slide.topLabel && localize(slide.topLabel, language) !== localize(slide.caption, language) && <span className="mb-2.5 inline-flex rounded-full bg-[#1f7a4d] px-3.5 py-1 text-xs font-bold text-white shadow-lg sm:mb-3 sm:px-4 sm:py-1.5 sm:text-sm">{localize(slide.topLabel, language)}</span>}
             {slide.isSample && !slide.topLabel && <Badge variant="sample">{t('common:sampleImageBadge')}</Badge>}
             {idx === 0 ? (
               <>
-                <h1 className="max-w-3xl text-3xl leading-tight font-extrabold tracking-tight text-white drop-shadow-lg sm:text-4xl lg:text-6xl">{t('home:heroHeadline')}</h1>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed font-medium text-white/95 drop-shadow sm:text-base lg:text-lg">{t('home:heroSubtitle')}</p>
-                <div className="pointer-events-auto mt-5 flex flex-wrap gap-3">
-                  <Link to="/services/tax" className="inline-flex min-h-11 items-center rounded-xl bg-[#e8730c] px-5 py-2.5 text-sm font-bold text-white no-underline shadow-lg transition-colors hover:bg-[#cf6405]">{t('home:heroActionServices')}</Link>
-                  <Link to="/schemes" className="inline-flex min-h-11 items-center rounded-xl border border-white/75 bg-white/15 px-5 py-2.5 text-sm font-bold text-white no-underline backdrop-blur-sm transition-colors hover:bg-white hover:text-[#14213d]">{t('home:heroActionSchemes')}</Link>
+                <h1 className="max-w-3xl text-xl leading-snug font-extrabold tracking-tight text-white drop-shadow-lg sm:text-4xl lg:text-6xl">{t('home:heroHeadline')}</h1>
+                <p className="mt-2 max-w-2xl text-xs leading-relaxed font-medium text-white/95 drop-shadow sm:mt-3 sm:text-base lg:text-lg">{t('home:heroSubtitle')}</p>
+                <div className="pointer-events-auto mt-3.5 flex flex-wrap gap-2.5 sm:mt-5 sm:gap-3">
+                  <Link to="/services/tax" className="inline-flex min-h-10 items-center rounded-xl bg-[#e8730c] px-4 py-2 text-xs font-bold text-white no-underline shadow-lg transition-colors hover:bg-[#cf6405] sm:min-h-11 sm:px-5 sm:py-2.5 sm:text-sm">{t('home:heroActionServices')}</Link>
+                  <Link to="/schemes" className="inline-flex min-h-10 items-center rounded-xl border border-white/75 bg-white/15 px-4 py-2 text-xs font-bold text-white no-underline backdrop-blur-sm transition-colors hover:bg-white hover:text-[#14213d] sm:min-h-11 sm:px-5 sm:py-2.5 sm:text-sm">{t('home:heroActionSchemes')}</Link>
                 </div>
               </>
-            ) : <h2 className="max-w-3xl text-3xl leading-tight font-extrabold tracking-tight text-white drop-shadow-lg sm:text-4xl lg:text-6xl">{localize(slide.caption, language)}</h2>}
+            ) : <h2 className="max-w-3xl text-xl leading-snug font-extrabold tracking-tight text-white drop-shadow-lg sm:text-4xl lg:text-6xl">{localize(slide.caption, language)}</h2>}
           </div>
         </div>
       ))}

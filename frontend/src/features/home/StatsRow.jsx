@@ -1,4 +1,4 @@
-import { BookOpen, Home, Map, Users } from 'lucide-react';
+import { BookOpen, Home, Map, Scale, Users } from 'lucide-react';
 import { createElement, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -59,32 +59,106 @@ function CountUpValue({ start, end, language, label, percent = false }) {
   return <FlipNumber value={formatted} language={language} label={label} visible />;
 }
 
+function LiteracyRing({ progress, children }) {
+  const r = 34;
+  const c = 2 * Math.PI * r;
+  const offset = c - (c * Math.min(Math.max(progress, 0), 100)) / 100;
+  return (
+    <div className="stat-donut relative mx-auto mt-1 flex h-[86px] w-[86px] items-center justify-center">
+      <svg viewBox="0 0 84 84" className="h-full w-full -rotate-90" aria-hidden="true">
+        <circle cx="42" cy="42" r={r} fill="none" stroke="#E0F2FE" strokeWidth="7" />
+        <circle
+          cx="42"
+          cy="42"
+          r={r}
+          fill="none"
+          stroke="#0E7490"
+          strokeWidth="7"
+          strokeLinecap="round"
+          strokeDasharray={c}
+          strokeDashoffset={offset}
+        />
+      </svg>
+      <div className="absolute inset-0 flex items-center justify-center">{children}</div>
+    </div>
+  );
+}
+
 export function StatsRow() {
   const { t } = useTranslation('home');
   const language = useUiStore((s) => s.language);
   const location = useLocation();
+  const isEn = language === 'en';
+  const sexRatioPct = Math.min(Math.round((CENSUS_2011.sexRatio / 1000) * 100), 100);
+
   const stats = [
-    { id: 'population', icon: Users, start: 1000, value: CENSUS_2011.totalPopulation, label: t('statPopulation'), color: 'var(--color-stat-population, #14213d)' },
-    { id: 'households', icon: Home, start: 200, value: CENSUS_2011.households, label: t('statHouseholds'), color: 'var(--color-stat-households, #1f7a4d)' },
-    { id: 'sexRatio', icon: Users, start: 200, value: CENSUS_2011.sexRatio, label: t('statSexRatio'), color: 'var(--color-stat-sex-ratio, #4338ca)' },
-    { id: 'literacy', icon: BookOpen, start: 10, value: CENSUS_2011.literacyRate, label: t('statLiteracy'), color: 'var(--color-stat-literacy, #c45f00)', percent: true, progress: CENSUS_2011.literacyRate },
-    { id: 'area', icon: Map, start: 200, value: CENSUS_2011.areaHectares, label: t('statArea'), color: 'var(--color-stat-area, #246b8e)' },
+    { id: 'population', icon: Users, start: 1000, value: CENSUS_2011.totalPopulation, label: t('statPopulation'), sub: isEn ? '(2011)' : '(२०११)', featured: true },
+    { id: 'households', icon: Home, start: 200, value: CENSUS_2011.households, label: t('statHouseholds') },
+    { id: 'sexRatio', icon: Scale, start: 200, value: CENSUS_2011.sexRatio, label: t('statSexRatio'), sub: isEn ? 'Females / 1,000 Males' : 'महिला / १,००० पुरुष', progress: sexRatioPct },
+    { id: 'literacy', icon: BookOpen, start: 10, value: CENSUS_2011.literacyRate, label: t('statLiteracy'), percent: true, ring: CENSUS_2011.literacyRate },
+    { id: 'area', icon: Map, start: 200, value: CENSUS_2011.areaHectares, label: t('statArea'), unit: isEn ? 'Hectares' : 'हेक्टर' },
   ];
 
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:gap-5">
-      {stats.map(({ id, icon, start, value, label, color, percent, progress }) => {
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5 lg:gap-5">
+      {stats.map(({ id, icon, start, value, label, sub, featured, percent, progress, ring, unit }) => {
+        const numberEl = <CountUpValue key={`${id}-${location.key}`} start={start} end={value} language={language} label={label} percent={percent} />;
         return (
-          <Card key={id} data-stat={id} className="overflow-hidden rounded-[1.5rem] border border-white/90 border-t-4 bg-white/90 shadow-[0_18px_40px_-14px_rgba(13,23,48,.35)] backdrop-blur-xl transition-transform duration-200 hover:-translate-y-1" style={{ '--stat-color': color, '--stat-digit-text': id === 'literacy' ? 'var(--color-text, #1c2430)' : '#fff', borderTopColor: color, borderRadius: '1.5rem' }}>
-            <CardContent className="flex h-full min-h-[98px] items-center justify-between gap-2 p-3 sm:min-h-[116px] sm:gap-3 sm:p-5">
-              <div className="min-w-0 flex-1">
-                <div className="text-xs leading-snug font-semibold text-[#5b6272] sm:text-sm">{label}</div>
-                <div className="mt-2"><CountUpValue key={`${id}-${location.key}`} start={start} end={value} language={language} label={label} percent={percent} /></div>
-                {progress !== undefined && <div className="stat-flip-progress" aria-hidden="true"><i data-visible="true" style={{ '--progress': `${progress}%` }} /></div>}
+          <Card
+            key={id}
+            data-stat={id}
+            className={`overflow-hidden rounded-2xl border transition-transform duration-200 hover:-translate-y-1 ${
+              featured
+                ? 'col-span-2 border-[#012348] bg-gradient-to-br from-[#012348] to-[#0F3A70] text-white shadow-[0_18px_40px_-14px_rgba(1,35,72,0.45)] lg:col-span-1'
+                : 'border-[#CBE9F2] bg-[#EEF8FB] text-[#012348] shadow-[0_14px_32px_-16px_rgba(14,116,144,0.2)]'
+            }`}
+            style={{
+              backgroundColor: featured ? '#012348' : '#EEF8FB',
+              borderColor: featured ? '#012348' : '#CBE9F2',
+              '--stat-color': featured ? '#FFFFFF' : '#012348',
+              '--stat-text': featured ? '#FFFFFF' : '#012348',
+              '--stat-digit-bg': featured ? 'rgba(255, 255, 255, 0.14)' : 'transparent',
+              '--stat-digit-text': featured ? '#FFFFFF' : '#012348',
+            }}
+          >
+            <CardContent className="flex h-full min-h-[124px] flex-col justify-between p-4 sm:min-h-[146px] sm:p-5">
+              <div className="flex items-start gap-2.5">
+                <div
+                  className={`grid shrink-0 place-items-center rounded-xl ${
+                    featured ? 'h-10 w-10 bg-white/15 text-white' : 'h-7 w-7 bg-[#E0F2FE] text-[#0E7490]'
+                  }`}
+                >
+                  {createElement(icon, { className: featured ? 'h-5 w-5' : 'h-4 w-4', 'aria-hidden': true })}
+                </div>
+                <div className="min-w-0">
+                  <div className={`text-xs leading-snug font-bold sm:text-sm ${featured ? 'text-white' : 'text-[#012348]'}`}>
+                    {label}
+                  </div>
+                  {sub ? (
+                    <div className={`text-[11px] leading-tight ${featured ? 'text-white/80' : 'text-[#64748B]'}`}>
+                      {sub}
+                    </div>
+                  ) : null}
+                </div>
               </div>
-              <div className="hidden h-11 w-11 shrink-0 place-items-center rounded-xl sm:grid sm:h-[54px] sm:w-[54px]" style={{ color, backgroundColor: `color-mix(in srgb, ${color} 12%, white)` }}>
-                {createElement(icon, { className: 'h-6 w-6 sm:h-7 sm:w-7', 'aria-hidden': true })}
-              </div>
+
+              {featured ? <div className="my-2 h-0.5 w-8 rounded-full bg-[#F59E0B]" aria-hidden="true" /> : null}
+
+              {ring !== undefined ? (
+                <LiteracyRing progress={ring}>{numberEl}</LiteracyRing>
+              ) : (
+                <div className="mt-2">
+                  <div className="flex items-baseline gap-1.5">
+                    {numberEl}
+                    {unit ? <span className="text-xs font-semibold text-[#64748B]">{unit}</span> : null}
+                  </div>
+                  {progress !== undefined ? (
+                    <div className="stat-flip-progress" aria-hidden="true">
+                      <i data-visible="true" style={{ '--progress': `${progress}%`, backgroundColor: '#0E7490' }} />
+                    </div>
+                  ) : null}
+                </div>
+              )}
             </CardContent>
           </Card>
         );

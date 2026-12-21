@@ -8,7 +8,6 @@ import i18n from '../i18n';
 import { useUiStore } from '../stores/uiStore';
 import { Navbar } from '../components/layout/Navbar';
 import { LoginForm } from '../features/admin/LoginForm';
-import AdminDashboardPage from '../pages/AdminDashboardPage';
 import { TemplesSection } from '../features/facilities/TemplesSection';
 import { GallerySection } from '../features/gallery/GallerySection';
 import { Footer } from '../components/layout/Footer';
@@ -58,25 +57,17 @@ describe('GP Nej Static Site & Digital Library', () => {
     expect(screen.queryByRole('menuitem', { name: /मागोवा/i })).not.toBeInTheDocument();
   });
 
-  it('logs in ABC/123 & XYZ/456 and shows static AdminDashboardPage', async () => {
+  it('opens LoginForm without hardcoded demo credentials or dashboard redirect', async () => {
     const user = userEvent.setup();
-    renderWithProviders(
-      <>
-        <LoginForm />
-        <AdminDashboardPage />
-      </>
-    );
+    renderWithProviders(<LoginForm />);
 
     await user.type(screen.getByLabelText(/वापरकर्तानाव/i), 'ABC');
     await user.type(screen.getByLabelText(/पासवर्ड/i), '123');
     await user.click(screen.getByRole('button', { name: /डेमो लॉगिन/i }));
 
     await waitFor(() => {
-      expect(useUiStore.getState().demoAdminUser).toEqual({
-        username: 'ABC',
-        role: 'gramsevak',
-      });
-      expect(screen.getByText(/स्टॅटिक \(Static\) स्वरूपात कार्यरत आहे/i)).toBeInTheDocument();
+      expect(useUiStore.getState().demoAdminUser).toBeNull();
+      expect(screen.getByRole('alert')).toBeInTheDocument();
     });
   });
 
@@ -131,7 +122,7 @@ describe('GP Nej Static Site & Digital Library', () => {
     await waitFor(() => {
       expect(screen.getAllByText(/ऑनलाइन कर भरणा/i).length).toBeGreaterThanOrEqual(1);
       expect(screen.getAllByText(/ग्रामपंचायत – लोकशाहीची खरी ताकद/i).length).toBeGreaterThanOrEqual(1);
-      expect(screen.getByText(/शिवरत्न गणेश मंदिर/i)).toBeInTheDocument();
+      expect(screen.getAllByText(/शिवरत्न गणेश मंदिर/i).length).toBeGreaterThanOrEqual(1);
       expect(screen.queryByText(/बाहुबली/i)).not.toBeInTheDocument();
       expect(screen.queryByText(/तक्रार नोंदणी/i)).not.toBeInTheDocument();
       expect(screen.getByRole('link', { name: /व्हॉट्सअॅप चॅनेल/i })).toBeInTheDocument();

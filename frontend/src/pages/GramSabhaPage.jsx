@@ -16,7 +16,11 @@ export default function GramSabhaPage() {
     <>
       <PageMeta title={t('gramSabhaPageTitle')} />
       <Section>
-        <SectionTitle title={t('gramSabhaHeading')} as="h1" />
+        <SectionTitle
+          title={t('gramSabhaHeading')}
+          as="h1"
+          illustration={{ src: '/images/sections/gram-sabha-meeting.png', alt: '' }}
+        />
         <Suspense fallback={<SectionSkeleton />}>
           <GramSabhaBook />
         </Suspense>

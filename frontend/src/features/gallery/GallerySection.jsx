@@ -66,6 +66,7 @@ export function GallerySection({ showViewAll = false, asHeading = 'h2' }) {
         as={asHeading}
         to={showViewAll ? '/gallery' : undefined}
         isSample={!showViewAll}
+        illustration={{ src: '/images/sections/gallery-collage.png', alt: '' }}
       />
 
       {showViewAll ? (

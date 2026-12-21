@@ -1,6 +1,7 @@
 import { ChevronRight, Home } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { SITE_CONFIG } from '../../config/site.config';
 
 const ROUTE_LABEL_MAP = {
   '/about': 'aboutOverview',
@@ -9,16 +10,17 @@ const ROUTE_LABEL_MAP = {
   '/map': 'map',
   '/pride': 'pride',
   '/gp/officials': 'officials',
+  '/gp/tenure': 'tenure',
   '/gp/members': 'members',
   '/gp/staff': 'staff',
   '/gram-sabha': 'gramSabha',
+  '/gp/finance': 'finance',
   '/gp/committees': 'committees',
   '/services': 'certificates',
   '/services/tax': 'taxes',
   '/services/water-connection': 'waterConnection',
   '/services/forms': 'forms',
-  '/services/complaint': 'complaint',
-  '/services/track': 'track',
+  '/services/rti': 'rti',
   '/schemes': 'schemes',
   '/facilities/schools': 'schools',
   '/facilities/health': 'health',
@@ -30,10 +32,10 @@ const ROUTE_LABEL_MAP = {
   '/gallery': 'gallery',
   '/notices': 'notices',
   '/works': 'works',
+  '/library': 'library',
   '/events': 'events',
   '/contact': 'contact',
   '/admin/login': 'adminLogin',
-  '/admin/dashboard': 'adminLogin',
 };
 
 export function Breadcrumb({ customLabel }) {
@@ -52,11 +54,31 @@ export function Breadcrumb({ customLabel }) {
         : null;
   const currentLabel = customLabel || (key ? t(key) : fallbackKey ? t(fallbackKey) : pathname.replace('/', ''));
 
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: t('home'),
+        item: SITE_CONFIG.baseUrl,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: currentLabel,
+        item: `${SITE_CONFIG.baseUrl}${pathname}`,
+      },
+    ],
+  };
+
   return (
     <nav
       aria-label={t('breadcrumbAria')}
       className="border-b border-[var(--color-border)] bg-[var(--color-surface)] py-2.5 text-sm"
     >
+      <script type="application/ld+json">{JSON.stringify(schema)}</script>
       <ol className="m-0 mx-auto flex w-full max-w-[1440px] list-none flex-wrap items-center gap-1.5 px-3 sm:px-6 lg:px-10">
         <li>
           <Link to="/" className="inline-flex items-center gap-1 font-medium text-[var(--color-primary)] hover:underline">

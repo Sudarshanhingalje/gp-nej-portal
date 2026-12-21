@@ -26,6 +26,9 @@ const prodCspPlugin = () => ({
 
 export default defineConfig(({ mode }) => ({
   plugins: [react(), tailwindcss(), prodCspPlugin()],
+  server: {
+    allowedHosts: ['.trycloudflare.com'],
+  },
   build: {
     outDir: 'dist',
     sourcemap: false,
