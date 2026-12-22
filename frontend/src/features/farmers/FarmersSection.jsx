@@ -51,18 +51,6 @@ export function FarmersSection({ showViewAll = false, asHeading = 'h2' }) {
             <Link to="/schemes" className="text-sm font-semibold text-[var(--color-primary)] underline">{t('nav:schemes')}</Link>
           </CardContent></Card>
         </div>
-        <div>
-          <h2 className="mb-3 text-xl font-bold text-[var(--color-primary)]">{t('farmers:schemeListTitle')}</h2>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {farmerSchemes.map((scheme) => <Card key={scheme.id}>
-              <CardContent className="space-y-2">
-                <h3 className="text-base font-bold text-[var(--color-primary)]">{localize(scheme.name, language)}</h3>
-                <p className="text-sm text-[var(--color-text-muted)]">{localize(scheme.summary, language)}</p>
-                <Link to={`/schemes/${scheme.id}`} className="inline-flex min-h-10 items-center text-sm font-semibold text-[var(--color-primary)] underline">{t('farmers:viewScheme')}</Link>
-              </CardContent>
-            </Card>)}
-          </div>
-        </div>
         <Card className="border-t-4 border-t-[#15803D] bg-[#F0FDF4]/60">
           <CardContent className="space-y-3 p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -82,6 +70,18 @@ export function FarmersSection({ showViewAll = false, asHeading = 'h2' }) {
             <p className="text-sm leading-relaxed text-[#1E293B]">{cropNotes}</p>
           </CardContent>
         </Card>
+        <div>
+          <h2 className="mb-3 text-xl font-bold text-[var(--color-primary)]">{t('farmers:schemeListTitle')}</h2>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {farmerSchemes.map((scheme) => <Card key={scheme.id}>
+              <CardContent className="space-y-2">
+                <h3 className="text-base font-bold text-[var(--color-primary)]">{localize(scheme.name, language)}</h3>
+                <p className="text-sm text-[var(--color-text-muted)]">{localize(scheme.summary, language)}</p>
+                <Link to={`/schemes/${scheme.id}`} className="inline-flex min-h-10 items-center text-sm font-semibold text-[var(--color-primary)] underline">{t('farmers:viewScheme')}</Link>
+              </CardContent>
+            </Card>)}
+          </div>
+        </div>
         <FacilityGalleryStrip
           items={MEDIA_MANIFEST.agriculture}
           title={language === 'en' ? 'Agriculture Service Centres (Nej)' : 'शेती सेवा केंद्रे (नेज)'}

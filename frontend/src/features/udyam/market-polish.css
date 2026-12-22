@@ -1,0 +1,220 @@
+/* Visual polish, Flipkart-consistent palette, icon badges, and responsive enhancements */
+.udyam-market .heroAccent {
+  color: var(--market-primary);
+}
+
+.udyam-market .cat .ico {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 9px;
+  border-radius: 14px;
+  background: var(--market-light);
+  color: var(--market-primary);
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.udyam-market .cat:hover .ico,
+.udyam-market .cat.active .ico {
+  background: var(--market-primary);
+  color: var(--market-white);
+  transform: scale(1.06);
+}
+
+.udyam-market .service {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.udyam-market .service:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px var(--market-shadow-color);
+}
+
+.udyam-market .serviceIco {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--market-light);
+  color: var(--market-primary);
+  display: grid;
+  place-items: center;
+}
+
+.udyam-market .card h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.udyam-market .price {
+  font-size: 18px;
+}
+
+.udyam-market .badgeTag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--market-primary);
+  color: var(--market-white);
+  border-radius: 6px;
+  padding: 3px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(21, 87, 189, 0.28);
+}
+
+.udyam-market .view {
+  border: 1.5px solid var(--market-primary);
+  color: var(--market-primary);
+  background: var(--market-white);
+  padding: 7px 12px;
+  font-size: 12px;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.udyam-market .view:hover {
+  background: var(--market-primary);
+  color: var(--market-white);
+}
+
+.udyam-market .actions .wa {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.udyam-market .actions .wa:hover {
+  background: #15803d;
+}
+
+.udyam-market .actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.udyam-market .actions .market-share-toggle {
+  background: var(--market-light);
+  color: var(--market-deep);
+  border: 1.5px solid #bfdbfe;
+  font-weight: 700;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.udyam-market .actions .market-share-toggle:hover,
+.udyam-market .actions .market-share-toggle.is-open {
+  background: var(--market-primary);
+  color: var(--market-white);
+  border-color: var(--market-primary);
+}
+
+.udyam-market .actions .market-share-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 280px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1.5px solid #bfdbfe;
+  background: #ffffff;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
+  z-index: 15;
+}
+
+.udyam-market .actions .market-share-options a,
+.udyam-market .actions .market-share-options button {
+  width: 100%;
+  justify-content: flex-start;
+  min-height: 36px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--market-border);
+  background: #f8fbff;
+  color: var(--market-text);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.udyam-market .actions .market-share-options a:hover,
+.udyam-market .actions .market-share-options button:hover {
+  background: var(--market-light);
+  border-color: var(--market-primary);
+  color: var(--market-deep);
+}
+
+.udyam-market .actions .market-share-options .market-share-more {
+  grid-column: 1 / -1;
+}
+
+.udyam-market .market-share-status {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--market-success);
+}
+
+@media (max-width: 480px) {
+  .udyam-market .actions .market-share-options {
+    min-width: 240px;
+    right: 0;
+    left: auto;
+  }
+}
+
+.udyam-market .market-video-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #fecaca;
+  background: #fff5f5;
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.udyam-market .market-video-link:hover {
+  background: #fee2e2;
+}
+
+/* Match ContactPage Office Hours card background (white to sky-50 gradient) on detail modal */
+.udyam-market .modal {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+  border: 1.5px solid #e0f2fe;
+  align-items: stretch;
+}
+
+.udyam-market .gallery {
+  background: rgba(240, 249, 255, 0.55);
+  display: flex;
+  flex-direction: column;
+}
+
+.udyam-market .gallery-info-list {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+/* Unify footer register block with Flipkart deep-blue palette */
+.udyam-market .register {
+  background: linear-gradient(135deg, #0b3b8c 0%, var(--market-deep) 55%, var(--market-primary) 100%);
+}
+
+@media (max-width: 650px) {
+  .udyam-market .card h3 {
+    font-size: 13.5px;
+  }
+  .udyam-market .price {
+    font-size: 16px;
+  }
+  .udyam-market .cat .ico {
+    width: 40px;
+    height: 40px;
+  }
+}

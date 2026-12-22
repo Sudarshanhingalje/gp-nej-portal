@@ -158,3 +158,40 @@ body {
   background: #ffffff; border: 2px solid #1e293b; border-radius: 10px;
   max-width: 420px; width: 100%; padding: 18px;
 }
+
+/* Updated Responsive & Feature Wireframe Styles */
+.wf-canvas { position: relative; }
+.wf-nav { background: #efebe0; }
+.wf-canvas.mobile .wf-nav { background: #25a95c; color: #ffffff; border-color: #1e874a; }
+.wf-tax-pill { background: #1f7a4d; color: #ffffff; border-color: #17623d; }
+.wf-btn-blue { background: #2563eb; color: #ffffff; border-color: #1d4ed8; }
+.wf-pink-title { color: #db2777; font-size: 17px; font-weight: 800; text-align: center; }
+.wf-sky-card { background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%); border-color: #bae6fd; }
+.wf-map-grid {
+  background-color: #1e293b; color: #f8fafc; border-color: #0f172a;
+  background-image: linear-gradient(to right, rgba(255,255,255,0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.18) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.wf-gaurav-wall { background: #4a151b; color: #facc15; border-radius: 8px; padding: 14px; }
+.wf-gaurav-frame { border: 4px solid #c59b43; background: #fdf8ec; color: #78350f; padding: 10px; border-radius: 4px; }
+.wf-gaurav-plate { background: #e9c46a; border: 1px solid #b48a36; color: #1e293b; padding: 5px 8px; margin-top: 6px; font-size: 11px; font-weight: 700; border-radius: 3px; }
+.wf-modal-backdrop.wf-modal-right { align-items: flex-start; justify-content: flex-end; padding-top: 64px; }
+.wf-bot-dock {
+  position: sticky; bottom: 12px; display: flex; justify-content: flex-end; align-items: flex-end;
+  gap: 8px; padding: 0 14px 12px; pointer-events: none;
+}
+.wf-bot-bubble {
+  background: #ffffff; border: 2px solid #a7f3d0; border-radius: 14px; padding: 8px 12px;
+  font-size: 11px; max-width: 250px; box-shadow: 0 6px 18px rgba(15,23,42,0.18);
+}
+.wf-bot-avatar {
+  position: relative; width: 76px; height: 92px; border: 2px dashed #0b6848; border-radius: 12px;
+  background: #f1faf5; display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; text-align: center; padding: 4px;
+}
+.wf-bot-badge {
+  position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
+  background: #fde047; color: #064e3b; border: 1px solid #d97706; border-radius: 999px;
+  padding: 1px 7px; font-size: 9.5px; font-weight: 800; white-space: nowrap;
+}

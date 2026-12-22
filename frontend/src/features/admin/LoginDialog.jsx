@@ -7,7 +7,7 @@ export function LoginDialog({ open, onOpenChange }) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent title={t('dialogTitle')}>
+      <DialogContent title={t('dialogTitle')} align="right">
         <LoginForm onSuccess={() => onOpenChange(false)} />
       </DialogContent>
     </Dialog>

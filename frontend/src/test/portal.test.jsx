@@ -138,7 +138,7 @@ describe('Gram Panchayat Nej Portal', () => {
       </>
     );
 
-    await user.click(screen.getByRole('button', { name: /डेमो लॉगिन/i }));
+    await user.click(screen.getByRole('button', { name: /लॉगिन करा/i }));
     await waitFor(() => {
       expect(screen.getAllByRole('alert').length).toBeGreaterThanOrEqual(2);
     });

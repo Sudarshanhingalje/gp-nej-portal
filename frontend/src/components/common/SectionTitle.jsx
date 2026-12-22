@@ -70,7 +70,7 @@ export function SectionTitle({
           {to ? (
             <Link
               to={to}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[var(--color-gold)] bg-[var(--color-surface)] px-3 py-1.5 text-sm font-semibold text-[var(--color-primary)] hover:bg-[var(--color-surface-muted)]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#3B82F6] px-3.5 py-1.5 text-sm font-bold text-white no-underline shadow-[0_4px_14px_rgba(37,99,235,0.35)] transition-all hover:-translate-y-0.5 hover:from-[#1E40AF] hover:to-[#2563EB] hover:shadow-[0_6px_18px_rgba(37,99,235,0.45)]"
             >
               <span>{t('viewAll')}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

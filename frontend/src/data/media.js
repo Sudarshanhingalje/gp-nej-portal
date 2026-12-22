@@ -130,3 +130,37 @@ export const CHATBOT_MEDIA = {
     },
   },
 };
+
+export const PRIDE_MEDIA = {
+  soldiers: [
+    '/images/pride/soldier-1-demo.svg',
+    '/images/pride/soldier-2-demo.svg',
+    '/images/pride/soldier-3-demo.svg',
+    '/images/pride/soldier-4-demo.svg',
+    '/images/pride/soldier-5-demo.svg',
+    '/images/pride/soldier-6-demo.svg',
+    '/images/pride/soldier-7-demo.svg',
+  ],
+  students: [
+    '/images/pride/student-1-demo.svg',
+    '/images/pride/student-2-demo.svg',
+    '/images/pride/student-3-demo.svg',
+    '/images/pride/student-4-demo.svg',
+  ],
+  personalities: [
+    '/images/pride/personality-1-demo.svg',
+    '/images/pride/personality-2-demo.svg',
+    '/images/pride/personality-3-demo.svg',
+    '/images/pride/personality-4-demo.svg',
+    '/images/pride/personality-5-demo.svg',
+    '/images/pride/personality-6-demo.svg',
+  ],
+  gauravDalan: {
+    soldier: '/images/pride/wall-soldier-demo.svg',
+    narishakti: '/images/pride/wall-narishakti-demo.svg',
+    student: '/images/pride/wall-student-demo.svg',
+    farmer: '/images/pride/wall-farmer-demo.svg',
+    sports: '/images/pride/wall-sports-demo.svg',
+    teacher: '/images/pride/wall-teacher-demo.svg',
+  },
+};

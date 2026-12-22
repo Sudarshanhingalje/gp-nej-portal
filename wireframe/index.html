@@ -39,12 +39,13 @@
 
       <nav class="wf-nav">
         <div class="wf-mobile-menu-btn">
-          <span style="font-size:12px;font-weight:700">[ ☰ मुख्य मेनू ]</span>
-          <span style="font-size:11px">शोध | भाषा | लॉगिन</span>
+          <span style="font-size:12px;font-weight:700">[ ☰ मुख्यपृष्ठ ]</span>
+          <span style="font-size:11px">🔍 | कर भरा | मराठी ▾</span>
         </div>
         <div id="wf-nav-links" class="wf-nav-links"></div>
         <div class="wf-nav-right wf-logo-hide-mob">
           <span class="wf-nav-item">[ 🔍 ]</span>
+          <span class="wf-nav-item wf-tax-pill">[ कर भरा ]</span>
           <span class="wf-nav-item">[ मराठी / English ▾ ]</span>
           <button class="wf-nav-item" onclick="toggleLoginModal(true)">[ प्रशासक लॉगिन ]</button>
         </div>
@@ -52,7 +53,7 @@
 
       <div class="wf-ticker">
         <span class="wf-tag">ताज्या घडामोडी</span>
-        <span>[ स्क्रोल होणारी पट्टी: कर QR भरणा • चालू विकासकामे • कार्यक्रम • शासकीय योजना ]</span>
+        <span>[ स्वयंचलित Top 10: सूचना • नागरिक सेवा • विकासकामे • कार्यक्रम • शासकीय योजना • अर्ज PDF ]</span>
       </div>
 
       <main id="wf-main"></main>
@@ -69,17 +70,25 @@
           <span>© ग्रामपंचायत नेज... | Website developed and maintained by Arovia Solutions</span>
         </div>
       </footer>
+
+      <div class="wf-bot-dock" aria-label="नेजमित्र चॅटबॉट Wireframe">
+        <div class="wf-bot-bubble">👋 नमस्कार, मी तुमचा <strong>नेज मित्र.</strong> काही माहिती हवी असल्यास मला विचारा! <em>(7s Auto-hide)</em></div>
+        <div class="wf-bot-avatar">
+          <span>[ नेजमित्र अवतार ]</span>
+          <span class="wf-bot-badge">नेजमित्र</span>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div id="wf-login-modal" class="wf-modal-backdrop" onclick="if(event.target===this)toggleLoginModal(false)">
+  <div id="wf-login-modal" class="wf-modal-backdrop wf-modal-right" onclick="if(event.target===this)toggleLoginModal(false)">
     <div class="wf-modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-        <strong>प्रशासक लॉगिन (Wireframe)</strong>
+        <strong>प्रशासक लॉगिन (Right-Aligned)</strong>
         <button class="wf-btn-wire" onclick="toggleLoginModal(false)">बंद करा</button>
       </div>
       <div class="wf-card">
-        <div>भूमिका: [ ग्रामसेवक / लिपिक ]</div>
+        <div>भूमिका: [ ग्रामसेवक / लिपिक / सरपंच ]</div>
         <div>वापरकर्तानाव: [ _________ ]</div>
         <div>पासवर्ड: [ _________ ]</div>
         <button class="wf-btn-wire" onclick="toggleLoginModal(false)">लॉगिन करा</button>

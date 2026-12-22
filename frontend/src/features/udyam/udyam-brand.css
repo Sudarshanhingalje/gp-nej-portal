@@ -1,0 +1,39 @@
+.udyam-market .udyam-hero-brand {
+  display:flex; align-items:center; gap:clamp(8px,1.2vw,16px);
+  margin-bottom:16px; max-width:100%;
+  font-family:"Noto Sans Devanagari",sans-serif;
+}
+.udyam-market .udyam-hero-brand img {
+  width:clamp(72px,11vw,142px); height:auto; flex-shrink:0; object-fit:contain;
+}
+.udyam-market .udyam-hero-brand-copy {
+  display:flex; flex-direction:column; align-items:flex-start; min-width:0;
+}
+.udyam-market .udyam-hero-brand-copy strong {
+  color:#2874F0; font-size:clamp(19px,2.2vw,30px); font-weight:800; line-height:1.2;
+}
+.udyam-market .udyam-hero-brand-copy span {
+  color:#1557BD; font-size:clamp(10px,1.1vw,14px); font-weight:600; line-height:1.4;
+}
+.udyam-market .udyam-market-title {
+  width:100%;
+  text-align:center;
+  color:#F12D72;
+  font-family:"Mukta","Noto Sans Devanagari",sans-serif;
+  font-weight:700;
+  font-size:clamp(19px,2.5vw,32px);
+  line-height:1.15;
+  margin:0;
+  padding:4px 12px 3px;
+  overflow-wrap:anywhere;
+}
+.udyam-market .udyam-market-title::after {
+  content:"";
+  display:block;
+  width:26px;
+  height:2px;
+  margin:4px auto 0;
+  border-radius:2px;
+  background:#20B8BC;
+}
+.udyam-market .udyam-market-title + .hero { padding-top:12px; }

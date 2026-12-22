@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <rect width="240" height="240" fill="#F5DCE6"/>
+  <circle cx="120" cy="86" r="42" fill="#7D194A" opacity="0.22"/>
+  <path d="M44 218c6-42 36-66 76-66s70 24 76 66" fill="#7D194A" opacity="0.28"/>
+  <text x="120" y="130" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#7D194A">फोटो</text>
+  <text x="120" y="198" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#7D194A">FARMER 4 (DEMO)</text>
+</svg>

@@ -36,10 +36,6 @@ export function LoginForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
-      <p className="rounded border-l-4 border-[var(--color-gold)] bg-[var(--color-surface-muted)] px-3 py-2 text-xs font-semibold text-[var(--color-text)]">
-        {t('demoBanner')}
-      </p>
-
       <div>
         <label htmlFor="admin-role" className="mb-1 block text-sm font-semibold">
           {t('roleLabel')}

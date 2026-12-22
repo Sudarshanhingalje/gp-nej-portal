@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { productPages } from './scripts/productPages.js';
 
 const prodCspPlugin = () => ({
   name: 'inject-prod-csp',
@@ -25,7 +26,7 @@ const prodCspPlugin = () => ({
 });
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwindcss(), prodCspPlugin()],
+  plugins: [react(), tailwindcss(), prodCspPlugin(), productPages()],
   server: {
     allowedHosts: ['.trycloudflare.com'],
   },

@@ -1,0 +1,332 @@
+.udyam-market {
+  --market-primary:#2874F0; --market-deep:#1557BD; --market-light:#EAF2FF;
+  --market-soft:#F4F8FF; --market-yellow:#FFDF00; --market-yellow-hover:#F5D000;
+  --market-bg:#F5F8FD; --market-white:#FFFFFF; --market-text:#172337;
+  --market-muted:#64748B; --market-border:#DCE6F4; --market-success:#16834A;
+  --market-red:#D93025; --market-old:#94A3B8; --market-cream:#FFF4CC;
+  --market-brown:#76521F; --market-demo:#8A5B16; --market-whatsapp:#E9F6ED;
+  --market-overlay:rgba(23,35,55,.80); --market-shadow-color:rgba(21,87,189,.10);
+  --market-divider:rgba(255,255,255,.20);
+}
+.udyam-market {
+  --primary:var(--market-primary); --deep:var(--market-deep); --mint:var(--market-light);
+  --ink:var(--market-text); --muted:var(--market-muted); --line:var(--market-border);
+  --cream:var(--market-bg); --white:var(--market-white);
+  --shadow:0 12px 35px var(--market-shadow-color);
+}
+.udyam-market *{box-sizing:border-box}
+.udyam-market{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans Devanagari",Inter,sans-serif}
+.udyam-market button,.udyam-market input,.udyam-market select{font:inherit}
+.udyam-market button{cursor:pointer}
+.udyam-market .wrap{width:min(1180px,calc(100% - 36px));margin:auto}
+.udyam-market .top{background:var(--market-deep);color:var(--market-light);font-size:12px;padding:8px 0}
+.udyam-market .top .wrap{display:flex;justify-content:space-between;gap:12px}
+.udyam-market .nav{background:var(--market-white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.udyam-market .navin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.udyam-market .brand{display:flex;align-items:center;gap:11px;color:var(--primary);font-weight:800;font-size:23px}
+.udyam-market .logo{width:43px;height:43px;border-radius:13px;background:var(--primary);color:white;display:grid;place-items:center;font-size:22px}
+.udyam-market .brand small{display:block;font-size:10px;color:var(--muted);font-weight:500}
+.udyam-market .links{display:flex;align-items:center;gap:25px;font-size:14px}
+.udyam-market .links a{color:var(--market-text);text-decoration:none}
+.udyam-market .links a:hover{color:var(--primary)}
+.udyam-market .navcta,.udyam-market .primary{border:0;background:var(--primary);color:white;border-radius:9px;padding:11px 17px;font-weight:700}
+.udyam-market .hero{padding:50px 0 38px;background:linear-gradient(110deg,var(--market-soft) 0%,var(--market-soft) 60%,var(--market-cream) 100%)}
+.udyam-market .heroGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center}
+.udyam-market .eyebrow{color:var(--primary);font-weight:700;font-size:13px;letter-spacing:.2px}
+.udyam-market .hero h1{font-size:clamp(30px,4vw,48px);line-height:1.28;margin:13px 0 12px;letter-spacing:-.8px}
+.udyam-market .hero p{color:var(--market-muted);line-height:1.9;margin:0 0 22px;font-size:15px}
+.udyam-market .searchbox{display:flex;background:white;border:1px solid var(--market-border);border-radius:12px;padding:6px;box-shadow:var(--shadow);max-width:570px}
+.udyam-market .searchbox input{border:0;outline:0;flex:1;min-width:0;padding:10px 12px;background:transparent}
+.udyam-market .searchbox button{border:0;background:var(--primary);color:white;border-radius:8px;padding:0 20px;font-weight:700}
+.udyam-market .heroActions{display:flex;gap:12px;margin-top:15px}
+.udyam-market .secondary{background:white;color:var(--primary);border:1px solid var(--market-border);border-radius:9px;padding:10px 16px;font-weight:700}
+.udyam-market .heroPhoto{height:330px;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 20px 45px var(--market-shadow-color)}
+.udyam-market .heroPhoto img{width:100%;height:100%;object-fit:cover}
+.udyam-market .photoTag{position:absolute;bottom:15px;left:15px;background:var(--market-yellow);padding:12px 16px;border-radius:12px;font-weight:700;color:var(--primary);font-size:13px}
+.udyam-market .trust{display:flex;gap:22px;margin-top:23px;color:var(--market-muted);font-size:12px}
+.udyam-market .trust span:before{content:"✓";color:var(--primary);font-weight:800;margin-right:6px}
+.udyam-market .section{padding:42px 0}
+.udyam-market .sectionHead{display:flex;align-items:end;justify-content:space-between;margin-bottom:20px;gap:12px}
+.udyam-market .sectionHead h2{font-size:24px;margin:0 0 5px}
+.udyam-market .sectionHead p{margin:0;color:var(--muted);font-size:13px}
+.udyam-market .textlink{border:0;background:none;color:var(--primary);font-weight:700}
+.udyam-market .cats{display:grid;grid-template-columns:repeat(6,1fr);gap:13px}
+.udyam-market .cat{border:1px solid var(--line);background:var(--market-white);border-radius:14px;padding:16px 10px;text-align:center;transition:.2s}
+.udyam-market .cat:hover,.udyam-market .cat.active{border-color:var(--market-primary);background:var(--market-light);transform:translateY(-2px)}
+.udyam-market .cat .ico{font-size:26px;margin-bottom:7px}
+.udyam-market .cat b{font-size:12px;display:block}
+.udyam-market .cat small{font-size:10px;color:var(--muted)}
+.udyam-market .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.udyam-market .card{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.2s}
+.udyam-market .card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.udyam-market .cardImg{height:175px;position:relative;background:var(--market-soft)}
+.udyam-market .cardImg img{width:100%;height:100%;object-fit:cover}
+.udyam-market .demo{position:absolute;top:10px;left:10px;background:var(--market-white);color:var(--market-demo);border-radius:5px;padding:4px 7px;font-size:9px;font-weight:700}
+.udyam-market .cardBody{padding:13px}
+.udyam-market .meta{font-size:10px;color:var(--primary);font-weight:700}
+.udyam-market .card h3{font-size:14px;margin:6px 0}
+.udyam-market .sub{font-size:11px;color:var(--muted)}
+.udyam-market .price{font-weight:800;color:var(--primary);font-size:17px;margin-top:9px}
+.udyam-market .old{font-size:11px;color:var(--market-old);text-decoration:line-through;font-weight:500;margin-left:5px}
+.udyam-market .off{font-size:10px;color:var(--market-text);background:var(--market-yellow);padding:3px 6px;border-radius:5px;margin-left:5px}
+.udyam-market .cardFoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.udyam-market .view{border:1px solid var(--market-border);color:var(--primary);background:var(--market-white);border-radius:7px;padding:7px 10px;font-size:11px;font-weight:700}
+.udyam-market .available{font-size:10px;color:var(--market-success)}
+.udyam-market .serviceStrip{background:var(--market-light);border:1px solid var(--market-border);border-radius:17px;padding:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.udyam-market .service{background:var(--market-white);border:1px solid var(--line);border-radius:11px;padding:14px}
+.udyam-market .service strong{display:block;font-size:13px}
+.udyam-market .service small{color:var(--muted);font-size:11px}
+.udyam-market .directoryTools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:17px}
+.udyam-market .directoryTools input,.udyam-market .directoryTools select{border:1px solid var(--line);background:var(--market-white);border-radius:8px;padding:10px 12px;color:var(--ink)}
+.udyam-market .directoryTools input{flex:1;min-width:220px}
+.udyam-market .pillrow{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.udyam-market .pill{border:1px solid var(--line);background:var(--market-white);color:var(--market-muted);border-radius:30px;padding:7px 12px;font-size:11px}
+.udyam-market .pill.active{background:var(--primary);border-color:var(--primary);color:var(--market-white)}
+.udyam-market .register{background:var(--market-deep);color:white;border-radius:18px;padding:29px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.udyam-market .register h2{margin:0 0 7px;font-size:23px}
+.udyam-market .register p{margin:0;color:var(--market-light);font-size:13px;line-height:1.7}
+.udyam-market .register .secondary{white-space:nowrap}
+.udyam-market .footer{background:var(--market-deep);color:var(--market-light);padding:30px 0;margin-top:40px}
+.udyam-market .footerGrid{display:flex;justify-content:space-between;gap:20px}
+.udyam-market .footer small{color:var(--market-light)}
+.udyam-market .disclaimer{font-size:11px;color:var(--market-light);max-width:650px;line-height:1.7}
+.udyam-market .modalBack{position:fixed;inset:0;background:var(--market-overlay);z-index:20;display:none;align-items:center;justify-content:center;padding:20px}
+.udyam-market .modalBack.show{display:flex}
+.udyam-market .modal{background:white;width:min(900px,100%);max-height:92vh;overflow:auto;border-radius:17px;position:relative;display:grid;grid-template-columns:1fr 1fr}
+.udyam-market .close{position:absolute;right:12px;top:12px;border:0;background:var(--market-white);border-radius:50%;width:35px;height:35px;font-size:20px;z-index:2;box-shadow:0 2px 12px var(--market-shadow-color)}
+.udyam-market .gallery{padding:22px;background:var(--market-soft)}
+.udyam-market .mainImg{height:330px;width:100%;object-fit:cover;border-radius:11px;background:var(--market-soft)}
+.udyam-market .thumbs{display:flex;gap:8px;margin-top:10px}
+.udyam-market .thumbs img{width:58px;height:55px;object-fit:cover;border-radius:7px;border:2px solid transparent;cursor:pointer}
+.udyam-market .thumbs img.sel{border-color:var(--primary)}
+.udyam-market .details{padding:35px 27px}
+.udyam-market .details h2{font-size:23px;margin:9px 0}
+.udyam-market .details p{font-size:13px;line-height:1.8;color:var(--market-muted)}
+.udyam-market .detailPrice{font-size:25px;font-weight:800;color:var(--primary);margin:13px 0}
+.udyam-market .info{border-top:1px solid var(--line);padding:12px 0;font-size:12px;display:flex;justify-content:space-between;gap:15px}
+.udyam-market .info span{color:var(--muted)}
+.udyam-market .actions{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}
+.udyam-market .actions a{display:inline-block;text-decoration:none;border-radius:8px;padding:11px 15px;font-size:12px;font-weight:700}
+.udyam-market .call{background:var(--primary);color:white}
+.udyam-market .wa{background:var(--market-whatsapp);color:var(--market-deep)}
+.udyam-market .notice{background:var(--market-cream);color:var(--market-brown);padding:10px;border-radius:8px;font-size:10px;line-height:1.6;margin-top:14px}
+.udyam-market .empty{grid-column:1/-1;text-align:center;background:var(--market-white);border:1px dashed var(--market-border);padding:35px;border-radius:12px;color:var(--muted)}
+@media(max-width:900px){
+.udyam-market .cats{grid-template-columns:repeat(3,1fr)}
+.udyam-market .grid{grid-template-columns:repeat(3,1fr)}
+.udyam-market .heroGrid{gap:25px}
+.udyam-market .serviceStrip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+.udyam-market .wrap{width:min(100% - 26px,1180px)}
+.udyam-market .links{display:none}
+.udyam-market .navin{height:64px}
+.udyam-market .hero{padding:32px 0}
+.udyam-market .heroGrid{grid-template-columns:1fr}
+.udyam-market .heroPhoto{height:220px;grid-row:1}
+.udyam-market .hero h1{font-size:30px}
+.udyam-market .trust{gap:10px;flex-wrap:wrap}
+.udyam-market .cats{grid-template-columns:repeat(3,1fr);gap:8px}
+.udyam-market .cat{padding:12px 5px}
+.udyam-market .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.udyam-market .cardImg{height:135px}
+.udyam-market .cardBody{padding:10px}
+.udyam-market .card h3{font-size:12px}
+.udyam-market .serviceStrip{grid-template-columns:1fr 1fr;padding:12px}
+.udyam-market .register{display:block;padding:22px}
+.udyam-market .register .secondary{margin-top:16px}
+.udyam-market .modalBack{padding:0;align-items:stretch}
+.udyam-market .modal{width:100%;max-height:100%;height:100%;border-radius:0;display:block}
+.udyam-market .gallery{padding:15px}
+.udyam-market .mainImg{height:270px}
+.udyam-market .details{padding:20px}
+.udyam-market .footerGrid{display:block}
+.udyam-market .section{padding:30px 0}
+.udyam-market .sectionHead h2{font-size:20px}}
+
+/* React dialog and reference spacing adjustments. */
+.udyam-market .market-featured { padding-top:5px; }
+.udyam-market .market-latest { background:var(--market-bg); }
+.udyam-market .market-price-label { font-size:12px; }
+.udyam-market .modalBack {
+  position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none;
+  margin:0; border:0; color:var(--ink); background:var(--market-overlay);
+}
+.udyam-market .modalBack::backdrop { background:transparent; }
+.udyam-market .thumbs .market-thumb {
+  padding:0; width:58px; height:55px; border:2px solid transparent; border-radius:7px; overflow:hidden;
+}
+.udyam-market .thumbs .market-thumb.active { border-color:var(--primary); }
+.udyam-market .thumbs .market-thumb img { width:100%; height:100%; object-fit:cover; }
+.udyam-market .actions button { border:0; border-radius:8px; padding:11px 15px; font-size:12px; font-weight:700; cursor:pointer; }
+.udyam-market .footer a { color:#dce9df; text-decoration:underline; }
+.udyam-market .cardImg img { display:block; }
+.udyam-market :focus-visible { outline:3px solid var(--market-primary); outline-offset:2px; }
+
+/* Colour states for the existing marketplace elements. */
+.udyam-market .hero { background:var(--market-soft); }
+.udyam-market .hero h1, .udyam-market .sectionHead h2, .udyam-market .card h3,
+.udyam-market .service strong, .udyam-market .details h2, .udyam-market .info b { color:var(--market-text); }
+.udyam-market .eyebrow, .udyam-market .secondary { color:var(--market-deep); }
+.udyam-market .searchbox, .udyam-market .secondary { border-color:var(--market-border); }
+.udyam-market .searchbox input, .udyam-market .directoryTools input,
+.udyam-market .directoryTools select { color:var(--market-text); }
+.udyam-market .searchbox:focus-within, .udyam-market .directoryTools input:focus,
+.udyam-market .directoryTools select:focus { border-color:var(--market-primary); }
+.udyam-market .hero p, .udyam-market .trust, .udyam-market .sub,
+.udyam-market .service small, .udyam-market .details p, .udyam-market .info span { color:var(--market-muted); }
+.udyam-market .photoTag, .udyam-market .off { background:var(--market-yellow); color:var(--market-text); }
+.udyam-market .cat .ico, .udyam-market .meta, .udyam-market .textlink { color:var(--market-primary); }
+.udyam-market .cat:hover, .udyam-market .cat.active { background:var(--market-light); border-color:var(--market-primary); color:var(--market-deep); }
+.udyam-market .card:hover, .udyam-market .view { border-color:var(--market-primary); }
+.udyam-market .view { background:var(--market-white); color:var(--market-primary); }
+.udyam-market .price, .udyam-market .detailPrice { color:var(--market-deep); }
+.udyam-market .old { color:var(--market-old); }
+.udyam-market .demo { background:var(--market-cream); color:var(--market-demo); }
+.udyam-market .available { color:var(--market-success); }
+.udyam-market .market-latest, .udyam-market .market-featured { background:var(--market-bg); border-color:var(--market-border); }
+.udyam-market .serviceStrip { background:var(--market-light); border-color:var(--market-border); }
+.udyam-market .service:hover { background:var(--market-soft); }
+.udyam-market .pill:hover { background:var(--market-light); color:var(--market-deep); }
+.udyam-market .pill.active, .udyam-market .pill.active:hover { background:var(--market-primary); color:var(--market-white); border-color:var(--market-primary); }
+.udyam-market .register .secondary { background:var(--market-yellow); color:var(--market-text); border-color:var(--market-yellow); }
+.udyam-market .register .secondary:hover { background:var(--market-yellow-hover); border-color:var(--market-yellow-hover); }
+.udyam-market .gallery, .udyam-market .mainImg { background:var(--market-soft); }
+.udyam-market .thumbs .market-thumb { border-color:var(--market-border); }
+.udyam-market .thumbs .market-thumb.active { border-color:var(--market-primary); }
+.udyam-market .actions .wa { background:var(--market-light); color:var(--market-deep); }
+.udyam-market .notice { background:var(--market-cream); color:var(--market-brown); }
+.udyam-market .empty { background:var(--market-white); color:var(--market-muted); border-color:var(--market-border); }
+.udyam-market .register { background:var(--market-deep); color:var(--market-white); }
+
+.udyam-market .register p { color:var(--market-light); }
+
+.udyam-market :focus-visible { outline-color:var(--market-primary); }
+.udyam-market :disabled { color:var(--market-muted); background-color:var(--market-soft); border-color:var(--market-border); }
+
+.udyam-market .primary:hover, .udyam-market .searchbox button:hover,
+.udyam-market .call:hover { background:var(--market-deep); }
+.udyam-market .secondary:hover, .udyam-market .view:hover { background:var(--market-light); color:var(--market-deep); }
+.udyam-market .actions button:nth-child(2) { background:var(--market-whatsapp); color:var(--market-success); }
+.udyam-market .actions button:nth-child(3) { background:var(--market-light); color:var(--market-deep); }
+
+/* Original marketplace footer colours. */
+.udyam-market .footer { background:#112f22; color:#dce9df; }
+.udyam-market .footer .brand { color:#176b45; }
+.udyam-market .footer .logo { background:#176b45; color:white; }
+.udyam-market .footer small, .udyam-market .footer .disclaimer { color:#a9bbae; }
+
+/* Business popup controls keep the existing marketplace palette. */
+.udyam-market .thumbs { flex-wrap:wrap; }
+.udyam-market .actions a { display:inline-flex; align-items:center; gap:7px; }
+.udyam-market .actions .wa { background:var(--market-whatsapp); color:var(--market-success); }
+.udyam-market .detailPrice { color:#b42318; }
+.udyam-market .market-social, .udyam-market .market-share { margin-top:14px; }
+.udyam-market .market-social b { display:block; font-size:13px; margin-bottom:6px; }
+.udyam-market .market-social small { color:var(--market-muted); }
+.udyam-market .market-social-links, .udyam-market .market-share-options {
+  display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;
+}
+.udyam-market .market-social-links a, .udyam-market .market-share-options a,
+.udyam-market .market-share-options button, .udyam-market .market-share-toggle {
+  display:inline-flex; align-items:center; gap:7px; padding:8px 11px;
+  border:1px solid var(--market-border); border-radius:8px; background:white;
+  color:var(--market-deep); text-decoration:none; font-size:12px;
+}
+.udyam-market .market-social-links a:hover, .udyam-market .market-share-options a:hover,
+.udyam-market .market-share-options button:hover { background:var(--market-light); }
+@media(max-width:650px) {
+  .udyam-market .thumbs .market-thumb { width:48px; height:46px; }
+  .udyam-market .actions { gap:7px; }
+}
+.udyam-market .actions { display:flex; flex-wrap:nowrap; gap:6px; }
+.udyam-market .actions .market-share { margin:0; }
+.udyam-market .actions .market-share-toggle { min-height:38px; }
+.udyam-market .actions .market-share-options button { background:white; color:var(--market-deep); }
+.udyam-market .actions .market-share-options { min-width:150px; left:auto; right:0; }
+.udyam-market .market-map-link { display:inline-block; margin-top:8px; color:var(--market-deep); font-weight:700; }
+.udyam-market .market-demo-contact { display:block; color:var(--market-muted); margin-top:5px; line-height:1.4; }
+.udyam-market .market-cinematic { isolation:isolate; background:#eaf2ff; }
+.udyam-market .market-cinematic .cinematic-image {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+}
+.udyam-market .cinematic-image.is-previous { z-index:0; }
+.udyam-market .cinematic-image.is-current {
+  z-index:1; animation:market-cinematic-in 2s ease-out both;
+}
+@keyframes market-cinematic-in {
+  0% { opacity:0; transform:scale(1.02); }
+  15% { opacity:1; }
+  100% { opacity:1; transform:scale(1.09); }
+}
+.udyam-market .cinematic-caption, .udyam-market .cinematic-controls {
+  position:absolute; z-index:2; bottom:12px; color:white; background:rgba(15,23,42,.72);
+  border-radius:9px; display:flex; align-items:center;
+}
+.udyam-market .cinematic-caption { left:12px; padding:8px 10px; font-weight:700; font-size:13px; }
+.udyam-market .cinematic-controls { right:12px; padding:3px; gap:2px; font-size:11px; }
+.udyam-market .cinematic-controls button {
+  display:grid; place-items:center; background:transparent; color:white;
+  border:0; border-radius:6px; width:28px; height:28px;
+}
+.udyam-market .cinematic-controls button:hover { background:rgba(255,255,255,.18); }
+@media(prefers-reduced-motion:reduce) {
+  .udyam-market .cinematic-image.is-current { animation:none; }
+}
+@media(max-width:420px) {
+  .udyam-market .cinematic-caption { left:7px; bottom:8px; font-size:11px; padding:6px; }
+  .udyam-market .cinematic-controls { right:7px; bottom:8px; }
+}
+@media(max-width:650px) {
+  .udyam-market .actions .market-share-options { max-width:calc(100vw - 48px); }
+  .udyam-market .market-share-options a, .udyam-market .market-share-options button { white-space:normal; }
+}
+@media(max-width:360px) {
+  .udyam-market .actions a, .udyam-market .actions button, .udyam-market .market-share-toggle {
+    padding:7px 6px; font-size:11px;
+  }
+}
+
+.udyam-market .heroPhoto .market-hero-video {
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+.udyam-market .heroPhoto .market-hero-video[hidden] { display:none; }
+.udyam-market .modalBack.show { padding:12px; }
+.udyam-market .modal {
+  width:min(900px,100%); max-height:calc(100dvh - 24px);
+  overflow:auto; align-items:start;
+}
+.udyam-market .gallery { padding:16px; }
+.udyam-market .mainImg {
+  display:block; height:clamp(105px,38dvh,310px); object-fit:cover;
+}
+.udyam-market .details { padding:24px 22px 16px; min-width:0; }
+.udyam-market .details h2 { margin:5px 0; }
+.udyam-market .details p { margin:7px 0; line-height:1.5; }
+.udyam-market .detailPrice { margin:7px 0; }
+.udyam-market .info { padding:7px 0; }
+.udyam-market .actions { margin-top:10px; align-items:center; }
+.udyam-market .actions a, .udyam-market .actions button, .udyam-market .market-share-toggle {
+  min-height:38px; display:inline-flex; align-items:center; justify-content:center;
+  gap:6px; border-radius:9px; padding:8px 11px; font-weight:700;
+}
+.udyam-market .actions .call { background:var(--market-primary); color:white; }
+.udyam-market .actions .wa { background:#e3f5e9; color:#146c38; }
+.udyam-market .market-social, .udyam-market .market-share { margin-top:9px; }
+.udyam-market .market-share { position:relative; }
+.udyam-market .market-share-options {
+  position:absolute; bottom:calc(100% + 6px); left:0; z-index:3;
+  display:grid; padding:8px; background:white; border:1px solid var(--market-border);
+  border-radius:10px; box-shadow:var(--shadow);
+}
+.udyam-market .notice { margin-top:9px; padding:7px; }
+@media(max-width:650px) {
+  .udyam-market .modalBack.show { padding:6px; align-items:center; }
+  .udyam-market .modal { display:block; width:100%; height:auto; max-height:calc(100dvh - 12px); border-radius:13px; }
+  .udyam-market .gallery { padding:10px; }
+  .udyam-market .mainImg { height:clamp(90px,22dvh,180px); }
+  .udyam-market .details { padding:9px 13px 12px; }
+  .udyam-market .details h2 { font-size:19px; }
+  .udyam-market .thumbs .market-thumb { width:38px; height:36px; }
+  .udyam-market .detailPrice { font-size:19px; }
+  .udyam-market .notice { font-size:9px; }
+}

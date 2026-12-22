@@ -16,6 +16,7 @@ const ROUTE_LABEL_MAP = {
   '/gram-sabha': 'gramSabha',
   '/gp/finance': 'finance',
   '/gp/committees': 'committees',
+  '/samruddha-panchayat': 'samruddhaAbhiyan',
   '/services': 'certificates',
   '/services/tax': 'taxes',
   '/services/water-connection': 'waterConnection',

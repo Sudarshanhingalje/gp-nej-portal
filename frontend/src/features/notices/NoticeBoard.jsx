@@ -126,7 +126,7 @@ export function NoticeBoard({ showViewAll = false, asHeading = 'h2' }) {
         as={asHeading}
         to={showViewAll ? '/notices' : undefined}
         isSample
-        illustration={{ src: '/images/illustrations/notices.png', alt: '' }}
+        illustration={{ src: '/images/sections/notices-board.svg', alt: '' }}
       />
 
       <div className="relative overflow-hidden rounded-[1.5rem] border-[6px] border-[#0A2547] bg-gradient-to-br from-[#0B2D59] via-[#103A6E] to-[#134074] p-3.5 shadow-[0_18px_40px_rgba(1,35,72,0.28)] sm:p-5 lg:p-6">

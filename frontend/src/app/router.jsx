@@ -3,6 +3,7 @@ import { createBrowserRouter } from 'react-router-dom';
 import { LayoutShell } from './LayoutShell';
 import { ProtectedRoute } from '../features/admin/ProtectedRoute';
 
+const NejUdyamPage = lazy(() => import('../pages/NejUdyamPage'));
 const HomePage = lazy(() => import('../pages/HomePage'));
 const AboutPage = lazy(() => import('../pages/AboutPage'));
 const HistoryPage = lazy(() => import('../pages/HistoryPage'));
@@ -16,6 +17,7 @@ const StaffPage = lazy(() => import('../pages/StaffPage'));
 const GramSabhaPage = lazy(() => import('../pages/GramSabhaPage'));
 const FinancePage = lazy(() => import('../pages/FinancePage'));
 const CommitteesPage = lazy(() => import('../pages/CommitteesPage'));
+const SamruddhaAbhiyanPage = lazy(() => import('../pages/SamruddhaAbhiyanPage'));
 const ServicesPage = lazy(() => import('../pages/ServicesPage'));
 const CertificateDetailPage = lazy(() => import('../pages/CertificateDetailPage'));
 const TaxPaymentPage = lazy(() => import('../pages/TaxPaymentPage'));
@@ -63,6 +65,7 @@ export const router = createBrowserRouter([
       { path: '/gram-sabha', element: <GramSabhaPage /> },
       { path: '/gp/finance', element: <FinancePage /> },
       { path: '/gp/committees', element: <CommitteesPage /> },
+      { path: '/samruddha-panchayat', element: <SamruddhaAbhiyanPage /> },
       { path: '/services', element: <ServicesPage /> },
       { path: '/services/certificates/:type', element: <CertificateDetailPage /> },
       { path: '/services/tax', element: <TaxPaymentPage /> },
@@ -84,6 +87,9 @@ export const router = createBrowserRouter([
       { path: '/works/:id', element: <WorkDetailPage /> },
       { path: '/library', element: <DigitalLibraryPage /> },
       { path: '/events', element: <EventsPage /> },
+      { path: '/nej-udyam', element: <NejUdyamPage /> },
+      { path: '/nej-udyam/business/:businessId', element: <NejUdyamPage /> },
+      { path: '/nej-udyam/business/:businessId/product/:productId', element: <NejUdyamPage /> },
       { path: '/contact', element: <ContactPage /> },
       { path: '/admin/login', element: <AdminLoginPage /> },
       {

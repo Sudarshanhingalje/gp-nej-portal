@@ -1,0 +1,56 @@
+[
+  {
+    "source": "https://commons.wikimedia.org/wiki/File:ChewyGingerCookies.jpg",
+    "artist": "Alcinoe at English Wikibooks",
+    "file": "food.jpg",
+    "license": "Public domain"
+  },
+  {
+    "source": "https://commons.wikimedia.org/wiki/File:Sewing_machine.jpg",
+    "artist": "אולג קובץ",
+    "file": "garments.jpg",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "source": "https://commons.wikimedia.org/wiki/File:Old_potter,_Jaipur_1.jpg",
+    "file": "hero.jpg",
+    "artist": "Soap Boy 1",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "source": "https://commons.wikimedia.org/wiki/File:Agriculture_in_India_tractor_farming_Punjab_preparing_field_for_a_wheat_crop_without_burning_previous_crop_stalk.jpg",
+    "file": "technical.jpg",
+    "artist": "CIAT",
+    "license": "CC BY-SA 2.0"
+  },
+  {
+    "source": "https://commons.wikimedia.org/wiki/File:Flower_decoration_for_Indian_wedding.jpg",
+    "file": "events.jpg",
+    "artist": "Pavan santhosh.s",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "source": "https://commons.wikimedia.org/wiki/File:Potter_wheel_(4268605790).jpg",
+    "file": "crafts.jpg",
+    "artist": "Chandan Singh from India",
+    "license": "CC BY 2.0"
+  },
+  {
+    "file": "local.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Srikrishna CN",
+    "source": "https://commons.wikimedia.org/wiki/File:Lalbagh_Plant_Nursery.jpg"
+  },
+  {
+    "file": "gifts.jpg",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kashmir_papier-m%C3%A2ch%C3%A9_trinket_boxes.jpg",
+    "artist": "Catlemur"
+  },
+  {
+    "file": "home.jpg",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Urad_Indian_Papad.jpg",
+    "artist": "Deepakpurbia"
+  }
+]

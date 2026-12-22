@@ -56,3 +56,16 @@ npm run lint
    - `VITE_USE_MOCK` = `true` (सध्याच्या mock डेटासाठी; पुढे Spring Boot API आल्यावर `false` करा)
    - `VITE_API_BASE_URL` = तुमचा अधिकृत API पत्ता
 5. **Deploy** वर क्लिक करा. `public/_headers` (सुरक्षा हेडर्स व CSP) आणि `public/_redirects` (SPA राउटिंग) आपोआप लागू होतील.
+
+
+## Nej Udyam / नेज उद्यम
+
+The page is available at `/nej-udyam`. Its layout follows the supplied demo ZIP.
+
+- Edit Marathi and English copy, categories, service examples and listing data in
+  `src/features/udyam/marketData.js`.
+- Cards and the detail dialog are in `MarketCard.jsx` and `MarketDetail.jsx`.
+- Reference styles are scoped in `src/features/udyam/market.css`.
+- Local photos are in `public/images/udyam/reference/`.
+- Listings currently represent demo examples. Replace them with approved seller
+  information and update the demo labels and contact actions before publication.

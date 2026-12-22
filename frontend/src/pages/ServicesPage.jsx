@@ -1,4 +1,4 @@
-import { Baby, ClipboardCheck, FileCheck2, FileText, HeartHandshake, Home, IndianRupee } from 'lucide-react';
+import { Baby, FileCheck2, FileText, HeartHandshake, Home, IndianRupee, Scale } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { CERTIFICATES_DATA } from '../data/certificates';
@@ -83,19 +83,21 @@ export default function ServicesPage() {
           <Card className="service-tile h-full transition-all hover:-translate-y-1 hover:border-[var(--color-gold)] hover:shadow-md">
             <CardContent className="flex h-full min-h-52 flex-col items-start gap-3 p-6">
               <div className="service-icon flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--color-primary)] text-white">
-                <ClipboardCheck className="h-6 w-6" aria-hidden="true" />
+                <Scale className="h-6 w-6" aria-hidden="true" />
               </div>
               <h2 className="text-lg font-bold text-[var(--color-primary)]">
-                {t('services:cardTrackTitle')}
+                {t('nav:rti')}
               </h2>
               <p className="text-sm text-[var(--color-text-muted)]">
-                {t('services:cardTrackDesc')}
+                {language === 'en'
+                  ? 'Right to Information Act, 2005 — PIO details, ₹10 fee rules, and online application portal.'
+                  : 'माहिती अधिकार अधिनियम २००५ — जनमाहिती अधिकारी तपशील, ₹१० शुल्क व ऑनलाइन अर्ज मार्गदर्शन.'}
               </p>
               <Link
-                to="/services/track"
+                to="/services/rti"
                 className="service-action mt-auto inline-flex min-h-11 items-center rounded-xl bg-[var(--color-surface-muted)] px-4 text-sm font-bold text-[var(--color-primary)] no-underline transition-colors hover:bg-[var(--color-primary)] hover:text-white"
               >
-                {t('nav:track')} →
+                {t('nav:rti')} →
               </Link>
             </CardContent>
           </Card>

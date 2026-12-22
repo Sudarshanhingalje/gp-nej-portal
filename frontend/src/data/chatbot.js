@@ -151,6 +151,15 @@ export const CHATBOT_ANSWERS = [
     to: '/gram-sabha',
   },
   {
+    keys: ['समृद्ध', 'अभियान', 'पंचायत राज', 'samruddha', 'abhiyan', 'बचत गट', 'श्रमदान'],
+    text: {
+      mr: 'मुख्यमंत्री समृद्ध पंचायत राज अभियानाचे ७ मुख्य घटक, प्रगती, श्रमदान व महिला बचत गट माहिती या पानावर पहा.',
+      en: 'Explore the 7 pillars, Shramdan drives, and Women SHG details under CM Samruddha Panchayat Raj Abhiyan.',
+    },
+    label: { mr: 'समृद्ध पंचायत अभियान', en: 'Open Abhiyan Page' },
+    to: '/samruddha-panchayat',
+  },
+  {
     keys: ['समिती', 'समित्या', 'सरपंच', 'पदाधिकारी', 'सदस्य', 'committee', 'sarpanch', 'official'],
     text: {
       mr: 'ग्रामपंचायतीच्या ११ समित्या आणि माननीय पदाधिकाऱ्यांची माहिती संबंधित विभागात आहे.',

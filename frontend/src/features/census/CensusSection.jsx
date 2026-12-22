@@ -37,23 +37,25 @@ export function CensusSection({ asHeading = 'h2' }) {
         to={asHeading === 'h2' ? '/census' : undefined}
         illustration={{ src: '/images/sections/villagers-group.png', alt: '' }}
       />
-      <Table>
-        <TableHead>
-          <TableHeaderCell>{t('census:indicator')}</TableHeaderCell>
-          <TableHeaderCell>{t('census:value')}</TableHeaderCell>
-        </TableHead>
-        <TableBody>
-          {CENSUS_2011.rows.map((row) => (
-            <TableRow key={row.key}>
-              <TableCell className="font-semibold text-[var(--color-primary)]">
-                {localize(row.label, language)}
-              </TableCell>
-              <TableCell className="font-bold">{renderValue(row)}</TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
       <CensusChart />
+      <div className="mt-6">
+        <Table>
+          <TableHead>
+            <TableHeaderCell>{t('census:indicator')}</TableHeaderCell>
+            <TableHeaderCell>{t('census:value')}</TableHeaderCell>
+          </TableHead>
+          <TableBody>
+            {CENSUS_2011.rows.map((row) => (
+              <TableRow key={row.key}>
+                <TableCell className="font-semibold text-[var(--color-primary)]">
+                  {localize(row.label, language)}
+                </TableCell>
+                <TableCell className="font-bold">{renderValue(row)}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
       <p className="mt-3 rounded border-l-4 border-[var(--color-gold)] bg-[var(--color-surface-muted)] px-4 py-2.5 text-sm font-medium text-[var(--color-text)]">
         {t('census:note')}
       </p>

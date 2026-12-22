@@ -63,7 +63,7 @@ describe('GP Nej Static Site & Digital Library', () => {
 
     await user.type(screen.getByLabelText(/वापरकर्तानाव/i), 'ABC');
     await user.type(screen.getByLabelText(/पासवर्ड/i), '123');
-    await user.click(screen.getByRole('button', { name: /डेमो लॉगिन/i }));
+    await user.click(screen.getByRole('button', { name: /लॉगिन करा/i }));
 
     await waitFor(() => {
       expect(useUiStore.getState().demoAdminUser).toBeNull();
@@ -102,9 +102,10 @@ describe('GP Nej Static Site & Digital Library', () => {
     const mapIframe = screen.getByTitle(/भौगोलिक स्थान व नकाशा/i);
     expect(mapIframe).toHaveAttribute('src', expect.stringContaining('maps.google.com/maps'));
 
-    expect(screen.getAllByText(/सैनिक \/ माजी सैनिक \d/).length).toBe(7);
-    expect(screen.getAllByText(/गुणवंत विद्यार्थी \d/).length).toBe(4);
-    expect(screen.getAllByText(/गौरवशाली व्यक्तिमत्त्व \d/).length).toBe(6);
+    expect(screen.getAllByText(/सुभेदार रमेश पाटील/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/कु\. स्नेहा माने/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/सौ\. सुनीता जाधव/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText(/गौरव दालन/i)).toBeInTheDocument();
   });
 
   it('renders 7 Temples, ContactPage without ComplaintForm, NewsTicker, Gallery marquee, and Footer social links', async () => {
@@ -120,7 +121,7 @@ describe('GP Nej Static Site & Digital Library', () => {
     );
 
     await waitFor(() => {
-      expect(screen.getAllByText(/ऑनलाइन कर भरणा/i).length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText(/शासकीय योजना:/i).length).toBeGreaterThanOrEqual(1);
       expect(screen.getAllByText(/ग्रामपंचायत – लोकशाहीची खरी ताकद/i).length).toBeGreaterThanOrEqual(1);
       expect(screen.getAllByText(/शिवरत्न गणेश मंदिर/i).length).toBeGreaterThanOrEqual(1);
       expect(screen.queryByText(/बाहुबली/i)).not.toBeInTheDocument();
