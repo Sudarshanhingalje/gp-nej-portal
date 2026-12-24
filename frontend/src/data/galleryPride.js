@@ -7,9 +7,9 @@ export const GALLERY_ITEMS = [
     year: '2026',
     isSample: true,
     src: '/images/slide-village-gate.jpg',
-    title: { mr: 'नेज ग्रामीण परिसर व रस्ता (नमुना)', en: 'Nej Rural Area & Road (Sample)', hi: 'नेज ग्रामीण परिसर व सड़क (नमूना)' },
+    title: { mr: 'नेज ग्रामीण परिसर व रस्ता (नमुना)', en: 'Nej Rural Area & Road (Sample)' },
     date: '2026-11-12',
-    location: { mr: 'नेज गाव परिसर (नमुना)', en: 'Nej Village (Sample)', hi: 'नेज गाँव परिसर (नमूना)' },
+    location: { mr: 'नेज गाव परिसर (नमुना)', en: 'Nej Village (Sample)' },
   },
   {
     id: 'gal-2',
@@ -17,9 +17,9 @@ export const GALLERY_ITEMS = [
     year: '2026',
     isSample: true,
     src: '/images/slide-agriculture.jpg',
-    title: { mr: 'शेती व सिंचन क्षेत्र (नमुना)', en: 'Agriculture & Irrigation Area (Sample)', hi: 'कृषि एवं सिंचाई क्षेत्र (नमूना)' },
+    title: { mr: 'शेती व सिंचन क्षेत्र (नमुना)', en: 'Agriculture & Irrigation Area (Sample)' },
     date: '2026-11-05',
-    location: { mr: 'शेत शिवार (नमुना)', en: 'Farm Belt (Sample)', hi: 'कृषि क्षेत्र (नमूना)' },
+    location: { mr: 'शेत शिवार (नमुना)', en: 'Farm Belt (Sample)' },
   },
   {
     id: 'gal-3',
@@ -27,9 +27,9 @@ export const GALLERY_ITEMS = [
     year: '2026',
     isSample: true,
     src: '/images/slide-school.jpg',
-    title: { mr: 'ग्रामीण प्राथमिक शाळा आवार (नमुना)', en: 'Rural Primary School Courtyard (Sample)', hi: 'ग्रामीण प्राथमिक विद्यालय प्रांगण (नमूना)' },
+    title: { mr: 'ग्रामीण प्राथमिक शाळा आवार (नमुना)', en: 'Rural Primary School Courtyard (Sample)' },
     date: '2026-10-20',
-    location: { mr: 'शाळा परिसर (नमुना)', en: 'School Campus (Sample)', hi: 'विद्यालय परिसर (नमूना)' },
+    location: { mr: 'शाळा परिसर (नमुना)', en: 'School Campus (Sample)' },
   },
 ];
 

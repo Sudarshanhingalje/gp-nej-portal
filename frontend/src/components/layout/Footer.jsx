@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { CONTACTS_CONFIG } from '../../config/contacts.config';
+import { MEDIA_MANIFEST } from '../../config/mediaManifest';
 import { OFFICE_INFO } from '../../data/committees';
 import { localize } from '../../lib/localize';
 import { useUiStore } from '../../stores/uiStore';
@@ -63,9 +64,18 @@ export function Footer() {
   }, []);
 
   return (
-    <footer className="border-t-4 border-[var(--color-gold)] bg-[var(--color-primary)] text-white">
-      <div className="mx-auto grid w-full max-w-[1440px] gap-8 px-3 py-10 sm:px-6 md:grid-cols-4 lg:px-10">
-        <div>
+    <footer className="relative overflow-hidden border-t-4 border-[var(--color-gold)] bg-[var(--color-primary)] text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-cover bg-bottom bg-no-repeat opacity-55 mix-blend-screen sm:bg-[length:100%_auto] lg:bg-cover"
+        style={{ backgroundImage: `url(${MEDIA_MANIFEST.footer.background})` }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[var(--color-primary)]/80 via-[var(--color-primary)]/35 to-transparent"
+      />
+      <div className="relative z-10 mx-auto grid w-full max-w-[1440px] grid-cols-2 gap-x-4 gap-y-6 px-3 py-6 sm:px-6 sm:py-8 md:grid-cols-4 md:gap-8 md:py-10 lg:px-10">
+        <div className="col-span-2 md:col-span-1">
           <h2 className="text-lg font-bold text-[var(--color-focus)]">{t('common:addressTitle')}</h2>
           <p className="mt-2 text-sm font-semibold text-white">{t('common:gpName')}</p>
           <p className="text-sm text-white/85">{t('common:gpAddress')}</p>
@@ -111,7 +121,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div>
+        <div className="col-span-2 md:col-span-1">
           <h2 className="text-lg font-bold text-[var(--color-focus)]">
             {language === 'en' ? 'Social Media & Accessibility' : 'सोशल मीडिया व सुविधा'}
           </h2>
@@ -159,7 +169,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/15 bg-black/20 px-3 py-3 text-xs text-white/85 sm:px-6 lg:px-10">
+      <div className="relative z-10 border-t border-white/15 px-3 py-3 text-xs text-white/90 sm:px-6 lg:px-10">
         <div className="relative mx-auto flex max-w-[1440px] flex-col items-center justify-center gap-1">
           <div className="font-medium text-white/90 sm:absolute sm:top-1/2 sm:left-0 sm:-translate-y-1/2">
             Visitor: {visitorCount}

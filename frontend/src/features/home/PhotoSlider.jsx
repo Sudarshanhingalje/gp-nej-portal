@@ -32,13 +32,13 @@ export function PhotoSlider() {
   };
 
   return (
-    <section className="relative isolate h-[360px] overflow-hidden bg-[#0d1730] sm:h-[430px] lg:h-[520px]" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} role="region" aria-roledescription="carousel" aria-label={t('home:heroTitle')}>
+    <section className="relative isolate h-[420px] overflow-hidden bg-[#0d1730] sm:h-[520px] lg:h-[calc(100vh-40px)] lg:min-h-[740px]" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} role="region" aria-roledescription="carousel" aria-label={t('home:heroTitle')}>
       {HERO_SLIDES.map((slide, idx) => (
         <div key={slide.id} className={idx === index ? 'absolute inset-0 opacity-100 transition-opacity duration-1000 motion-reduce:transition-none' : 'pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-1000 motion-reduce:transition-none'} aria-hidden={idx !== index} inert={idx !== index}>
           <img src={idx === index || idx === (index + 1) % HERO_SLIDES.length ? slide.src : undefined} alt={localize(slide.alt, language)} width={slide.width} height={slide.height} loading={idx === 0 ? 'eager' : 'lazy'} fetchPriority={idx === 0 ? 'high' : 'auto'} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/images/slide-village-gate.jpg'; }} className={idx === index ? 'h-full w-full scale-105 object-cover object-center transition-transform duration-[7000ms] ease-out motion-reduce:transform-none motion-reduce:transition-none' : 'h-full w-full scale-100 object-cover object-center'} />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0d1730]/80 via-[#0d1730]/35 to-transparent" aria-hidden="true" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0d1730]/90 via-[#0d1730]/15 to-[#0d1730]/10" aria-hidden="true" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 mx-auto w-full max-w-[1440px] px-4 pb-16 sm:px-9 sm:pb-16 lg:px-12">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 mx-auto w-full max-w-[1440px] px-4 pb-24 sm:px-9 sm:pb-32 lg:px-12 lg:pb-44">
             {slide.topLabel && localize(slide.topLabel, language) !== localize(slide.caption, language) && <span className="mb-2.5 inline-flex rounded-full bg-[#1f7a4d] px-3.5 py-1 text-xs font-bold text-white shadow-lg sm:mb-3 sm:px-4 sm:py-1.5 sm:text-sm">{localize(slide.topLabel, language)}</span>}
             {slide.isSample && !slide.topLabel && <Badge variant="sample">{t('common:sampleImageBadge')}</Badge>}
             {idx === 0 ? (
@@ -54,9 +54,20 @@ export function PhotoSlider() {
           </div>
         </div>
       ))}
-      <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2.5" role="group" aria-label={t('home:slideDotGroup')}>
+      <div className="absolute bottom-14 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2.5 sm:bottom-20 lg:bottom-24" role="group" aria-label={t('home:slideDotGroup')}>
         {HERO_SLIDES.map((slide, idx) => <button key={slide.id} type="button" onClick={() => setIndex(idx)} aria-label={t('home:slideDot', { num: idx + 1 })} aria-current={idx === index ? 'true' : undefined} className={idx === index ? 'h-2.5 w-8 rounded-full bg-[#e8730c] ring-2 ring-white/80 transition-all' : 'h-2.5 w-2.5 rounded-full bg-white/70 ring-1 ring-white/70 transition-all hover:bg-white'} />)}
       </div>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 160"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-14 w-full sm:h-28 lg:h-40"
+      >
+        <path
+          d="M 0,55 C 120,135 320,148 720,148 C 1120,148 1320,135 1440,55 L 1440,160 L 0,160 Z"
+          fill="var(--color-surface)"
+        />
+      </svg>
     </section>
   );
 }

@@ -100,7 +100,7 @@ export function MarathiFaqChatPanel({
           <button
             type="button"
             onClick={onReset}
-            className="mt-2 min-h-10 w-full cursor-pointer rounded-lg bg-slate-100 px-3 text-sm font-semibold text-slate-700 hover:bg-slate-200"
+            className="mt-2 min-h-10 w-full cursor-pointer rounded-lg bg-gradient-to-r from-[#1D4ED8] to-[#2563EB] px-3 text-sm font-bold text-white shadow-xs transition-colors hover:from-[#1E40AF] hover:to-[#1D4ED8]"
           >
             {localize(CHATBOT_UI.resetChat, language)}
           </button>

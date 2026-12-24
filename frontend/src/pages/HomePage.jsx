@@ -19,6 +19,7 @@ const VillageIdentityTable = lazy(() => import('../features/about/VillageIdentit
 const VillageMap = lazy(() => import('../features/about/VillageMap').then((m) => ({ default: m.VillageMap })));
 const OfficialsSection = lazy(() => import('../features/officials/OfficialsSection').then((m) => ({ default: m.OfficialsSection })));
 const SamruddhaAbhiyanVideo = lazy(() => import('../features/home/SamruddhaAbhiyanVideo').then((m) => ({ default: m.SamruddhaAbhiyanVideo })));
+const NewsMediaSection = lazy(() => import('../features/newsMedia/NewsMediaSection').then((m) => ({ default: m.NewsMediaSection })));
 const GovtLinksSection = lazy(() => import('../features/home/GovtLinksSection').then((m) => ({ default: m.GovtLinksSection })));
 const EmergencyNumbers = lazy(() => import('../features/contact/EmergencyNumbers').then((m) => ({ default: m.EmergencyNumbers })));
 
@@ -55,6 +56,7 @@ export default function HomePage() {
 
       <ErrorBoundary><OfficialsSection showViewAll /></ErrorBoundary>
       <ErrorBoundary><LazySection><SamruddhaAbhiyanVideo /></LazySection></ErrorBoundary>
+      <ErrorBoundary><LazySection><NewsMediaSection compact /></LazySection></ErrorBoundary>
       <ErrorBoundary><GovtLinksSection /></ErrorBoundary>
       <ErrorBoundary><EmergencyNumbers /></ErrorBoundary>
     </>

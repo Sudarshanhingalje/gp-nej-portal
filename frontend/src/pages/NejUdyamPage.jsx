@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { PageMeta } from '../components/common/PageMeta';
 import { useUdyam } from '../features/udyam/useUdyam';
 import { marketCategories, marketEntries, marketServices, marketText } from '../features/udyam/marketData';
@@ -13,6 +13,7 @@ import '../features/udyam/market-polish.css';
 
 const categoryName = (id) => marketCategories.find((c) => c[0] === id)?.[2] || marketCategories[5][2];
 const legacyIds = { 'demo-food':'d1', 'demo-service':'d5' };
+const registrationUrl = 'https://forms.gle/X6WtQroqFsHKXxpWA';
 function goTo(id) {
   document.getElementById(id)?.scrollIntoView({ behavior:'smooth', block:'start' });
 }
@@ -61,7 +62,7 @@ export default function NejUdyamPage() {
           <button type="submit">{t.searchButton}</button>
         </form>
         <div className="heroActions"><button type="button" className="primary" onClick={() => goTo('market-directory')}>{t.browse}</button>
-          <button type="button" className="secondary" onClick={() => goTo('market-register')}>{t.register}</button></div>
+          <a className="secondary" href={registrationUrl} target="_blank" rel="noopener noreferrer">{t.register}</a></div>
         <div className="trust"><span>{t.trust1}</span><span>{t.trust2}</span></div>
       </div>
       <MarketHeroSlider lang={lang}/>
@@ -70,9 +71,6 @@ export default function NejUdyamPage() {
       {heading(t.categories, t.categoryNote, <button className="textlink" onClick={() => filter('all')}>{t.all}</button>)}
       <div className="cats">{marketCategories.map(([id, , name]) => <button key={id} type="button" className={'cat ' + (active === id ? 'active' : '')}
         onClick={() => filter(id)}><div className="ico"><UdyamCategoryIcon id={id} /></div><b>{name[lang]}</b><small>{t.choose}</small></button>)}</div>
-    </div></section>
-    <section className="section market-featured"><div className="wrap">
-      {heading(t.featured, t.featuredNote)}<div className="grid">{cards(marketEntries.slice(0,4))}</div>
     </div></section>
     <section className="section market-latest"><div className="wrap">
       {heading(t.latest, t.latestNote)}<div className="grid">{cards(marketEntries.filter((e) => e.type === 'product'))}</div>
@@ -101,7 +99,10 @@ export default function NejUdyamPage() {
         <p className="disclaimer">{t.disclaimer}</p>
         <p><small>© 2026 {lang === 'mr' ? 'नेज उद्यम' : 'Nej Udyam'}</small></p>
       </div>
-      <Link className="secondary" to="/contact">{t.registerButton}</Link>
+      <a className="secondary" href={registrationUrl}
+        target="_blank" rel="noopener noreferrer">
+        {lang === 'mr' ? 'व्यवसाय नोंदणी करा' : 'Register your business'}
+      </a>
     </div></div></section>
     {selected && <MarketDetail key={selected.id + (productId || '')} entry={selected} initialProductId={productId} category={categoryName(selected.category)}
       lang={lang} t={t} onClose={close}/>}

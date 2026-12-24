@@ -1,4 +1,4 @@
-const t = (mr, en, hi = en) => ({ mr, en, hi });
+const t = (mr, en) => ({ mr, en });
 const form = (id, dept, mr, en, mrPurpose, enPurpose, mrDocs, enDocs, mrSubmit, enSubmit, portalUrl = '', extra = {}) => ({
   id, dept, year: '', name: t(mr, en), purpose: t(mrPurpose, enPurpose), docs: t(mrDocs, enDocs),
   submitTo: t(mrSubmit, enSubmit), ...(portalUrl ? { portalUrl } : {}), ...extra,
@@ -28,6 +28,5 @@ export const FORMS_DATA = [
   form('form-watertax','tax','पाणीपट्टी दुरुस्ती व बिल अर्ज','Water-Charge/Bill Correction Request','पाणीपट्टी नोंदीतील दुरुस्ती','Correction to water-charge records','जुने बिल/पावती, नळजोडणी क्रमांक व ओळखपत्र','Previous bill/receipt, connection number and ID','ग्रामपंचायत पाणीपट्टी विभाग','Gram Panchayat Water Charges Section'),
   form('form-correction','gp','नाव व पत्ता दुरुस्ती अर्ज','Name/Address Correction Request','ग्रामपंचायत नोंदीतील दुरुस्ती','Correction to Gram Panchayat records','ओळखपत्र व दुरुस्तीचा अधिकृत पुरावा','Identity proof and supporting evidence','ग्रामपंचायत सचिव, नेज','Gram Panchayat Secretary, Nej'),
   form('form-rti','gp','माहिती अधिकार अर्ज मार्गदर्शक','RTI Application Guide','सार्वजनिक नोंदी मागणीसाठी अर्जाची माहिती','Guidance for requesting public records','नोंद/कालावधीचा स्पष्ट तपशील; लागू शुल्क/सवलत नियमानुसार','Clear record/period; applicable fee or exemption under rules','संबंधित जनमाहिती अधिकारी (PIO)','Relevant Public Information Officer (PIO)','https://rtionline.maharashtra.gov.in/'),
-  form('form-complaint','gp','नागरिक तक्रार अर्ज','Citizen Grievance Request','पाणी, रस्ता, दिवाबत्ती किंवा स्वच्छता विषयक तक्रार','Complaint about water, roads, streetlights or sanitation','संपर्क तपशील व समस्येचे ठिकाण/वर्णन','Contact details and issue location/description','ग्रामपंचायत कार्यालय किंवा संबंधित अधिकृत पोर्टल','Gram Panchayat Office or relevant official portal'),
 ];
 

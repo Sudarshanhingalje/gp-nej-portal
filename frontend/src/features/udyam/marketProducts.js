@@ -1,7 +1,9 @@
+import { MEDIA_MANIFEST } from '../../config/mediaManifest';
+
 // Add one to five independently described products per listing as data becomes available.
 const extraProducts = {
   d1: [{
-    id:'d1-2', image:'/images/udyam/reference/spices-extra.jpg',
+    id:'d1-2', image:MEDIA_MANIFEST.udyam.businesses.d1[1],
     name:{ mr:'मसाला मिश्रण – दुसरा नमुना', en:'Spice blend – second sample' },
     description:{ mr:'मसाला मिश्रणाचा स्वतंत्र प्रात्यक्षिक नमुना. प्रत्यक्ष माहिती विक्रेत्याकडून घ्या.', en:'A separate illustrative spice blend. Ask the seller for actual details.' },
     unit:{ mr:'माहिती उपलब्ध नाही', en:'Quantity unknown' }

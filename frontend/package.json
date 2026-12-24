@@ -5,6 +5,9 @@
   "description": "ग्रामपंचायत नेज (ता. हातकणंगले, जि. कोल्हापूर) अधिकृत संकेतस्थळ - Frontend Portal",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/build-library-catalog.mjs",
+    "prebuild": "node scripts/build-library-catalog.mjs",
+    "library:catalog": "node scripts/build-library-catalog.mjs",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
@@ -51,3 +54,4 @@
     "vitest": "^3.0.6"
   }
 }
+

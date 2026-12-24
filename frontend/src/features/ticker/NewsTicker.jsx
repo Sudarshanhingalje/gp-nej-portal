@@ -12,7 +12,6 @@ const MAX_TICKER_ITEMS = 10;
 
 const DATE_LOCALES = {
   mr: 'mr-IN-u-nu-deva',
-  hi: 'hi-IN-u-nu-deva',
   en: 'en-IN',
 };
 

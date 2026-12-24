@@ -64,7 +64,7 @@ function LiteracyRing({ progress, children }) {
   const c = 2 * Math.PI * r;
   const offset = c - (c * Math.min(Math.max(progress, 0), 100)) / 100;
   return (
-    <div className="stat-donut relative mx-auto mt-1 flex h-[86px] w-[86px] items-center justify-center">
+    <div className="stat-donut relative mx-auto mt-0.5 flex h-[64px] w-[64px] items-center justify-center">
       <svg viewBox="0 0 84 84" className="h-full w-full -rotate-90" aria-hidden="true">
         <circle cx="42" cy="42" r={r} fill="none" stroke="#E0F2FE" strokeWidth="7" />
         <circle
@@ -121,14 +121,14 @@ export function StatsRow() {
               '--stat-digit-text': featured ? '#FFFFFF' : '#012348',
             }}
           >
-            <CardContent className="flex h-full min-h-[124px] flex-col justify-between p-4 sm:min-h-[146px] sm:p-5">
-              <div className="flex items-start gap-2.5">
+            <CardContent className="flex h-full min-h-[96px] flex-col justify-between p-3 sm:min-h-[108px] sm:p-3.5">
+              <div className="flex items-start gap-2">
                 <div
                   className={`grid shrink-0 place-items-center rounded-xl ${
-                    featured ? 'h-10 w-10 bg-white/15 text-white' : 'h-7 w-7 bg-[#E0F2FE] text-[#0E7490]'
+                    featured ? 'h-8 w-8 bg-white/15 text-white' : 'h-7 w-7 bg-[#E0F2FE] text-[#0E7490]'
                   }`}
                 >
-                  {createElement(icon, { className: featured ? 'h-5 w-5' : 'h-4 w-4', 'aria-hidden': true })}
+                  {createElement(icon, { className: 'h-4 w-4', 'aria-hidden': true })}
                 </div>
                 <div className="min-w-0">
                   <div className={`text-xs leading-snug font-bold sm:text-sm ${featured ? 'text-white' : 'text-[#012348]'}`}>
@@ -142,7 +142,7 @@ export function StatsRow() {
                 </div>
               </div>
 
-              {featured ? <div className="my-2 h-0.5 w-8 rounded-full bg-[#F59E0B]" aria-hidden="true" /> : null}
+              {featured ? <div className="my-1.5 h-0.5 w-8 rounded-full bg-[#F59E0B]" aria-hidden="true" /> : null}
 
               {ring !== undefined ? (
                 <LiteracyRing progress={ring}>{numberEl}</LiteracyRing>

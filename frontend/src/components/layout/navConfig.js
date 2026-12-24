@@ -8,7 +8,7 @@ export const NAV_ITEMS = [
   { key: 'gpGroup', children: [
     { key: 'officials', to: '/gp/officials' }, { key: 'tenure', to: '/gp/tenure' },
     { key: 'members', to: '/gp/members' }, { key: 'staff', to: '/gp/staff' },
-    { key: 'gramSabha', to: '/gram-sabha' }, { key: 'finance', to: '/gp/finance' }, { key: 'committees', to: '/gp/committees' }, { key: 'samruddhaAbhiyan', to: '/samruddha-panchayat' },
+    { key: 'gramSabha', to: '/gram-sabha' }, { key: 'finance', to: '/gp/finance' }, { key: 'committees', to: '/gp/committees' }, { key: 'calendar', to: '/gp/calendar' }, { key: 'samruddhaAbhiyan', to: '/samruddha-panchayat' },
   ] },
   { key: 'servicesGroup', children: [
     { key: 'certificates', to: '/services' }, { key: 'taxes', to: '/services/tax' }, { key: 'forms', to: '/services/forms' }, { key: 'rti', to: '/services/rti' },
@@ -20,7 +20,10 @@ export const NAV_ITEMS = [
     { key: 'temples', to: '/facilities/temples' }, { key: 'otherFacilities', to: '/facilities/other' },
     { key: 'farmers', to: '/farmers' }, { key: 'library', to: '/library' },
   ] },
-  { key: 'notices', to: '/notices' }, { key: 'works', to: '/works' },
+  { key: 'notices', to: '/notices' },
+  { key: 'worksGroup', children: [
+    { key: 'works', to: '/works' }, { key: 'newsMedia', to: '/news-media' },
+  ] },
   { key: 'nejUdyam', to: '/nej-udyam' },
   { key: 'contact', to: '/contact' },
 ];

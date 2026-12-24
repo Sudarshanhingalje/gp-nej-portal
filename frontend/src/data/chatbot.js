@@ -151,6 +151,15 @@ export const CHATBOT_ANSWERS = [
     to: '/gram-sabha',
   },
   {
+    keys: ['दिनदर्शिका', 'कॅलेंडर', 'सुट्टी', 'सुट्ट्या', 'calendar', 'holiday', 'holidays'],
+    text: {
+      mr: 'जानेवारी ते डिसेंबर २०२६ ची ग्रामपंचायत वार्षिक दिनदर्शिका, ग्रामसभा तारखा व शासकीय सुट्ट्या येथे पहा व PDF डाउनलोड करा.',
+      en: 'View and download the 12-month Gram Panchayat Annual Calendar 2026 with Gram Sabha dates and Govt. holidays.',
+    },
+    label: { mr: 'वार्षिक दिनदर्शिका', en: 'Open Calendar' },
+    to: '/gp/calendar',
+  },
+  {
     keys: ['समृद्ध', 'अभियान', 'पंचायत राज', 'samruddha', 'abhiyan', 'बचत गट', 'श्रमदान'],
     text: {
       mr: 'मुख्यमंत्री समृद्ध पंचायत राज अभियानाचे ७ मुख्य घटक, प्रगती, श्रमदान व महिला बचत गट माहिती या पानावर पहा.',
@@ -178,6 +187,51 @@ export const CHATBOT_ANSWERS = [
     to: '/facilities/temples',
   },
   {
+    keys: ['उद्यम', 'व्यवसाय', 'स्वयंरोजगार', 'बाजारपेठ', 'उत्पादन', 'udyam', 'business', 'shop', 'product', 'market'],
+    text: {
+      mr: 'नेज-शिवपुरी स्वयंरोजगार उद्योगांतर्गत गावातील स्थानिक उत्पादने, सेवा व विक्रेत्यांशी थेट संपर्क नेज उद्यम पानावर पहा.',
+      en: 'Explore local products, village services, and direct seller contacts on the Nej Udyam marketplace.',
+    },
+    label: { mr: 'नेज उद्यम उघडा', en: 'Open Nej Udyam' },
+    to: '/nej-udyam',
+  },
+  {
+    keys: ['अभिमान', 'गौरव दालन', 'सैनिक', 'विद्यार्थी', 'नारीशक्ती', 'पुरस्कार', 'pride', 'soldier', 'award', 'gaurav'],
+    text: {
+      mr: 'नेज गावचे सैनिक व माजी सैनिक, गुणवंत विद्यार्थी, नारीशक्ती व गौरव दालन सन्मान भिंत गावचा अभिमान पानावर पहा.',
+      en: 'View serving soldiers, meritorious students, Nari Shakti, and the Gaurav Dalan honour wall.',
+    },
+    label: { mr: 'गावचा अभिमान पाहा', en: 'View Village Pride' },
+    to: '/pride',
+  },
+  {
+    keys: ['लोकसंख्या', 'जनगणना', 'साक्षरता', 'census', 'population', 'literacy'],
+    text: {
+      mr: 'जनगणना २०११ नुसार गावाची लोकसंख्या, स्त्री-पुरुष प्रमाण व साक्षरता विश्लेषण लोकसंख्या विभागात पहा.',
+      en: 'Check Census 2011 population, gender ratio, and literacy analytics charts in the Census section.',
+    },
+    label: { mr: 'लोकसंख्या पाहा', en: 'View Population' },
+    to: '/census',
+  },
+  {
+    keys: ['शेतकरी', 'हवामान', 'पिक', 'बाजारभाव', 'कृषी', 'farmer', 'weather', 'crop', 'agri'],
+    text: {
+      mr: 'हवामान अंदाज, शेती बाजारभाव, खरीप/रब्बी पिक सल्ला व शेतकरी योजना शेतकरी सेवा विभागात उपलब्ध आहेत.',
+      en: 'Check weather updates, market rates, seasonal crop advisory, and farmer schemes in Farmer Services.',
+    },
+    label: { mr: 'शेतकरी सेवा पाहा', en: 'Open Farmer Services' },
+    to: '/farmers',
+  },
+  {
+    keys: ['ग्रंथालय', 'पुस्तक', 'पुस्तके', 'वाचा', 'library', 'book', 'books'],
+    text: {
+      mr: 'शालेय, स्पर्धा परीक्षा, कृषी व ग्रामविकास विषयक मोफत PDF पुस्तके डिजिटल ग्रंथालयात वाचता व डाउनलोड करता येतील.',
+      en: 'Read and download free PDF books on agriculture, exams, and rural development in the Digital Library.',
+    },
+    label: { mr: 'डिजिटल ग्रंथालय', en: 'Open Digital Library' },
+    to: '/library',
+  },
+  {
     keys: ['संपर्क', 'फोन', 'वेळ', 'कार्यालय', 'पत्ता', 'contact', 'phone', 'office', 'time'],
     text: {
       mr: 'ग्रामपंचायत कार्यालयाचा पत्ता, वेळ आणि आपत्कालीन संपर्क क्रमांक संपर्क पानावर आहेत.',
@@ -189,18 +243,20 @@ export const CHATBOT_ANSWERS = [
 ];
 
 export const CHATBOT_QUICK_QUESTIONS = [
-  { mr: 'सूचना कुठे पाहू?', en: 'Where can I see notices?' },
+  { mr: 'समृद्ध पंचायत अभियान काय आहे?', en: 'What is Samruddha Panchayat Abhiyan?' },
+  { mr: 'नेज उद्यम बाजारपेठ कुठे पाहू?', en: 'Where to see Nej Udyam marketplace?' },
+  { mr: 'माहितीचा अधिकार (RTI) माहिती द्या', en: 'Give Right to Information (RTI) details' },
   { mr: 'घरपट्टी व पाणीपट्टी कर कसा भरू?', en: 'How do I pay house & water tax?' },
-  { mr: 'कागदपत्रे व दाखले कुठे मिळतील?', en: 'Where to find forms & certificates?' },
-  { mr: 'शासकीय योजनांची माहिती द्या', en: 'Show government schemes' },
-  { mr: 'कार्यालयाशी संपर्क कसा करू?', en: 'How to contact the office?' },
+  { mr: 'सूचना व दाखले कुठे पाहू?', en: 'Where to find notices & certificates?' },
 ];
 
 export const CHATBOT_MAIN_MENU = [
   { label: { mr: 'सूचना फलक', en: 'Notice Board' }, to: '/notices' },
   { label: { mr: 'कर भरणा', en: 'Tax Payment' }, to: '/services/tax' },
+  { label: { mr: 'माहितीचा अधिकार (RTI)', en: 'RTI Info' }, to: '/services/rti' },
+  { label: { mr: 'समृद्ध पंचायत अभियान', en: 'Samruddha Abhiyan' }, to: '/samruddha-panchayat' },
+  { label: { mr: 'नेज उद्यम', en: 'Nej Udyam' }, to: '/nej-udyam' },
+  { label: { mr: 'गावचा अभिमान', en: 'Village Pride' }, to: '/pride' },
   { label: { mr: 'अर्ज व कागदपत्रे', en: 'Forms & Docs' }, to: '/services/forms' },
-  { label: { mr: 'शासकीय योजना', en: 'Schemes' }, to: '/schemes' },
-  { label: { mr: 'विकासकामे', en: 'Works' }, to: '/works' },
   { label: { mr: 'संपर्क', en: 'Contact' }, to: '/contact' },
 ];

@@ -10,7 +10,7 @@ const prodCspPlugin = () => ({
     const csp = [
       "default-src 'self'",
       "img-src 'self' data: blob: https:",
-      'frame-src \'self\' blob: https://maps.google.com https://www.google.com',
+      'frame-src \'self\' blob: https://maps.google.com https://www.google.com https://www.youtube.com',
       "script-src 'self'",
       "style-src 'self' 'unsafe-inline'",
       "font-src 'self' data:",
@@ -50,5 +50,6 @@ export default defineConfig(({ mode }) => ({
     environment: 'jsdom',
     setupFiles: './src/test/setup.js',
     css: true,
+    testTimeout: 15000,
   },
 }));

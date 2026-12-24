@@ -36,6 +36,7 @@ export const I18N_NAMESPACES = [
   'schemes',
   'works',
   'events',
+  'newsMedia',
   'contact',
   'admin',
   'errors',

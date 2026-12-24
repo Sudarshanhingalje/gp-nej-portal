@@ -1,23 +1,22 @@
-import { useTranslation } from 'react-i18next';
+import { useUiStore } from '../stores/uiStore';
 import { PageMeta } from '../components/common/PageMeta';
 import { Section } from '../components/common/Section';
 import { SectionTitle } from '../components/common/SectionTitle';
 import { DigitalLibrarySection } from '../features/library/DigitalLibrarySection';
 
 export default function DigitalLibraryPage() {
-  const { t } = useTranslation('nav');
-
+  const en = useUiStore((state) => state.language) === 'en';
+  const title = en ? 'Digital Library' : 'डिजिटल ग्रंथालय';
   return (
     <>
-      <PageMeta title={`${t('library')} | ग्रामपंचायत नेज`} />
+      <PageMeta title={title + ' | ग्रामपंचायत नेज'} />
       <Section>
-        <SectionTitle
-          title={t('library')}
-          subtitle="शालेय, स्पर्धा परीक्षा, कृषी व ग्रामविकास विषयक उपयुक्त PDF पुस्तके ऑनलाइन वाचा किंवा डाउनलोड करा."
-          as="h1"
-        />
+        <SectionTitle title={title} as="h1"
+          subtitle={en ? 'Find, read and download books from the library.'
+            : 'ग्रंथालयातील पुस्तके शोधा, वाचा आणि डाउनलोड करा.'} />
         <DigitalLibrarySection />
       </Section>
     </>
   );
 }
+

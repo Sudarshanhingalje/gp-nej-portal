@@ -89,7 +89,7 @@ export function MarathiFaqBot() {
 
       <div className="relative flex items-end justify-end">
         {!open && showBubble && (
-          <div className="absolute right-[66px] bottom-[calc(100%-10px)] w-[min(calc(100vw-6.5rem),330px)] rounded-[1.35rem] border-2 border-emerald-200 bg-white px-4 py-3 text-[clamp(.8rem,3.6vw,1.08rem)] leading-snug text-slate-900 shadow-[0_8px_30px_-12px_rgba(15,23,42,.35)] sm:right-[82px] sm:px-5 sm:py-4">
+          <div className="absolute right-[54px] bottom-[calc(100%-8px)] w-[min(calc(100vw-6rem),310px)] rounded-[1.25rem] border-2 border-emerald-200 bg-white px-3.5 py-2.5 text-[clamp(.78rem,3.4vw,0.98rem)] leading-snug text-slate-900 shadow-[0_8px_30px_-12px_rgba(15,23,42,.35)] sm:right-[64px] sm:px-4 sm:py-3">
             <span aria-hidden="true">👋 </span>
             {localize(CHATBOT_UI.bubblePrefix, language)}
             <strong className="text-emerald-800">{localize(CHATBOT_UI.name, language)}.</strong>
@@ -121,7 +121,7 @@ export function MarathiFaqBot() {
           aria-label={
             open ? localize(CHATBOT_UI.closeLabel, language) : localize(CHATBOT_UI.openLabel, language)
           }
-          className="relative grid h-[112px] w-[76px] shrink-0 cursor-pointer place-items-end bg-transparent p-0 transition hover:-translate-y-0.5 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 sm:h-[144px] sm:w-[96px]"
+          className="relative grid h-[88px] w-[60px] shrink-0 cursor-pointer place-items-end bg-transparent p-0 transition hover:-translate-y-0.5 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 sm:h-[108px] sm:w-[72px]"
         >
           <img
             src={CHATBOT_MEDIA.avatar.src}
@@ -131,7 +131,7 @@ export function MarathiFaqBot() {
           {!showBubble && (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-0.5 left-1/2 z-20 max-w-[94%] -translate-x-1/2 rounded-full border border-[#D97706]/60 bg-gradient-to-r from-[#FFF8DB] via-[#FDE047] to-[#FEF08A] px-1.5 py-0.5 text-[9.5px] leading-none font-extrabold whitespace-nowrap text-[#064E3B] shadow-[0_2px_10px_rgba(250,204,21,0.55)] sm:bottom-1 sm:px-2 sm:text-[11px]"
+              className="pointer-events-none absolute bottom-0.5 left-1/2 z-20 max-w-[94%] -translate-x-1/2 rounded-full border border-[#D97706]/60 bg-gradient-to-r from-[#FFF8DB] via-[#FDE047] to-[#FEF08A] px-1.5 py-0.5 text-[8.5px] leading-none font-extrabold whitespace-nowrap text-[#064E3B] shadow-[0_2px_10px_rgba(250,204,21,0.55)] sm:bottom-0.5 sm:px-1.5 sm:text-[9.5px]"
             >
               {localize(CHATBOT_UI.name, language)}
             </span>

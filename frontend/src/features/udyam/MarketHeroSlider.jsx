@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { MEDIA_MANIFEST } from '../../config/mediaManifest';
 
 const slides = [
   ['spices', 'घरगुती मसाले', 'Homemade spices'],
@@ -22,7 +23,7 @@ export function MarketHeroSlider({ lang }) {
   return <div className="heroPhoto market-cinematic" aria-label={mr ? 'स्थानिक व्यवसायांचे फोटो' : 'Local business photos'}>
     {slides.map(([file, nameMr, nameEn], i) => (i === current || i === previous) &&
       <img key={file} className={'cinematic-image ' + (i === current ? 'is-current' : 'is-previous')}
-        src={'/images/udyam/reference/' + file + '.jpg'} alt={i === current ? (mr ? nameMr : nameEn) : ''}
+        src={MEDIA_MANIFEST.udyam.heroSlides[file]} alt={i === current ? (mr ? nameMr : nameEn) : ''}
         aria-hidden={i !== current} fetchPriority={i === 0 ? 'high' : 'auto'}/>)}
     <div className="cinematic-caption">{slides[current][mr ? 1 : 2]}</div>
   </div>;

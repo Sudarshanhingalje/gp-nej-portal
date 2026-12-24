@@ -167,3 +167,12 @@ html[lang='en'] body {
 @media (prefers-reduced-motion: reduce) {
   .service-tile, .service-tabs a { transition: none; }
 }
+
+@media print {
+  header, nav, footer, .gp-no-print, [aria-label*="नेजमित्र"], [aria-label*="NejMitra"] {
+    display: none !important;
+  }
+  .gp-calendar-print-area {
+    padding: 0 !important;
+  }
+}

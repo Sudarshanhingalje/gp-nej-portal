@@ -21,6 +21,7 @@ const STATIC_ROUTES = [
   { to: '/gp/members', ns: 'nav', key: 'members' },
   { to: '/gp/finance', ns: 'nav', key: 'finance' },
   { to: '/gp/committees', ns: 'nav', key: 'committees' },
+  { to: '/gp/calendar', ns: 'nav', key: 'calendar' },
   { to: '/samruddha-panchayat', ns: 'nav', key: 'samruddhaAbhiyan' },
   { to: '/services/tax', ns: 'nav', key: 'taxes' },
   { to: '/services/water-connection', ns: 'nav', key: 'waterConnection' },

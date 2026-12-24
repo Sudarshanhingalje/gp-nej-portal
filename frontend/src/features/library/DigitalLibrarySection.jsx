@@ -1,192 +1,138 @@
 import { useMemo, useState } from 'react';
-import { BookOpen, Download, Eye, Search } from 'lucide-react';
-import { LIBRARY_BOOKS, LIBRARY_CATEGORIES } from '../../data/libraryBooks';
-import { formatNumber } from '../../lib/format';
+import { BookOpen, Download, Search, X } from 'lucide-react';
+import * as DialogPrimitive from '@radix-ui/react-dialog';
+import { LIBRARY_CATEGORIES } from '../../data/libraryBooks';
+import catalog from '../../data/libraryCatalog.json';
 import { localize } from '../../lib/localize';
 import { useUiStore } from '../../stores/uiStore';
-import { Badge } from '../../components/ui/badge';
 import { Button } from '../../components/ui/button';
-import { Card, CardContent } from '../../components/ui/card';
-import { Dialog, DialogContent } from '../../components/ui/dialog';
+import { Dialog } from '../../components/ui/dialog';
 import { Input } from '../../components/ui/input';
+import { ShelfCornerVines } from './ShelfDecor';
+import './libraryShelf.css';
 
-const COVER_THEMES = {
-  law: 'from-[#012348] to-[#0F3A70]',
-  agriculture: 'from-[#166534] to-[#15803D]',
-  history: 'from-[#B45309] to-[#D97706]',
-  schemes: 'from-[#0E7490] to-[#0369A1]',
-};
+const BOOK_PALETTES = [
+  { cover: '#f3e8d0', ink: '#462b21', trim: '#a76e33' },
+  { cover: '#982b35', ink: '#fff4dc', trim: '#e8bb60' },
+  { cover: '#184678', ink: '#fff4dc', trim: '#e8bb60' },
+  { cover: '#245b45', ink: '#fff4dc', trim: '#e8bb60' },
+  { cover: '#633d71', ink: '#fff4dc', trim: '#e8bb60' },
+  { cover: '#ae5821', ink: '#fff4dc', trim: '#f6d58a' },
+];
 
-function createBookPdfUrl(book) {
-  const title = book.title.en.replace(/[^\x20-\x7E]/g, ' ').trim();
-  const author = book.author.en.replace(/[^\x20-\x7E]/g, ' ').trim();
-  const summary = book.summary.en.replace(/[^\x20-\x7E]/g, ' ').trim();
-  const esc = (s) => s.replace(/[()\\]/g, '\\$&');
-  const stream = `BT /F1 16 Tf 50 740 Td (Gram Panchayat Nej - Digital Library) Tj 0 -30 Td /F1 13 Tf (${esc(title)}) Tj 0 -22 Td /F1 10 Tf (Author: ${esc(author)}) Tj 0 -24 Td (${esc(summary.slice(0, 85))}) Tj 0 -16 Td (${esc(summary.slice(85))}) Tj ET`;
-  const pdf = `%PDF-1.4
-1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
-2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
-3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj
-4 0 obj << /Length ${stream.length} >> stream
-${stream}
-endstream endobj
-5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
-xref
-0 6
-0000000000 65535 f 
-0000000009 00000 n 
-0000000058 00000 n 
-0000000115 00000 n 
-0000000241 00000 n 
-0000000430 00000 n 
-trailer << /Size 6 /Root 1 0 R >>
-startxref
-500
-%%EOF`;
-  return URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }));
+function bookColors(id) {
+  const index = [...id].reduce((sum, char) => sum + char.codePointAt(0), 0);
+  const palette = BOOK_PALETTES[index % BOOK_PALETTES.length];
+  return { '--book': palette.cover, '--book-ink': palette.ink, '--book-trim': palette.trim };
 }
+
+function ShelfBook({ book, language, onOpen }) {
+  const title = localize(book.title, language);
+  return (
+    <button type="button" className="library-book" style={bookColors(book.id)}
+      onClick={() => onOpen(book)} aria-label={title}>
+      <span className="library-book-spine" aria-hidden="true">
+        <span className="library-book-band" />
+        <span className="library-book-name">{title}</span>
+        <BookOpen size={16} />
+        <span className="library-book-band" />
+      </span>
+      <span className="library-book-cover" aria-hidden="true">
+        <BookOpen size={22} /><strong>{title}</strong>
+      </span>
+    </button>
+  );
+}
+
+function BookDetails({ book, language, onClose }) {
+  const en = language === 'en';
+  return (
+    <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
+      <DialogPrimitive.Portal>
+        <DialogPrimitive.Overlay className="library-dialog-overlay" />
+        <DialogPrimitive.Content className="library-dialog" aria-describedby={undefined}>
+          <DialogPrimitive.Close className="library-dialog-close" aria-label={en ? 'Close' : 'बंद करा'}>
+            <X size={20} />
+          </DialogPrimitive.Close>
+          <div className="library-detail-book" style={bookColors(book.id)}>
+            <BookOpen size={22} aria-hidden="true" />
+            <DialogPrimitive.Title className="library-detail-title">
+              {localize(book.title, language)}
+            </DialogPrimitive.Title>
+            {localize(book.author, language) && <span>{localize(book.author, language)}</span>}
+          </div>
+          <p className="library-detail-meta">
+            {book.pages ? (en ? 'Pages: ' : 'पाने · ') + book.pages + ' · ' : ''}
+            {(book.bytes / 1024 / 1024).toFixed(2)} MB
+          </p>
+          <div className="library-detail-actions">
+            <a href={book.pdfUrl} target="_blank" rel="noopener noreferrer" className="library-read">
+              <BookOpen size={17} />{en ? 'Read' : 'वाचा'}
+            </a>
+            <a href={book.pdfUrl} download className="library-download">
+              <Download size={17} />{en ? 'Download' : 'डाउनलोड'}
+            </a>
+          </div>
+        </DialogPrimitive.Content>
+      </DialogPrimitive.Portal>
+    </Dialog>
+  );
+}
+
 
 export function DigitalLibrarySection() {
   const language = useUiStore((s) => s.language);
-  const isEn = language === 'en';
-  const [cat, setCat] = useState('all');
+  const en = language === 'en';
+  const [category, setCategory] = useState('all');
   const [search, setSearch] = useState('');
-  const [readingBook, setReadingBook] = useState(null);
-  const [readerUrl, setReaderUrl] = useState('');
-
+  const [page, setPage] = useState(0);
+  const [selected, setSelected] = useState(null);
   const books = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return LIBRARY_BOOKS.filter((b) => {
-      if (cat !== 'all' && b.category !== cat) return false;
-      if (!q) return true;
-      return (
-        localize(b.title, language).toLowerCase().includes(q) ||
-        localize(b.author, language).toLowerCase().includes(q)
-      );
-    });
-  }, [cat, search, language]);
-
-  const handleRead = (book) => {
-    if (readerUrl) URL.revokeObjectURL(readerUrl);
-    setReaderUrl(createBookPdfUrl(book));
-    setReadingBook(book);
-  };
-
-  const handleDownload = (book) => {
-    const url = createBookPdfUrl(book);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${book.id}.pdf`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
-
+    const query = search.trim().toLowerCase();
+    return catalog.filter((book) =>
+      (category === 'all' || book.category === category) &&
+      (!query || [book.title, book.author].some((value) =>
+        localize(value, language).toLowerCase().includes(query))));
+  }, [category, search, language]);
+  const pageCount = Math.ceil(books.length / 12);
+  const visible = books.slice(page * 12, (page + 1) * 12);
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+    <div className="space-y-5">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap gap-2">
-          {LIBRARY_CATEGORIES.map((c) => (
-            <Button
-              key={c.id}
-              size="sm"
-              variant={cat === c.id ? 'primary' : 'outline'}
-              onClick={() => setCat(c.id)}
-            >
-              {localize(c.label, language)}
-            </Button>
+          {LIBRARY_CATEGORIES.map((item) => (
+            <Button key={item.id} size="sm" variant={category === item.id ? 'primary' : 'outline'}
+              onClick={() => { setCategory(item.id); setPage(0); }}>{localize(item.label, language)}</Button>
           ))}
         </div>
-
-        <div className="relative w-full md:w-72">
-          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#64748B]" aria-hidden="true" />
-          <Input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder={isEn ? 'Search book or author...' : 'पुस्तक किंवा लेखक शोधा...'}
-            className="pl-9"
-          />
+        <div className="relative w-full lg:w-72">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
+          <Input type="search" value={search} aria-label={en ? 'Search books' : 'पुस्तक शोधा'}
+            placeholder={en ? 'Search book or author' : 'पुस्तक किंवा लेखक शोधा'}
+            className="pl-9" onChange={(event) => { setSearch(event.target.value); setPage(0); }} />
         </div>
       </div>
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {books.map((book) => {
-          const coverBg = COVER_THEMES[book.category] || COVER_THEMES.law;
-          return (
-            <Card key={book.id} className="flex flex-col overflow-hidden border border-[#E2E8F0] bg-white shadow-xs transition-shadow hover:shadow-md">
-              <div className={`flex items-center justify-between bg-gradient-to-r ${coverBg} px-4 py-3 text-white`}>
-                <BookOpen className="h-5 w-5" aria-hidden="true" />
-                <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold">
-                  PDF • {formatNumber(book.pages, language)} {isEn ? 'pages' : 'पाने'} • {book.size}
-                </span>
-              </div>
-              <CardContent className="flex flex-1 flex-col gap-3 p-5">
-
-              <div>
-                <h2 className="text-base font-bold text-[var(--color-primary)]">
-                  {localize(book.title, language)}
-                </h2>
-                <p className="mt-1 text-xs font-semibold text-[#64748B]">
-                  {localize(book.author, language)}
-                </p>
-              </div>
-
-              <p className="text-xs leading-relaxed text-[var(--color-text-muted)] sm:text-sm">
-                {localize(book.summary, language)}
-              </p>
-
-              <div className="mt-auto flex gap-2 pt-2">
-                <Button size="sm" variant="primary" className="flex-1" onClick={() => handleRead(book)}>
-                  <Eye className="h-4 w-4" aria-hidden="true" />
-                  <span>{isEn ? 'Read' : 'वाचा (Read)'}</span>
-                </Button>
-                <Button size="sm" variant="outline" className="flex-1" onClick={() => handleDownload(book)}>
-                  <Download className="h-4 w-4" aria-hidden="true" />
-                  <span>{isEn ? 'Download' : 'डाउनलोड'}</span>
-                </Button>
-              </div>
-              </CardContent>
-            </Card>
-          );
-        })}
+      <div className="library-cabinet">
+        <ShelfCornerVines position="left" /><ShelfCornerVines position="right" />
+        {Array.from({ length: Math.ceil(visible.length / 3) }, (_, row) => (
+          <div key={row} className="library-shelf">
+            {visible.slice(row * 3, row * 3 + 3).map((book) => (
+              <ShelfBook key={book.id} book={book} language={language} onOpen={setSelected} />
+            ))}
+          </div>
+        ))}
+        {!visible.length && <p role="status" className="library-empty">
+          {en ? 'No matching books available.' : 'पुस्तके उपलब्ध नाहीत किंवा शोधाशी जुळत नाहीत.'}
+        </p>}
       </div>
-
-      <Dialog
-        open={Boolean(readingBook)}
-        onOpenChange={(open) => {
-          if (!open) {
-            setReadingBook(null);
-            if (readerUrl) URL.revokeObjectURL(readerUrl);
-            setReaderUrl('');
-          }
-        }}
-      >
-        <DialogContent
-          title={readingBook ? localize(readingBook.title, language) : ''}
-          className="max-w-4xl"
-        >
-          {readingBook ? (
-            <div className="space-y-3">
-              <p className="text-xs text-[var(--color-text-muted)] sm:text-sm">
-                {localize(readingBook.author, language)} — {localize(readingBook.summary, language)}
-              </p>
-              <iframe
-                title={localize(readingBook.title, language)}
-                src={readerUrl}
-                className="h-[62vh] w-full rounded border border-[var(--color-border)] bg-white"
-              />
-              <div className="flex justify-end">
-                <Button size="sm" variant="primary" onClick={() => handleDownload(readingBook)}>
-                  <Download className="h-4 w-4" aria-hidden="true" />
-                  <span>{isEn ? 'Download PDF' : 'PDF डाउनलोड करा'}</span>
-                </Button>
-              </div>
-            </div>
-          ) : null}
-        </DialogContent>
-      </Dialog>
+      {pageCount > 1 && <div className="flex items-center justify-center gap-3">
+        <Button variant="outline" disabled={page === 0} onClick={() => setPage(page - 1)}>{en ? 'Previous' : 'मागे'}</Button>
+        <span>{page + 1} / {pageCount}</span>
+        <Button variant="outline" disabled={page + 1 >= pageCount} onClick={() => setPage(page + 1)}>{en ? 'Next' : 'पुढे'}</Button>
+      </div>}
+      {selected && <BookDetails key={selected.id} book={selected} language={language} onClose={() => setSelected(null)} />}
     </div>
   );
 }
+
+

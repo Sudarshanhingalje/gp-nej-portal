@@ -68,6 +68,84 @@ export const MEDIA_MANIFEST = {
     '/images/works/work-2-demo.jpg',
     '/images/works/work-3-demo.jpg',
   ],
+  newsMedia: {
+    articleImages: ['/images/slide-village-gate.jpg', '/images/slide-agriculture.jpg', '/images/slide-school.jpg'],
+    videoThumbnail: '/images/hero-harit-gp.jpg',
+    videoId: 'hV8k1VezhY4',
+    videoUrl: 'https://youtu.be/hV8k1VezhY4',
+  },
+  pride: {
+    soldiers: [
+      '/images/pride/soldier-1-demo.svg',
+      '/images/pride/soldier-2-demo.svg',
+      '/images/pride/soldier-3-demo.svg',
+      '/images/pride/soldier-4-demo.svg',
+      '/images/pride/soldier-5-demo.svg',
+      '/images/pride/soldier-6-demo.svg',
+      '/images/pride/soldier-7-demo.svg',
+    ],
+    students: [
+      '/images/pride/student-1-demo.svg',
+      '/images/pride/student-2-demo.svg',
+      '/images/pride/student-3-demo.svg',
+      '/images/pride/student-4-demo.svg',
+    ],
+    personalities: [
+      '/images/pride/personality-1-demo.svg',
+      '/images/pride/personality-2-demo.svg',
+      '/images/pride/personality-3-demo.svg',
+      '/images/pride/personality-4-demo.svg',
+      '/images/pride/personality-5-demo.svg',
+      '/images/pride/personality-6-demo.svg',
+    ],
+    gauravDalan: {
+      soldier: '/images/pride/wall-soldier-demo.svg',
+      narishakti: '/images/pride/wall-narishakti-demo.svg',
+      student: '/images/pride/wall-student-demo.svg',
+      farmer: '/images/pride/wall-farmer-demo.svg',
+      sports: '/images/pride/wall-sports-demo.svg',
+      teacher: '/images/pride/wall-teacher-demo.svg',
+    },
+  },
+  udyam: {
+    brandLogo: '/images/udyam/nej-udyam-logo.png',
+    heroSlides: {
+      spices: '/images/udyam/slider/spices.jpg',
+      bag: '/images/udyam/slider/bag.jpg',
+      papad: '/images/udyam/slider/papad.jpg',
+      tailoring: '/images/udyam/slider/tailoring.jpg',
+      events: '/images/udyam/slider/events.jpg',
+    },
+    businesses: {
+      d1: [
+        '/images/udyam/businesses/business-1/product-1.jpg',
+        '/images/udyam/businesses/business-1/product-2.jpg',
+      ],
+      d2: ['/images/udyam/businesses/business-2/product-1.jpg'],
+      d3: ['/images/udyam/businesses/business-3/product-1.jpg'],
+      d4: ['/images/udyam/businesses/business-4/product-1.jpg'],
+      d5: ['/images/udyam/businesses/business-5/product-1.jpg'],
+      d6: ['/images/udyam/businesses/business-6/product-1.jpg'],
+    },
+  },
+  abhiyan: {
+    videoFallbackThumb: '/images/gp-office-nej.png',
+  },
+  rti: {
+    illustration: '/images/sections/civic-responsibility.png',
+  },
+  footer: {
+    background: '/images/sections/footer-village-bg.jpg',
+  },
+  chatbot: {
+    avatar: {
+      src: '/images/chatbot/nejmitra-avatar.png',
+      alt: {
+        mr: 'नेजमित्र — ग्रामपंचायत सेवा सहाय्यक',
+        en: 'NejMitra — Gram Panchayat Service Assistant',
+      },
+    },
+  },
   documents: {
     formsDir: '/documents/forms',
     certificatesDir: '/documents/certificates',

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, Play, Youtube } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { MEDIA_MANIFEST } from '../../config/mediaManifest';
 import { useUiStore } from '../../stores/uiStore';
 import { Section } from '../../components/common/Section';
 
@@ -61,7 +62,7 @@ export function SamruddhaAbhiyanVideo() {
                   loading="lazy"
                   onError={(e) => {
                     e.currentTarget.onerror = null;
-                    e.currentTarget.src = '/images/gp-office-nej.png';
+                    e.currentTarget.src = MEDIA_MANIFEST.abhiyan.videoFallbackThumb;
                   }}
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                 />

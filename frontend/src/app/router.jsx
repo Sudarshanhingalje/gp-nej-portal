@@ -17,6 +17,7 @@ const StaffPage = lazy(() => import('../pages/StaffPage'));
 const GramSabhaPage = lazy(() => import('../pages/GramSabhaPage'));
 const FinancePage = lazy(() => import('../pages/FinancePage'));
 const CommitteesPage = lazy(() => import('../pages/CommitteesPage'));
+const CalendarPage = lazy(() => import('../pages/CalendarPage'));
 const SamruddhaAbhiyanPage = lazy(() => import('../pages/SamruddhaAbhiyanPage'));
 const ServicesPage = lazy(() => import('../pages/ServicesPage'));
 const CertificateDetailPage = lazy(() => import('../pages/CertificateDetailPage'));
@@ -24,8 +25,6 @@ const TaxPaymentPage = lazy(() => import('../pages/TaxPaymentPage'));
 const WaterConnectionPage = lazy(() => import('../pages/WaterConnectionPage'));
 const FormsPage = lazy(() => import('../pages/FormsPage'));
 const RtiPage = lazy(() => import('../pages/RtiPage'));
-const ComplaintPage = lazy(() => import('../pages/ComplaintPage'));
-const TrackPage = lazy(() => import('../pages/TrackPage'));
 const SchemesPage = lazy(() => import('../pages/SchemesPage'));
 const SchemeDetailPage = lazy(() => import('../pages/SchemeDetailPage'));
 const SchoolsPage = lazy(() => import('../pages/SchoolsPage'));
@@ -40,6 +39,7 @@ const NoticesPage = lazy(() => import('../pages/NoticesPage'));
 const WorksPage = lazy(() => import('../pages/WorksPage'));
 const WorkDetailPage = lazy(() => import('../pages/WorkDetailPage'));
 const EventsPage = lazy(() => import('../pages/EventsPage'));
+const NewsMediaPage = lazy(() => import('../pages/NewsMediaPage'));
 const DigitalLibraryPage = lazy(() => import('../pages/DigitalLibraryPage'));
 const ContactPage = lazy(() => import('../pages/ContactPage'));
 const AdminLoginPage = lazy(() => import('../pages/AdminLoginPage'));
@@ -65,6 +65,7 @@ export const router = createBrowserRouter([
       { path: '/gram-sabha', element: <GramSabhaPage /> },
       { path: '/gp/finance', element: <FinancePage /> },
       { path: '/gp/committees', element: <CommitteesPage /> },
+      { path: '/gp/calendar', element: <CalendarPage /> },
       { path: '/samruddha-panchayat', element: <SamruddhaAbhiyanPage /> },
       { path: '/services', element: <ServicesPage /> },
       { path: '/services/certificates/:type', element: <CertificateDetailPage /> },
@@ -87,6 +88,7 @@ export const router = createBrowserRouter([
       { path: '/works/:id', element: <WorkDetailPage /> },
       { path: '/library', element: <DigitalLibraryPage /> },
       { path: '/events', element: <EventsPage /> },
+      { path: '/news-media', element: <NewsMediaPage /> },
       { path: '/nej-udyam', element: <NejUdyamPage /> },
       { path: '/nej-udyam/business/:businessId', element: <NejUdyamPage /> },
       { path: '/nej-udyam/business/:businessId/product/:productId', element: <NejUdyamPage /> },

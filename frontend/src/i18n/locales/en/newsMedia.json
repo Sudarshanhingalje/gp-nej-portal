@@ -1,0 +1,22 @@
+{
+  "pageTitle": "News & Press Coverage | Gram Panchayat Nej",
+  "pageDescription": "News, village development updates and press coverage from Gram Panchayat Nej.",
+  "title": "News & Press Coverage",
+  "subtitle": "Gram Panchayat Nej updates and media coverage in one place.",
+  "newsLabel": "Gram Panchayat News",
+  "pressLabel": "Newspaper Coverage",
+  "sampleNotice": "Demo sample — not an official news item",
+  "clippingPreview": "Sample newspaper clipping layout",
+  "videoTitle": "Video Coverage",
+  "videoDemoNote": "Existing campaign video — demo link",
+  "playVideo": "Play demo video",
+  "openOnYoutube": "Open on YouTube",
+  "filterLabel": "Choose a news type",
+  "filterAll": "All",
+  "filterNews": "News",
+  "filterPress": "Press coverage",
+  "searchPlaceholder": "Search news",
+  "searchLabel": "Search news and press coverage",
+  "noResults": "No entries match this search.",
+  "viewAll": "View all news and coverage"
+}

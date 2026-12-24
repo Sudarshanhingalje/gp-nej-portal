@@ -1,5 +1,6 @@
 import { ArrowRight, Clock3, ExternalLink, FileText, IndianRupee, Scale, ShieldCheck, UserCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { MEDIA_MANIFEST } from '../config/mediaManifest';
 import { RTI_DATA } from '../data/rti';
 import { localize } from '../lib/localize';
 import { useUiStore } from '../stores/uiStore';
@@ -30,7 +31,7 @@ export default function RtiPage() {
             subtitle={localize(RTI_DATA.subtitle, language)}
             as="h1"
             illustration={{
-              src: '/images/sections/civic-responsibility.png',
+              src: MEDIA_MANIFEST.rti.illustration,
               alt: '',
               className:
                 'h-14 w-auto max-w-[180px] rounded object-contain sm:h-20 sm:max-w-[240px] lg:h-24 lg:max-w-[280px]',
